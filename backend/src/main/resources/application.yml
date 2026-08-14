@@ -4,7 +4,7 @@ server:
 spring:
   # Load the repo-root .env for local dev (optional; Docker/compose passes env directly).
   config:
-    import: optional:file:../.env[.properties]
+    import: optional:file:../.env[.properties],optional:file:.env[.properties]
   web:
     # Keep validation/error messages in English regardless of server locale.
     locale: en

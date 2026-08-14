@@ -3,21 +3,6 @@
     <SiteHeader />
 
     <main id="shop-main">
-      <section class="shop-hero">
-        <div class="shop-container shop-hero-grid">
-          <div class="shop-hero-copy">
-            <span class="shop-eyebrow">{{ i18n.t('The Peaffee Collection', 'Peaffee 产品系列') }}</span>
-            <h1>{{ i18n.t('Daily care, ready to come home.', '让日常护理自然回到生活。') }}</h1>
-            <p>{{ i18n.t('Botanical formulas with comfortable textures, purposeful actives, and a rhythm you can return to every day.', '舒适质地、有效成分与可以长期坚持的护肤节奏，组成 Peaffee 的日常护理。') }}</p>
-            <a href="#collection" class="shop-button shop-button-dark">{{ i18n.t('Shop all products', '查看全部产品') }}</a>
-          </div>
-          <div class="shop-hero-visual">
-            <div class="shop-hero-orbit"></div>
-            <img src="https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/hero.webp" alt="Peaffee Active Serum" width="680" height="680">
-          </div>
-        </div>
-      </section>
-
       <section class="shop-collection" id="collection">
         <div class="shop-container">
           <div class="shop-section-heading">
@@ -25,16 +10,63 @@
               <span class="shop-eyebrow">{{ i18n.t('Find your everyday formulas', '找到你的日常护理') }}</span>
               <h2>{{ i18n.t('The rituals you return to.', '值得反复使用的护理仪式。') }}</h2>
             </div>
+          </div>
+
+          <!-- Toolbar: Filters + Live Search -->
+          <div class="shop-toolbar">
             <div class="shop-filters">
-              <button v-for="f in filters" :key="f.key" type="button"
-                      :class="['filter-button', { active: filter === f.key }]"
-                      @click="filter = f.key">{{ f.label }}</button>
+              <button
+                v-for="f in filters"
+                :key="f.key"
+                type="button"
+                :class="['filter-button', { active: filter === f.key }]"
+                @click="setCategory(f.key)"
+              >{{ f.label }}</button>
+            </div>
+
+            <div class="shop-search-box">
+              <svg class="shop-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                v-model="searchQuery"
+                type="text"
+                class="shop-search-input"
+                :placeholder="i18n.t('Search products…', '搜索商品、成分…')"
+                aria-label="Search products"
+              >
+              <button
+                v-if="searchQuery"
+                type="button"
+                class="shop-search-clear"
+                aria-label="Clear search"
+                @click="searchQuery = ''"
+              >×</button>
             </div>
           </div>
 
-          <div v-if="!products.length" class="shop-empty-results">
-            {{ i18n.t('Loading products…', '加载中…') }}
+          <!-- Skeleton Loading State -->
+          <div v-if="productStore.loading && !products.length" class="shop-grid">
+            <div v-for="n in 8" :key="n" class="skeleton-card">
+              <div class="skeleton-box skeleton-card-img"></div>
+              <div class="skeleton-box skeleton-card-cat"></div>
+              <div class="skeleton-box skeleton-card-title"></div>
+              <div class="skeleton-box skeleton-card-desc"></div>
+              <div class="skeleton-box skeleton-card-desc-2"></div>
+              <div class="skeleton-box skeleton-card-btn"></div>
+            </div>
           </div>
+
+          <!-- No Search Results -->
+          <div v-else-if="!visibleProducts.length" class="shop-no-search-results">
+            <p>{{ i18n.t('No matching products found', '未找到匹配的商品') }}</p>
+            <button type="button" class="shop-button shop-button-dark" @click="resetFilters">
+              {{ i18n.t('Reset filters', '重置筛选') }}
+            </button>
+          </div>
+
+          <!-- Product Grid -->
           <div v-else class="shop-grid">
             <article v-for="p in visibleProducts" :key="p.slug" class="product-card">
               <div class="product-card-image">
@@ -45,6 +77,10 @@
               </div>
               <div class="product-card-info">
                 <span class="product-card-category">{{ categoryOf(p) }}</span>
+                <div class="product-card-rating">
+                  <span class="rating-stars">★★★★★</span>
+                  <span class="rating-score">4.9</span>
+                </div>
                 <div class="product-card-title-row">
                   <button class="product-card-title" type="button" @click="openProduct(p)">{{ titleOf(p) }}</button>
                   <span class="product-card-price">{{ money(p.price_cents) }}</span>
@@ -67,7 +103,7 @@
 
     <SiteFooter />
 
-    <!-- Product detail modal -->
+    <!-- Product Detail Modal -->
     <div v-if="activeProduct" class="shop-modal open" role="dialog" aria-modal="true" @click.self="closeProduct">
       <div class="shop-modal-card product-modal-card">
         <button class="icon-button modal-close" type="button" aria-label="Close product details" @click="closeProduct">×</button>
@@ -76,6 +112,10 @@
           <div class="product-modal-info">
             <span class="shop-eyebrow">{{ categoryOf(activeProduct) }}</span>
             <h2>{{ titleOf(activeProduct) }}</h2>
+            <div class="product-modal-rating-row">
+              <span class="rating-stars">★★★★★</span>
+              <span class="rating-score">4.9 / 5.0 (120+ {{ i18n.t('Customer Reviews', '买家真实口碑') }})</span>
+            </div>
             <div class="product-modal-price">{{ money(activeProduct.price_cents) }}</div>
             <p class="product-modal-desc">{{ descOf(activeProduct) }}</p>
             <div class="product-facts">
@@ -83,9 +123,18 @@
               <div class="product-fact"><strong>{{ i18n.t('Best for', '适合肤质') }}</strong><span>{{ skinOf(activeProduct) }}</span></div>
               <div class="product-fact"><strong>{{ i18n.t('How to use', '使用方法') }}</strong><span>{{ usageOf(activeProduct) }}</span></div>
             </div>
-            <button class="shop-button shop-button-dark shop-button-full" type="button" @click="addAndClose(activeProduct)">
-              {{ i18n.t('Add to bag', '加入购物袋') }}
-            </button>
+
+            <!-- Modal Actions: Quantity Selector + Add To Bag Button -->
+            <div class="modal-actions-row">
+              <div class="modal-qty-control" aria-label="Select quantity">
+                <button type="button" class="modal-qty-btn" @click="modalQty = Math.max(1, modalQty - 1)">−</button>
+                <span class="modal-qty-val">{{ modalQty }}</span>
+                <button type="button" class="modal-qty-btn" @click="modalQty = modalQty + 1">+</button>
+              </div>
+              <button class="shop-button shop-button-dark shop-button-full" type="button" @click="addAndClose(activeProduct)">
+                {{ i18n.t('Add to bag', '加入购物袋') }} • {{ money(activeProduct.price_cents * modalQty) }}
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -95,22 +144,29 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import SiteHeader from '../components/site/SiteHeader.vue';
 import SiteFooter from '../components/site/SiteFooter.vue';
 import { useCartStore } from '../stores/cart';
+import { useProductStore } from '../stores/products';
+import { useCurrencyStore } from '../stores/currency';
 import { useI18n } from '../stores/i18n';
 import { useUiStore } from '../stores/ui';
-import api from '../api/client';
 
 const i18n = useI18n();
 const cart = useCartStore();
+const productStore = useProductStore();
+const currencyStore = useCurrencyStore();
 const ui = useUiStore();
-
-const products = ref([]);
-const filter = ref('all');
 const route = useRoute();
+const router = useRouter();
+
+const filter = ref('all');
+const searchQuery = ref('');
+const activeProduct = ref(null);
+const modalQty = ref(1);
+
 watch(
   () => route.query.category,
   (v) => {
@@ -118,7 +174,20 @@ watch(
   },
   { immediate: true }
 );
-const activeProduct = ref(null);
+
+function setCategory(key) {
+  filter.value = key;
+  router.replace({
+    path: '/shop',
+    query: key === 'all' ? {} : { category: key },
+  });
+}
+
+function resetFilters() {
+  filter.value = 'all';
+  searchQuery.value = '';
+  router.replace({ path: '/shop' });
+}
 
 const filters = computed(() => [
   { key: 'all', label: i18n.t('All products', '全部产品') },
@@ -127,44 +196,69 @@ const filters = computed(() => [
   { key: 'protection', label: i18n.t('Daily protection', '日间防护') },
 ]);
 
-const visibleProducts = computed(() =>
-  filter.value === 'all' ? products.value : products.value.filter((p) => p.category === filter.value)
-);
+const products = computed(() => productStore.list);
 
-const bySlug = computed(() => new Map(products.value.map((p) => [p.slug, p])));
-function productBySlug(slug) { return bySlug.value.get(slug); }
+const visibleProducts = computed(() => {
+  let list = products.value;
+  if (filter.value !== 'all') {
+    list = list.filter((p) => p.category === filter.value);
+  }
+  const q = searchQuery.value.trim().toLowerCase();
+  if (q) {
+    list = list.filter((p) => {
+      const matchEn = (p.title_en + ' ' + p.desc_en + ' ' + p.active_en + ' ' + p.category_en).toLowerCase();
+      const matchCn = ((p.title_cn || '') + ' ' + (p.desc_cn || '') + ' ' + (p.active_cn || '') + ' ' + (p.category_cn || '')).toLowerCase();
+      return matchEn.includes(q) || matchCn.includes(q);
+    });
+  }
+  return list;
+});
 
-// Bilingual product text: prefer the active language, fall back to the other so a
-// missing translation never renders blank.
-const bi = (en, cn) => (i18n.lang === 'cn' ? (cn || en) : (en || cn));
-const titleOf = (p) => (p ? bi(p.title_en, p.title_cn) : '');
-const categoryOf = (p) => (p ? bi(p.category_en, p.category_cn) : '');
-const tagOf = (p) => (p ? bi(p.tag_en, p.tag_cn) : '');
-const descOf = (p) => (p ? bi(p.desc_en, p.desc_cn) : '');
-const gridDesc = (p) => (i18n.lang === 'cn' ? (p.grid_desc_cn || p.desc_cn || p.grid_desc_en || p.desc_en) : (p.grid_desc_en || p.desc_en || p.grid_desc_cn || p.desc_cn));
-const activeOf = (p) => (p ? bi(p.active_en, p.active_cn) : '');
-const skinOf = (p) => (p ? bi(p.skin_en, p.skin_cn) : '');
-const usageOf = (p) => (p ? bi(p.usage_en, p.usage_cn) : '');
-const money = (cents) => `$${(cents / 100).toFixed(2)} USD`;
+// Multi-language text helpers
+const titleOf = (p) => (p ? i18n.t(p.title_en, p.title_cn) : '');
+const categoryOf = (p) => (p ? i18n.t(p.category_en, p.category_cn) : '');
+const tagOf = (p) => (p ? i18n.t(p.tag_en, p.tag_cn) : '');
+const descOf = (p) => (p ? i18n.t(p.desc_en, p.desc_cn) : '');
+const gridDesc = (p) => (p ? i18n.t(p.grid_desc_en || p.desc_en, p.grid_desc_cn || p.desc_cn) : '');
+const activeOf = (p) => (p ? i18n.t(p.active_en, p.active_cn) : '');
+const skinOf = (p) => (p ? i18n.t(p.skin_en, p.skin_cn) : '');
+const usageOf = (p) => (p ? i18n.t(p.usage_en, p.usage_cn) : '');
+const money = (cents) => currencyStore.format(cents);
 
-function openProduct(p) { activeProduct.value = p; }
-function closeProduct() { activeProduct.value = null; }
+function openProduct(p) {
+  activeProduct.value = p;
+  modalQty.value = 1;
+}
+
+function closeProduct() {
+  activeProduct.value = null;
+}
+
 function addToBag(p) {
   cart.add(p.slug);
   ui.showToast(i18n.t('Added to bag', '已加入购物袋'));
 }
+
 function addAndClose(p) {
-  cart.add(p.slug);
+  for (let i = 0; i < modalQty.value; i++) {
+    cart.add(p.slug);
+  }
   ui.showToast(i18n.t('Added to bag', '已加入购物袋'));
   closeProduct();
 }
 
-onMounted(async () => {
-  try {
-    const data = await api.get('/products');
-    products.value = data.products || [];
-  } catch (e) {
-    products.value = [];
+function handleKeydown(e) {
+  if (e.key === 'Escape' && activeProduct.value) {
+    closeProduct();
   }
+}
+
+onMounted(() => {
+  productStore.fetchProducts();
+  document.addEventListener('keydown', handleKeydown);
+});
+
+onUnmounted(() => {
+  document.removeEventListener('keydown', handleKeydown);
 });
 </script>

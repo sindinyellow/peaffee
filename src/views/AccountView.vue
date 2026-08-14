@@ -117,11 +117,13 @@ import { onMounted, ref } from 'vue';
 import SiteHeader from '../components/site/SiteHeader.vue';
 import SiteFooter from '../components/site/SiteFooter.vue';
 import { useAuthStore } from '../stores/auth';
+import { useCurrencyStore } from '../stores/currency';
 import { useI18n } from '../stores/i18n';
 import api from '../api/client';
 
 const i18n = useI18n();
 const auth = useAuthStore();
+const currencyStore = useCurrencyStore();
 
 const tab = ref('login');
 const identifier = ref('');
@@ -146,7 +148,7 @@ const googleClientId = ref(null);
 
 const googleError = ref('');
 
-const money = (cents) => `$${(cents / 100).toFixed(2)} USD`;
+const money = (cents) => currencyStore.format(cents);
 const fmtDate = (iso) => (iso ? new Date(iso).toLocaleString() : '');
 
 async function initGoogle() {

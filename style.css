@@ -580,6 +580,54 @@ h1, h2, h3, h4 {
     color: var(--color-bg-primary);
 }
 
+/* Mobile Drawer — Language & Currency Switcher */
+.mobile-locales-block {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px 24px;
+    margin: 8px 0;
+    width: 100%;
+    max-width: 380px;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 12px;
+}
+.mobile-locale-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.mobile-locale-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+.mobile-locale-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+.mobile-locale-pill {
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--color-border);
+    border-radius: 99px;
+    background: #fff;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.mobile-locale-pill.active {
+    background: var(--shop-green, #1f3a2b);
+    color: #fff;
+    border-color: var(--shop-green, #1f3a2b);
+}
+
 /* Mobile Drawer — auth state */
 .mobile-auth {
     display: flex;
@@ -2836,10 +2884,10 @@ h1, h2, h3, h4 {
 .stat-item::before {
     content: '';
     display: block;
-    width: 28px;
-    height: 2px;
+    width: 18px;
+    height: 1.5px;
     background: var(--color-accent);
-    margin: 0 auto 14px;
+    margin: 0 auto 6px;
 }
 
 /* Mobile refinements: readability & tap targets */
@@ -3467,18 +3515,18 @@ h1, h2, h3, h4 {
     border-radius: 2px;
 }
 
-/* 适度放大的横向品牌数据信任条 */
+/* 精致紧凑的横向品牌数据信任条 */
 .stats-bar-section {
     background-color: #1F3A2B;
     color: #F4EFE6;
-    padding: 56px 0;
-    margin: 48px 0;
+    padding: 24px 0;
+    margin: 28px 0;
 }
 
 .stats-bar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    gap: 16px;
     align-items: center;
 }
 
@@ -3487,7 +3535,7 @@ h1, h2, h3, h4 {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 0 16px;
+    padding: 0 12px;
     position: relative;
 }
 
@@ -3495,35 +3543,46 @@ h1, h2, h3, h4 {
     content: '';
     position: absolute;
     right: 0;
-    top: 10%;
-    height: 80%;
+    top: 15%;
+    height: 70%;
     width: 1px;
-    background-color: rgba(255, 255, 255, 0.18);
+    background-color: rgba(255, 255, 255, 0.15);
 }
 
 .stat-number {
     font-family: var(--font-serif);
-    font-size: 42px;
+    font-size: 26px;
     font-weight: 500;
     color: #E6D2B5;
     line-height: 1.1;
-    margin-bottom: 8px;
-    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
 }
 
 .stat-label {
     font-family: var(--font-sans);
-    font-size: 13px;
-    color: rgba(244, 239, 230, 0.88);
-    letter-spacing: 0.05em;
-    line-height: 1.5;
-    max-width: 200px;
+    font-size: 11px;
+    color: rgba(244, 239, 230, 0.85);
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    max-width: 180px;
+    text-transform: uppercase;
 }
 
 @media (max-width: 768px) {
+    .stats-bar-section {
+        padding: 18px 0;
+        margin: 20px 0;
+    }
     .stats-bar {
         grid-template-columns: repeat(2, 1fr);
-        gap: 24px 12px;
+        gap: 16px 10px;
+    }
+    .stat-number {
+        font-size: 22px;
+    }
+    .stat-label {
+        font-size: 10px;
     }
     .stat-item:nth-child(2)::after {
         display: none;
@@ -3554,3 +3613,217 @@ h1, h2, h3, h4 {
 .direct-channels {
     display: none;
 }
+
+/* ---- Stats Bar Hover Micro-interactions ---- */
+.stat-item {
+    transition: transform .25s ease;
+}
+.stat-item:hover {
+    transform: translateY(-2px);
+}
+.stat-item:hover .stat-number {
+    color: #fff;
+    text-shadow: 0 0 12px rgba(230, 210, 181, 0.4);
+}
+
+/* ---- Customer Reviews Section ---- */
+.reviews-section {
+    padding: 80px 0;
+    background-color: var(--color-bg-primary, #FAF9F6);
+    border-top: 1px solid rgba(31, 58, 43, 0.08);
+}
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 48px;
+}
+.review-card {
+    background: #fff;
+    border: 1px solid rgba(31, 58, 43, 0.08);
+    border-radius: 12px;
+    padding: 32px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+.review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+.review-stars {
+    color: #c9933b;
+    font-size: 16px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+.review-quote {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text-primary, #1c1a17);
+    margin-bottom: 24px;
+    flex: 1;
+    font-style: italic;
+}
+.review-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 16px;
+    border-top: 1px solid rgba(31, 58, 43, 0.06);
+}
+.review-author strong {
+    display: block;
+    font-size: 13px;
+    color: #1f3a2b;
+}
+.review-location {
+    font-size: 11px;
+    color: #888;
+}
+.verified-badge {
+    font-size: 10px;
+    font-weight: 600;
+    color: #2f7d4f;
+    background: #e4f2ea;
+    padding: 3px 8px;
+    border-radius: 99px;
+    letter-spacing: .02em;
+}
+.review-product-tag {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #a08365;
+    font-weight: 500;
+}
+
+/* ---- FAQ Accordion Section ---- */
+.faq-section {
+    padding: 80px 0;
+    background-color: var(--color-bg-alt, #F4EFE6);
+    border-top: 1px solid rgba(31, 58, 43, 0.08);
+}
+.faq-accordion {
+    max-width: 820px;
+    margin: 40px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.faq-item {
+    background: #fff;
+    border: 1px solid rgba(31, 58, 43, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color .2s;
+}
+.faq-item.open {
+    border-color: #1f3a2b;
+}
+.faq-question {
+    width: 100%;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: #1f3a2b;
+    cursor: pointer;
+    font-weight: 500;
+}
+.faq-icon {
+    font-size: 20px;
+    color: #a08365;
+    font-weight: 300;
+    margin-left: 16px;
+    transition: transform .2s;
+}
+.faq-answer {
+    padding: 0 24px 22px;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.8;
+}
+.faq-answer p {
+    margin: 0;
+}
+
+/* ---- Product Star Ratings ---- */
+.product-card-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0 2px;
+}
+.rating-stars {
+    color: #c9933b;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+.rating-score {
+    font-size: 11px;
+    color: #888;
+    font-weight: 600;
+}
+.product-modal-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 12px;
+}
+
+@media (max-width: 768px) {
+    .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .reviews-section, .faq-section {
+        padding: 56px 0;
+    }
+    .faq-question {
+        font-size: 16px;
+        padding: 16px 18px;
+    }
+    .faq-answer {
+        padding: 0 18px 16px;
+    }
+}
+
+/* ---- Tawk.to Floating Bubble Compact Scaling ---- */
+/* 等比缩小右下角常驻悬浮球（约缩小 25%），且不影响点击展开后的聊天窗口 */
+iframe[title="chat widget"]:not([style*="height: 100%"]):not([style*="height: 5"]):not([style*="height: 6"]):not([style*="height: 7"]):not([style*="height: 8"]):not([style*="height: 9"]),
+div[style*="z-index: 2147483647"]:has(iframe:not([style*="height: 100%"]):not([style*="height: 5"]):not([style*="height: 6"]):not([style*="height: 7"])),
+#tawk-bubble-container,
+.tawk-min-container {
+    transform: scale(0.75) !important;
+    transform-origin: bottom right !important;
+    opacity: 0.9 !important;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease !important;
+}
+
+iframe[title="chat widget"]:not([style*="height: 100%"]):hover,
+div[style*="z-index: 2147483647"]:has(iframe:not([style*="height: 100%"])):hover,
+#tawk-bubble-container:hover,
+.tawk-min-container:hover {
+    opacity: 1 !important;
+    transform: scale(0.80) !important;
+}
+
+/* 隐藏 Tawk.to 自动触发的假“1条未读消息”小红点与弹窗提示 */
+iframe[title*="notification" i],
+iframe[title*="attention" i],
+#tawk-notification-container,
+div[class*="tawk-badge"],
+span[class*="tawk-badge"],
+.tawk-badge-count {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}

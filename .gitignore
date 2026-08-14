@@ -2,6 +2,7 @@ node_modules/
 .DS_Store
 dist/
 *.log
+.vscode/
 
 # Local environment & secrets
 .env

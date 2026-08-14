@@ -7,21 +7,7 @@
       <nav class="shop-nav" aria-label="Site navigation">
         <router-link to="/" class="nav-link">{{ i18n.t('Home', '首页') }}</router-link>
 
-        <div class="nav-dropdown-wrap" ref="shopDropdownRef" @mouseenter="shopMenuOpen = true" @mouseleave="shopMenuOpen = false">
-          <button type="button" class="nav-link nav-link-btn nav-link-caret" :class="{ open: shopMenuOpen }" :aria-expanded="shopMenuOpen" @click="shopMenuOpen = !shopMenuOpen">
-            {{ i18n.t('Shop', '产品系列') }}
-          </button>
-          <div v-if="shopMenuOpen" class="nav-dropdown" role="menu">
-            <router-link
-              v-for="c in categories"
-              :key="c.key"
-              :to="{ path: '/shop', query: c.key === 'all' ? {} : { category: c.key } }"
-              class="nav-dropdown-link"
-              role="menuitem"
-              @click="shopMenuOpen = false"
-            >{{ c.label }}</router-link>
-          </div>
-        </div>
+        <router-link to="/shop" class="nav-link">{{ i18n.t('Shop', '产品系列') }}</router-link>
 
         <router-link to="/about" class="nav-link">{{ i18n.t('Our Story', '品牌故事') }}</router-link>
         <router-link to="/" class="nav-link" @click.prevent="goContact">{{ i18n.t('Contact', '联系我们') }}</router-link>
@@ -36,7 +22,7 @@
 
         <!-- Multi-language Dropdown Selector -->
         <div class="lang-selector-dropdown" ref="langDropdownRef">
-          <button class="shop-lang-button" type="button" @click.stop="langMenuOpen = !langMenuOpen" :aria-expanded="langMenuOpen">
+          <button class="shop-lang-button" type="button" @click.stop="toggleLangMenu" :aria-expanded="langMenuOpen">
             <span>{{ i18n.currentLangObj.label }}</span>
             <svg class="lang-arrow" :class="{ open: langMenuOpen }" width="10" height="6" viewBox="0 0 10 6" fill="none">
               <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -57,7 +43,30 @@
           </ul>
         </div>
 
-        <router-link to="/cart" class="bag-button" aria-label="Open shopping bag">
+        <!-- Multi-currency Dropdown Selector -->
+        <div class="lang-selector-dropdown" ref="currencyDropdownRef">
+          <button class="shop-lang-button" type="button" @click.stop="toggleCurrencyMenu" :aria-expanded="currencyMenuOpen">
+            <span>{{ currencyStore.currency }}</span>
+            <svg class="lang-arrow" :class="{ open: currencyMenuOpen }" width="10" height="6" viewBox="0 0 10 6" fill="none">
+              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <ul v-if="currencyMenuOpen" class="lang-dropdown-menu" @click.stop>
+            <li v-for="item in CURRENCIES" :key="item.code">
+              <button
+                type="button"
+                class="lang-dropdown-item"
+                :class="{ active: currencyStore.currency === item.code }"
+                @click="selectCurrency(item.code)"
+              >
+                <span class="lang-code-badge">{{ item.flag }}</span>
+                <span class="lang-name">{{ item.label }}</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <router-link to="/cart" class="bag-button" :class="{ bump: isBumping }" aria-label="Open shopping bag">
           <span class="bag-text">{{ i18n.t('Bag', '购物袋') }}</span>
           <span class="bag-count">{{ cart.count }}</span>
         </router-link>
@@ -92,6 +101,36 @@
             </div>
           </div>
 
+          <!-- Mobile Language & Currency Selection -->
+          <div class="mobile-locales-block">
+            <div class="mobile-locale-row">
+              <span class="mobile-locale-label">{{ i18n.t('Language', '语言') }}</span>
+              <div class="mobile-locale-pills">
+                <button
+                  v-for="item in LANGUAGES"
+                  :key="item.code"
+                  type="button"
+                  class="mobile-locale-pill"
+                  :class="{ active: i18n.lang === item.code }"
+                  @click="selectLang(item.code)"
+                >{{ item.label }}</button>
+              </div>
+            </div>
+            <div class="mobile-locale-row">
+              <span class="mobile-locale-label">{{ i18n.t('Currency', '货币') }}</span>
+              <div class="mobile-locale-pills">
+                <button
+                  v-for="item in CURRENCIES"
+                  :key="item.code"
+                  type="button"
+                  class="mobile-locale-pill"
+                  :class="{ active: currencyStore.currency === item.code }"
+                  @click="selectCurrency(item.code)"
+                >{{ item.code }}</button>
+              </div>
+            </div>
+          </div>
+
           <div class="mobile-auth">
             <template v-if="auth.user">
               <span class="mobile-auth-email">{{ auth.user.email }}</span>
@@ -110,20 +149,35 @@ import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../../stores/auth';
 import { useCartStore } from '../../stores/cart';
+import { useCurrencyStore, CURRENCIES } from '../../stores/currency';
 import { useI18n, LANGUAGES } from '../../stores/i18n';
 
 const i18n = useI18n();
 const cart = useCartStore();
+const currencyStore = useCurrencyStore();
 const auth = useAuthStore();
 const router = useRouter();
 
 const menuOpen = ref(false);
 const langMenuOpen = ref(false);
+const currencyMenuOpen = ref(false);
 const langDropdownRef = ref(null);
-const shopMenuOpen = ref(false);
-const shopDropdownRef = ref(null);
+const currencyDropdownRef = ref(null);
 const toggleBtnRef = ref(null);
 const drawerRef = ref(null);
+const isBumping = ref(false);
+
+watch(
+  () => cart.count,
+  (newVal, oldVal) => {
+    if (newVal > (oldVal || 0)) {
+      isBumping.value = true;
+      setTimeout(() => {
+        isBumping.value = false;
+      }, 450);
+    }
+  }
+);
 
 const categories = computed(() => [
   { key: 'all', label: i18n.t('All products', '全部产品') },
@@ -132,9 +186,24 @@ const categories = computed(() => [
   { key: 'protection', label: i18n.t('Daily protection', '日间防护') },
 ]);
 
+function toggleLangMenu() {
+  langMenuOpen.value = !langMenuOpen.value;
+  if (langMenuOpen.value) currencyMenuOpen.value = false;
+}
+
+function toggleCurrencyMenu() {
+  currencyMenuOpen.value = !currencyMenuOpen.value;
+  if (currencyMenuOpen.value) langMenuOpen.value = false;
+}
+
 function selectLang(code) {
   i18n.setLang(code);
   langMenuOpen.value = false;
+}
+
+function selectCurrency(code) {
+  currencyStore.setCurrency(code);
+  currencyMenuOpen.value = false;
 }
 
 function closeMenu() {
@@ -143,7 +212,6 @@ function closeMenu() {
 
 function goContact() {
   closeMenu();
-  shopMenuOpen.value = false;
   const scroll = () => {
     const el = document.getElementById('contact');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -178,15 +246,14 @@ function handleClickOutside(event) {
   if (langDropdownRef.value && !langDropdownRef.value.contains(event.target)) {
     langMenuOpen.value = false;
   }
-  if (shopDropdownRef.value && !shopDropdownRef.value.contains(event.target)) {
-    shopMenuOpen.value = false;
+  if (currencyDropdownRef.value && !currencyDropdownRef.value.contains(event.target)) {
+    currencyMenuOpen.value = false;
   }
 }
 
 // Close the drawer if navigation happens outside a drawer link (e.g. logo tap).
 const removeAfterEach = router.afterEach(() => {
   if (menuOpen.value) menuOpen.value = false;
-  if (shopMenuOpen.value) shopMenuOpen.value = false;
 });
 
 onMounted(() => {
