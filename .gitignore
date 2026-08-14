@@ -9,6 +9,9 @@ dist/
 .env.local
 r2.config.json
 
+# Deploy manual (contains server layout details — local only, never pushed)
+/DEPLOY.md
+
 # Backend build artifacts & environment-specific settings
 backend/target/
 backend/mvn-settings.xml

@@ -42,7 +42,10 @@ cd .. && npm install && npm run dev
 - 商城：`http://localhost:5173/shop`
 - 管理后台：`http://localhost:5173/admin`（用 `ADMIN_EMAIL`/`ADMIN_PASSWORD` 登录）
 
-## 生产部署（Docker）
+## 生产部署
+
+> **线上实际部署方式**:本地构建产物 → systemd + nginx + Docker(仅数据库),**不使用 docker compose**。
+> 完整架构、组件清单、实测部署步骤与备份规范见 **[DEPLOY.md](DEPLOY.md)**。下面 Docker compose 仅作为可选的容器化部署参考。
 
 ```bash
 cp .env.example .env        # 填真实配置（见下）
