@@ -5,8 +5,9 @@
   "type": "module",
   "description": "Peaffee botanical skincare — Vue 3 SPA",
   "scripts": {
-    "dev": "vite",
     "build": "vite build",
+    "deploy": "node ../.agents/plugins/sindir-deploy/cli.mjs",
+    "optimize-images": "node scripts/optimize-images.js",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -19,6 +20,7 @@
     "@aws-sdk/client-s3": "^3.1103.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "dotenv": "^17.4.2",
+    "sharp": "^0.33.5",
     "vite": "^5.4.11"
   }
 }
