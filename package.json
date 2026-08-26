@@ -5,9 +5,9 @@
   "type": "module",
   "description": "Peaffee botanical skincare — Vue 3 SPA",
   "scripts": {
+    "dev": "vite",
     "build": "vite build",
-    "deploy": "node ../.agents/plugins/sindir-deploy/cli.mjs",
-    "optimize-images": "node scripts/optimize-images.js",
+    "deploy": "vite build && scp -r dist/* museskin:/opt/museskin/site/ && ssh museskin \"sudo chmod -R 755 /opt/museskin/site\"",
     "preview": "vite preview"
   },
   "dependencies": {
