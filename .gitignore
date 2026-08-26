@@ -15,3 +15,8 @@ r2.config.json
 # Backend build artifacts & environment-specific settings
 backend/target/
 backend/mvn-settings.xml
+
+# Local temp & IDE files
+.vscode/
+downloaded_product_images/
+
