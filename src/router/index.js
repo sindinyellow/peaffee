@@ -38,4 +38,27 @@ router.beforeEach(async (to) => {
   return true;
 });
 
+import { updateMeta } from '../utils/seo';
+
+const pageTitles = {
+  home: 'Botanical Skincare & Handcrafted Bathware',
+  shop: 'Shop All Products & Bath Tools',
+  cart: 'Your Shopping Bag',
+  checkout: 'Secure Checkout',
+  about: 'Our Story & Craft Atelier',
+  account: 'My Account',
+  'reset-password': 'Reset Password',
+  terms: 'Terms of Service',
+  privacy: 'Privacy Policy',
+  admin: 'Store Management Console',
+};
+
+router.afterEach((to) => {
+  if (to.name !== 'product-detail' && pageTitles[to.name]) {
+    updateMeta({
+      title: pageTitles[to.name],
+    });
+  }
+});
+
 export default router;

@@ -1,9 +1,10 @@
 import { defineStore } from 'pinia';
 import api from '../api/client';
+import { DEFAULT_CATALOG } from '../data/products';
 
 export const useProductStore = defineStore('products', {
   state: () => ({
-    list: [],
+    list: DEFAULT_CATALOG,
     loading: false,
     loaded: false,
   }),
@@ -16,10 +17,12 @@ export const useProductStore = defineStore('products', {
       this.loading = true;
       try {
         const data = await api.get('/products');
-        this.list = data.products || [];
-        this.loaded = true;
+        if (data?.products?.length) {
+          this.list = data.products;
+          this.loaded = true;
+        }
       } catch (err) {
-        console.error('Failed to fetch products:', err);
+        console.warn('API unavailable, keeping default catalog fallback:', err.message);
       } finally {
         this.loading = false;
       }
