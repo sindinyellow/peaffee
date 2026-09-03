@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="muse-bath-root" ref="pageRoot">
     <SiteHeader />
 
@@ -65,11 +65,13 @@ import HomeContact from '../components/home/HomeContact.vue';
 import HomeDrawer from '../components/home/HomeDrawer.vue';
 import { useCartStore } from '../stores/cart';
 import { useProductStore } from '../stores/products';
+import { useUiStore } from '../stores/ui';
 import { SITE } from '../config/site';
 import { updateMeta } from '../utils/seo';
 
 const cart = useCartStore();
 const productStore = useProductStore();
+const ui = useUiStore();
 const router = useRouter();
 
 const pageRoot = ref(null);
@@ -134,6 +136,7 @@ const featuredProducts = computed(() => {
 
 function addToCart(p) {
   cart.add(p.slug);
+  ui.openCart();
 }
 
 function addAllSelectedToCart() {
@@ -141,7 +144,7 @@ function addAllSelectedToCart() {
     if (item.slug) cart.add(item.slug);
   });
   drawerOpen.value = false;
-  router.push('/cart');
+  ui.openCart();
 }
 
 function handleRoutineToBag(routineResult) {

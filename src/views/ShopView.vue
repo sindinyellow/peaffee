@@ -70,11 +70,40 @@
           <div v-else class="shop-grid">
             <article v-for="p in visibleProducts" :key="p.slug" class="product-card">
               <div class="product-card-image">
-                <button type="button" @click="openProduct(p)" :aria-label="titleOf(p)">
-                  <img :src="p.image_url" :alt="titleOf(p)" loading="lazy" decoding="async" width="520" height="580">
-                </button>
+                <router-link :to="`/product/${p.slug}`" class="product-img-link" :aria-label="titleOf(p)">
+                  <img
+                    class="product-img-primary"
+                    :src="p.image_url"
+                    :alt="titleOf(p)"
+                    loading="lazy"
+                    decoding="async"
+                    width="520"
+                    height="580"
+                  />
+                  <img
+                    v-if="secondaryImageOf(p)"
+                    class="product-img-secondary"
+                    :src="secondaryImageOf(p)"
+                    :alt="titleOf(p)"
+                    loading="lazy"
+                    decoding="async"
+                    width="520"
+                    height="580"
+                  />
+                </router-link>
                 <span class="product-tag">{{ tagOf(p) }}</span>
+
+                <!-- Floating Quick Add Button on Hover -->
+                <button
+                  type="button"
+                  class="quick-add-btn"
+                  :aria-label="i18n.t('Quick Add to Bag', '快速加入购物袋')"
+                  @click.prevent.stop="addToBag(p)"
+                >
+                  + {{ i18n.t('Quick Add', '快速加购') }}
+                </button>
               </div>
+
               <div class="product-card-info">
                 <span class="product-card-category">{{ categoryOf(p) }}</span>
                 <div class="product-card-rating">
@@ -82,7 +111,7 @@
                   <span class="rating-score">4.9</span>
                 </div>
                 <div class="product-card-title-row">
-                  <button class="product-card-title" type="button" @click="openProduct(p)">{{ titleOf(p) }}</button>
+                  <router-link :to="`/product/${p.slug}`" class="product-card-title">{{ titleOf(p) }}</router-link>
                   <span class="product-card-price">{{ money(p.price_cents) }}</span>
                 </div>
                 <p class="product-card-description">{{ gridDesc(p) }}</p>
@@ -91,7 +120,7 @@
                     {{ i18n.t('Add to bag', '加入购物袋') }}
                   </button>
                   <button class="product-detail-link" type="button" @click="openProduct(p)">
-                    {{ i18n.t('Details', '查看详情') }}
+                    {{ i18n.t('Quick View', '快速预览') }}
                   </button>
                 </div>
               </div>
@@ -225,6 +254,19 @@ const skinOf = (p) => (p ? i18n.t(p.skin_en, p.skin_cn) : '');
 const usageOf = (p) => (p ? i18n.t(p.usage_en, p.usage_cn) : '');
 const money = (cents) => currencyStore.format(cents);
 
+const R2 = 'https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets';
+function secondaryImageOf(p) {
+  if (!p) return null;
+  if (p.secondary_image_url) return p.secondary_image_url;
+  if (p.slug.includes('rose-quartz')) return `${R2}/rose-quartz-ritual-set.webp`;
+  if (p.slug.includes('amethyst')) return `${R2}/amethyst-rejuvenating-detail.webp`;
+  if (p.slug.includes('jade')) return `${R2}/jade-facial-guasha.webp`;
+  if (p.slug.includes('brush')) return `${R2}/soft-bristle-body-brush.webp`;
+  if (p.category === 'face') return `${R2}/bath-asset-3.png`;
+  if (p.category === 'body') return `${R2}/bath-asset-2.png`;
+  return null;
+}
+
 function openProduct(p) {
   activeProduct.value = p;
   modalQty.value = 1;
@@ -236,15 +278,15 @@ function closeProduct() {
 
 function addToBag(p) {
   cart.add(p.slug);
-  ui.showToast(i18n.t('Added to bag', '已加入购物袋'));
+  ui.openCart();
 }
 
 function addAndClose(p) {
   for (let i = 0; i < modalQty.value; i++) {
     cart.add(p.slug);
   }
-  ui.showToast(i18n.t('Added to bag', '已加入购物袋'));
   closeProduct();
+  ui.openCart();
 }
 
 function handleKeydown(e) {
@@ -262,3 +304,97 @@ onUnmounted(() => {
   document.removeEventListener('keydown', handleKeydown);
 });
 </script>
+
+<style scoped>
+.product-card-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.product-img-link {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.12;
+  overflow: hidden;
+  background: #F4EFEA;
+}
+
+.product-img-primary,
+.product-img-secondary {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+
+.product-img-secondary {
+  opacity: 0;
+}
+
+.product-card:hover .product-img-secondary {
+  opacity: 1;
+  transform: scale(1.045);
+}
+
+.product-card:hover .product-img-primary {
+  transform: scale(1.045);
+}
+
+/* Floating Quick Add Button on hover */
+.quick-add-btn {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  opacity: 0;
+  background: rgba(250, 249, 246, 0.94);
+  backdrop-filter: blur(8px);
+  color: #1C1A17;
+  border: 1px solid rgba(28, 26, 23, 0.14);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.quick-add-btn:hover {
+  background: #1F3A2B;
+  color: #FFF;
+  border-color: #1F3A2B;
+  transform: translateX(-50%) translateY(0) scale(1.03);
+}
+
+.product-card:hover .quick-add-btn {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.product-card-title {
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.product-card-title:hover {
+  color: #1F3A2B;
+}
+
+/* Modal Enhancements */
+.product-modal-card {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+}
+</style>

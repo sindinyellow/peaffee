@@ -66,10 +66,16 @@
           </ul>
         </div>
 
-        <router-link to="/cart" class="bag-button" :class="{ bump: isBumping }" aria-label="Open shopping bag">
+        <button
+          type="button"
+          class="bag-button"
+          :class="{ bump: isBumping }"
+          aria-label="Open shopping bag"
+          @click="ui.openCart"
+        >
           <span class="bag-text">{{ i18n.t('Bag', '购物袋') }}</span>
           <span class="bag-count">{{ cart.count }}</span>
-        </router-link>
+        </button>
         <button ref="toggleBtnRef" class="mobile-nav-toggle" type="button" :class="{ active: menuOpen }"
                 :aria-label="i18n.t('Toggle navigation menu', '切换导航菜单')" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">
           <span class="bar"></span><span class="bar"></span><span class="bar"></span>
@@ -151,11 +157,13 @@ import { useAuthStore } from '../../stores/auth';
 import { useCartStore } from '../../stores/cart';
 import { useCurrencyStore, CURRENCIES } from '../../stores/currency';
 import { useI18n, LANGUAGES } from '../../stores/i18n';
+import { useUiStore } from '../../stores/ui';
 
 const i18n = useI18n();
 const cart = useCartStore();
 const currencyStore = useCurrencyStore();
 const auth = useAuthStore();
+const ui = useUiStore();
 const router = useRouter();
 
 const menuOpen = ref(false);

@@ -1,4 +1,4 @@
-﻿.product-detail-page {
+.product-detail-page {
   background: var(--bg, #fbfaf8);
   color: var(--fg, #1a1a1a);
   min-height: 100vh;
@@ -325,45 +325,50 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 18px;
-  background: #fff;
-  border: 1px solid var(--border, #ddd);
-  border-radius: 6px;
+  padding: 16px 20px;
+  background: #FFF;
+  border: 1px solid rgba(28, 26, 23, 0.12);
+  border-radius: 4px;
   text-align: left;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .variant-btn:hover {
-  border-color: #2D4C3A;
+  border-color: #B89C7E;
+  background: #FAF8F5;
 }
 .variant-btn.active {
-  border-color: #2D4C3A;
-  background: #f4f7f5;
-  box-shadow: inset 0 0 0 1px #2D4C3A;
+  border-color: #B89C7E;
+  background: #F7F4EE;
+  box-shadow: 0 4px 16px rgba(184, 156, 126, 0.15), inset 0 0 0 1px #B89C7E;
 }
 .variant-title {
   display: block;
-  font-weight: 600;
-  font-size: 14px;
-  color: #111;
+  font-family: var(--font-display, Georgia, serif);
+  font-weight: 500;
+  font-size: 16px;
+  color: #1C1A17;
 }
 .variant-title-badge {
-  background: #2D4C3A;
-  color: #fff;
+  background: #B89C7E;
+  color: #FFF;
+  font-family: var(--font-sans, sans-serif);
   font-size: 10px;
-  padding: 2px 6px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
   border-radius: 2px;
   margin-left: 6px;
 }
 .variant-desc {
   display: block;
   font-size: 12px;
-  color: #666;
-  margin-top: 2px;
+  color: #7A746B;
+  margin-top: 3px;
 }
 .variant-price {
   font: 600 14px/1 var(--font-mono, monospace);
-  color: #111;
+  color: #1C1A17;
 }
 
 /* Actions Block */
@@ -435,22 +440,25 @@
 
 /* Guarantee Box */
 .pdp-guarantee-card {
-  background: #fff;
-  border: 1px solid var(--border, #eee);
-  border-radius: 6px;
-  padding: 20px;
+  background: #F6F3EE;
+  border: 1px solid rgba(184, 156, 126, 0.25);
+  border-radius: 4px;
+  padding: 22px 24px;
   display: grid;
-  gap: 14px;
+  gap: 16px;
 }
 .pdp-guarantee-item strong {
   display: block;
+  font-family: var(--font-sans, sans-serif);
   font-size: 13px;
-  margin-bottom: 2px;
+  font-weight: 600;
+  color: #1C1A17;
+  margin-bottom: 3px;
 }
 .pdp-guarantee-item span {
   font-size: 12px;
-  color: #666;
-  line-height: 1.4;
+  color: #7A746B;
+  line-height: 1.55;
 }
 
 /* Tabs Section */

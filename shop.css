@@ -18,7 +18,7 @@
 .shop-skip-link { position: fixed; left: 16px; top: -60px; z-index: 1000; padding: 10px 14px; background: var(--shop-green); color: #fff !important; }
 .shop-skip-link:focus { top: 16px; }
 
-.shop-header { position: sticky; top: 0; z-index: 50; background: rgba(250, 249, 246, 0.94); border-bottom: 1px solid var(--shop-line); backdrop-filter: blur(14px); }
+.shop-header { position: sticky; top: 0; z-index: 50; background: rgba(250, 249, 246, 0.88); border-bottom: 1px solid rgba(184, 156, 126, 0.22); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 4px 24px rgba(28, 26, 23, 0.04); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 .shop-header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .shop-brand { display: inline-flex; align-items: center; flex-shrink: 0; }
 .shop-brand img { display: block; width: 148px; height: auto; filter: brightness(0); }
@@ -170,7 +170,9 @@
 .shop-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 22px; border: 1px solid transparent; font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; transition: background .25s ease, color .25s ease, transform .25s ease, border-color .25s ease; }
 .shop-button:hover { transform: translateY(-2px); }
 .shop-button-dark { background: var(--shop-green); color: #fff !important; }
-.shop-button-dark:hover { background: var(--shop-green-dark); }
+.shop-button-dark:hover { background: var(--shop-green-dark); box-shadow: 0 6px 20px rgba(31, 58, 43, 0.22); }
+.shop-button-gold { background: #B89C7E; color: #FFF !important; border-color: #B89C7E; }
+.shop-button-gold:hover { background: #a88b6c; border-color: #a88b6c; box-shadow: 0 6px 20px rgba(184, 156, 126, 0.28); }
 .shop-button-light { border-color: var(--shop-line); background: transparent; color: var(--shop-ink) !important; }
 .shop-button-light:hover { border-color: var(--shop-green); color: var(--shop-green) !important; }
 .shop-button-full { width: 100%; }
