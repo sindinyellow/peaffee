@@ -4,16 +4,19 @@ import { defineStore } from 'pinia';
 export const useUiStore = defineStore('ui', {
   state: () => ({
     toast: null,
+    toastAction: null,
     toastTimer: null,
     cartDrawerOpen: false,
   }),
   actions: {
-    showToast(message) {
+    showToast(message, action = null) {
       this.toast = message;
+      this.toastAction = action;
       clearTimeout(this.toastTimer);
       this.toastTimer = setTimeout(() => {
         this.toast = null;
-      }, 2400);
+        this.toastAction = null;
+      }, 2600);
     },
     openCart() {
       this.cartDrawerOpen = true;

@@ -66,12 +66,14 @@ import HomeDrawer from '../components/home/HomeDrawer.vue';
 import { useCartStore } from '../stores/cart';
 import { useProductStore } from '../stores/products';
 import { useUiStore } from '../stores/ui';
+import { useI18n } from '../stores/i18n';
 import { SITE } from '../config/site';
 import { updateMeta } from '../utils/seo';
 
 const cart = useCartStore();
 const productStore = useProductStore();
 const ui = useUiStore();
+const i18n = useI18n();
 const router = useRouter();
 
 const pageRoot = ref(null);
@@ -136,7 +138,10 @@ const featuredProducts = computed(() => {
 
 function addToCart(p) {
   cart.add(p.slug);
-  ui.openCart();
+  ui.showToast(i18n.t('Added to shopping bag', '已成功加入购物袋'), {
+    label: i18n.t('View Bag', '查看购物袋'),
+    handler: () => ui.openCart(),
+  });
 }
 
 function addAllSelectedToCart() {
@@ -144,7 +149,10 @@ function addAllSelectedToCart() {
     if (item.slug) cart.add(item.slug);
   });
   drawerOpen.value = false;
-  ui.openCart();
+  ui.showToast(i18n.t('Selected instruments added to bag', '已将所选器具加入购物袋'), {
+    label: i18n.t('View Bag', '查看购物袋'),
+    handler: () => ui.openCart(),
+  });
 }
 
 function handleRoutineToBag(routineResult) {

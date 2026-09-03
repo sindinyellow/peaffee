@@ -347,7 +347,10 @@ function handleAddToCart() {
   for (let i = 0; i < quantity.value; i++) {
     cart.add(product.value.slug);
   }
-  ui.openCart();
+  ui.showToast(i18n.t('Added to shopping bag', '已成功加入购物袋'), {
+    label: i18n.t('View Bag', '查看购物袋'),
+    handler: () => ui.openCart(),
+  });
 }
 
 function handleBuyNow() {
@@ -362,7 +365,10 @@ function addBundleToBag() {
   if (!product.value || !bundlePairProduct.value) return;
   cart.add(product.value.slug);
   cart.add(bundlePairProduct.value.slug);
-  ui.openCart();
+  ui.showToast(i18n.t('Ritual Duo added to bag!', '整套护肤仪式组合已加入购物袋！'), {
+    label: i18n.t('View Bag', '查看购物袋'),
+    handler: () => ui.openCart(),
+  });
 }
 
 function toggleWishlist() {

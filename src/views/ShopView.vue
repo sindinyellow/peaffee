@@ -278,7 +278,10 @@ function closeProduct() {
 
 function addToBag(p) {
   cart.add(p.slug);
-  ui.openCart();
+  ui.showToast(i18n.t('Added to shopping bag', '已成功加入购物袋'), {
+    label: i18n.t('View Bag', '查看购物袋'),
+    handler: () => ui.openCart(),
+  });
 }
 
 function addAndClose(p) {
@@ -286,7 +289,10 @@ function addAndClose(p) {
     cart.add(p.slug);
   }
   closeProduct();
-  ui.openCart();
+  ui.showToast(i18n.t('Added to shopping bag', '已成功加入购物袋'), {
+    label: i18n.t('View Bag', '查看购物袋'),
+    handler: () => ui.openCart(),
+  });
 }
 
 function handleKeydown(e) {
