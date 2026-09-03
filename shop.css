@@ -152,7 +152,43 @@
 .bag-text { display: inline; }
 .bag-count { min-width: 21px; height: 21px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--shop-green); color: #fff; font-size: 10px; letter-spacing: 0; }
 
+.header-pdp-close-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px 6px 11px;
+    border: 1px solid rgba(28, 26, 23, 0.16);
+    border-radius: 999px;
+    background: rgba(28, 26, 23, 0.04);
+    color: var(--shop-ink);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .25s cubic-bezier(.22, 1, .36, 1);
+    line-height: 1;
+}
+.header-pdp-close-btn:hover {
+    background: var(--shop-green);
+    color: #fff;
+    border-color: var(--shop-green);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(31, 58, 43, 0.22);
+}
+.pdp-close-cross {
+    font-size: 11px;
+    font-weight: 700;
+}
+.pdp-close-text {
+    line-height: 1;
+}
+
 /* Very small screens: drop redundant Shop pill + bag label, shrink logo to fit */
+@media (max-width: 640px) {
+    .header-pdp-close-btn { padding: 6px 10px; gap: 4px; }
+    .header-pdp-close-btn .pdp-close-text { display: none; }
+}
 @media (max-width: 400px) {
     .mobile-header-shop-btn { display: none; }
     .bag-text { display: none; }

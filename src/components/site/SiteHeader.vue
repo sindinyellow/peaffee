@@ -76,6 +76,20 @@
           <span class="bag-text">{{ i18n.t('Bag', '购物袋') }}</span>
           <span class="bag-count">{{ cart.count }}</span>
         </button>
+
+        <!-- Fixed PDP Close / Back to Shop Button inside Header -->
+        <button
+          v-if="isProductDetail"
+          type="button"
+          class="header-pdp-close-btn"
+          :aria-label="i18n.t('Back to Shop', '返回商城')"
+          :title="i18n.t('Back to Shop', '返回商城')"
+          @click="handleClosePdp"
+        >
+          <span class="pdp-close-cross">✕</span>
+          <span class="pdp-close-text">{{ i18n.t('Shop', '返回商城') }}</span>
+        </button>
+
         <button ref="toggleBtnRef" class="mobile-nav-toggle" type="button" :class="{ active: menuOpen }"
                 :aria-label="i18n.t('Toggle navigation menu', '切换导航菜单')" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">
           <span class="bar"></span><span class="bar"></span><span class="bar"></span>
@@ -152,7 +166,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '../../stores/auth';
 import { useCartStore } from '../../stores/cart';
 import { useCurrencyStore, CURRENCIES } from '../../stores/currency';
@@ -164,7 +178,18 @@ const cart = useCartStore();
 const currencyStore = useCurrencyStore();
 const auth = useAuthStore();
 const ui = useUiStore();
+const route = useRoute();
 const router = useRouter();
+
+const isProductDetail = computed(() => route.name === 'product-detail' || (route.path && route.path.startsWith('/product/')));
+
+function handleClosePdp() {
+  if (window.history.length > 1 && window.history.state?.back) {
+    router.back();
+  } else {
+    router.push('/shop');
+  }
+}
 
 const menuOpen = ref(false);
 const langMenuOpen = ref(false);

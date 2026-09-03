@@ -56,16 +56,6 @@
                 {{ i18n.t('Next', '下一件') }} →
               </button>
             </div>
-            <button
-              type="button"
-              class="pdp-close-btn"
-              :aria-label="i18n.t('Close details', '关闭详情并返回')"
-              :title="i18n.t('Close details and return', '关闭详情并返回')"
-              @click="handleClose"
-            >
-              <span class="pdp-close-icon" aria-hidden="true">✕</span>
-              <span class="pdp-close-label">{{ i18n.t('Close', '关闭') }}</span>
-            </button>
           </div>
         </nav>
 
