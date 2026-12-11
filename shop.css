@@ -1,4 +1,7 @@
 /* Peaffee same-site shop experience */
+/* Tokens live on :root so pages without .shop-page (Home, PDP) and shared
+   components (header, footer, cart drawer) resolve them too. */
+:root,
 .shop-page {
     --shop-ink: #1c1a17;
     --shop-muted: #746f67;
@@ -7,6 +10,8 @@
     --shop-cream: #faf9f6;
     --shop-sand: #f1ede5;
     --shop-line: rgba(28, 26, 23, 0.12);
+}
+.shop-page {
     background: var(--shop-cream);
     color: var(--shop-ink);
 }
@@ -189,12 +194,6 @@
     .header-pdp-close-btn { padding: 6px 10px; gap: 4px; }
     .header-pdp-close-btn .pdp-close-text { display: none; }
 }
-@media (max-width: 400px) {
-    .mobile-header-shop-btn { display: none; }
-    .bag-text { display: none; }
-    .shop-brand img { width: 100px; }
-    .shop-header-actions { gap: 6px; }
-}
 
 
 .shop-hero { overflow: hidden; background: var(--shop-sand); }
@@ -365,6 +364,15 @@
     .product-modal-body { grid-template-columns: 1fr; gap: 24px; }
     .product-modal-image { max-height: 300px; object-fit: cover; }
     .checkout-form-grid { grid-template-columns: 1fr; gap: 0; }
+}
+/* Very small screens. Must come after the 700px block above, which would
+   otherwise re-show the Shop pill and enlarge the logo. */
+@media (max-width: 400px) {
+    .mobile-header-shop-btn { display: none; }
+    .bag-text { display: none; }
+    .shop-brand img { width: 100px; }
+    .shop-header-inner { gap: 8px; }
+    .shop-header-actions { gap: 6px; }
 }
 @media (max-width: 420px) {
     .shop-grid { grid-template-columns: 1fr; }

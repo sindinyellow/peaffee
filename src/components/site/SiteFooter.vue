@@ -91,9 +91,8 @@ function submitNewsletter() {
 
 <style scoped>
 .footer-trust-bar {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--shop-line);
   padding: 24px 0;
-  background: rgba(0, 0, 0, 0.12);
 }
 .footer-trust-grid {
   display: grid;
@@ -106,13 +105,13 @@ function submitNewsletter() {
   align-items: center;
   gap: 10px;
   justify-content: center;
-  color: rgba(244, 239, 230, 0.85);
+  color: var(--shop-ink);
 }
 .trust-icon {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  color: #e6d2b5;
+  color: #9a7b55;
 }
 .trust-text {
   font-size: 11px;
@@ -122,7 +121,8 @@ function submitNewsletter() {
 
 .footer-newsletter-section {
   padding: 48px 0 36px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--shop-line);
+  margin-bottom: 42px;
 }
 .footer-newsletter-inner {
   display: flex;
@@ -134,13 +134,13 @@ function submitNewsletter() {
 .newsletter-copy h3 {
   font-family: var(--font-serif);
   font-size: 24px;
-  color: #faf9f6;
+  color: var(--shop-ink);
   font-weight: 400;
   margin-bottom: 6px;
 }
 .newsletter-copy p {
   font-size: 13px;
-  color: rgba(244, 239, 230, 0.75);
+  color: var(--shop-muted);
 }
 .newsletter-form {
   min-width: 320px;
@@ -154,26 +154,26 @@ function submitNewsletter() {
 .newsletter-input {
   flex: 1;
   padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
-  color: #fff;
+  background: var(--shop-cream);
+  border: 1px solid var(--shop-line);
+  border-radius: 0;
+  color: var(--shop-ink);
   font-size: 13px;
   outline: none;
   transition: border-color .2s;
 }
 .newsletter-input:focus {
-  border-color: #e6d2b5;
+  border-color: var(--shop-ink);
 }
 .newsletter-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--shop-muted);
 }
 .newsletter-submit-btn {
   padding: 12px 20px;
-  background: #e6d2b5;
-  color: #1f3a2b;
+  background: var(--shop-ink);
+  color: #fff;
   border: none;
-  border-radius: 4px;
+  border-radius: 0;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .06em;
@@ -186,7 +186,7 @@ function submitNewsletter() {
   opacity: 0.9;
 }
 .newsletter-success-msg {
-  color: #a8d5ba;
+  color: var(--shop-green);
   font-size: 12px;
   margin-top: 8px;
 }
@@ -212,10 +212,15 @@ function submitNewsletter() {
   cursor: pointer;
   padding: 0;
   font-family: inherit;
-  font-size: inherit;
-  color: inherit;
+  /* match the router-link styling in .shop-footer-links a */
+  color: var(--shop-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: color .25s ease;
 }
 .footer-chat-btn:hover {
-  color: #e6d2b5;
+  color: var(--shop-green);
 }
 </style>

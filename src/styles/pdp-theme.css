@@ -1002,6 +1002,27 @@
     flex-direction: column;
     align-items: stretch;
   }
+  .bundle-items-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .bundle-item {
+    min-width: 0;
+  }
+  .bundle-item img {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+  .bundle-item-info {
+    min-width: 0;
+  }
+  .bundle-plus {
+    align-self: center;
+    font-size: 18px;
+    line-height: 1;
+  }
   .sticky-product-info {
     display: none;
   }

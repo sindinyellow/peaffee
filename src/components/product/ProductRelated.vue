@@ -53,13 +53,13 @@
           v-for="rel in relatedProducts"
           :key="rel.slug"
           :to="`/product/${rel.slug}`"
-          class="related-product-card"
+          class="related-card"
         >
-          <div class="related-img-box">
+          <div class="related-image-wrap">
             <img :src="rel.image_url" :alt="titleOf(rel)" loading="lazy" />
+            <span class="related-tag">{{ tagOf(rel) }}</span>
           </div>
           <div class="related-info">
-            <span class="related-tag">{{ tagOf(rel) }}</span>
             <h4>{{ titleOf(rel) }}</h4>
             <span class="related-price">{{ money(rel.price_cents) }}</span>
           </div>
