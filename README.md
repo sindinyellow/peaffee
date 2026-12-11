@@ -13,7 +13,7 @@ Spring Boot 3（backend/，Java 17）  ── JWT 无状态认证
  ├─ JPA + Flyway → PostgreSQL（users/products/orders/order_items/inquiries）
  ├─ PayPal REST v2 + 西联汇款（文件上传 + 人工确认）
  ├─ Spring Mail + Thymeleaf（5 类邮件，无 SMTP 时日志降级）
- └─ 启动时幂等种子（12 商品 + 管理员）
+ └─ 启动时种子（商品只在 slug 不存在时插入，不覆盖后台修改 + 管理员）
 ```
 
 - **前端**：Vue 3 + Vite + Vue Router + Pinia + axios（`src/`），复用原有 `style.css` / `shop.css` 保持视觉一致

@@ -17,8 +17,13 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /**
- * Idempotent seed: 12 catalog products (from seed-products.json) + the admin
+ * Idempotent seed: catalog products (from seed-products.json) + the admin
  * user from env (BCrypt hash must be computed at runtime). Runs after Flyway.
+ *
+ * Products are insert-only: a product whose slug already exists is left
+ * untouched, so price, stock, copy and status edited in the admin console (or
+ * decremented by orders) survive restarts. To change existing rows in bulk,
+ * write a Flyway migration.
  */
 @Component
 public class DataSeeder implements CommandLineRunner {
@@ -74,19 +79,17 @@ public class DataSeeder implements CommandLineRunner {
             }
             drafts = objectMapper.readValue(in, ProductDraft[].class);
         }
+        int created = 0;
         for (ProductDraft d : drafts) {
-            Product product = productRepository.findBySlug(d.slug()).orElseGet(Product::new);
-            boolean isNew = product.getId() == null;
-            apply(product, d);
-            // Status is managed from the admin console (and migrations) once a product
-            // exists; only new rows take it from the seed, so a restart never undoes
-            // a take-down or re-activation.
-            if (isNew) {
-                product.setStatus(Product.ProductStatus.valueOf(d.status()));
+            if (productRepository.findBySlug(d.slug()).isPresent()) {
+                continue;
             }
+            Product product = new Product();
+            apply(product, d);
             productRepository.save(product);
+            created++;
         }
-        log.info("Seeded {} products", drafts.length);
+        log.info("Product seed: {} created, {} already present", created, drafts.length - created);
     }
 
     private void seedAdmin() {
@@ -138,6 +141,7 @@ public class DataSeeder implements CommandLineRunner {
         p.setPriceCents(d.priceCents());
         p.setStock(d.stock());
         p.setImageUrl(d.imageUrl());
+        p.setStatus(Product.ProductStatus.valueOf(d.status()));
         p.setFeatured(d.featured());
         p.setSortOrder(d.sortOrder());
     }
