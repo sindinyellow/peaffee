@@ -214,9 +214,8 @@ watch(
 
 const categories = computed(() => [
   { key: 'all', label: i18n.t('All products', '全部产品') },
-  { key: 'face', label: i18n.t('Face care', '面部护理') },
-  { key: 'body', label: i18n.t('Body care', '身体护理') },
-  { key: 'protection', label: i18n.t('Daily protection', '日间防护') },
+  { key: 'face', label: i18n.t('Face tools', '面部器具') },
+  { key: 'body', label: i18n.t('Bath brushes', '沐浴刷') },
 ]);
 
 function toggleLangMenu() {

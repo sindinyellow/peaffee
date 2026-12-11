@@ -87,12 +87,11 @@ const bathTools = [
   { id: 'product-heart-rose-quartz', slug: 'the-heart-rose-quartz-sculptor', index: '02', nameCn: '心形粉晶焕肤板', nameEn: 'Heart Rose Quartz Sculptor', metaCn: '经典心形 · 精准提拉', metaEn: 'Heart Contour · Jawline Sculpt', price: '$36.00', img: `${R2}/heart-rose-quartz-sculptor.webp` },
   { id: 'product-rose-quartz-guasha', slug: 'the-rose-quartz-facial-guasha', index: '03', nameCn: '粉水晶玉石面部刮痧板', nameEn: 'Rose Quartz Facial Gua Sha', metaCn: '天然A级粉晶 · 经典翼型', metaEn: 'Grade-A Crystal · Wing Silhouette', price: '$32.00', img: `${R2}/rose-quartz-facial-guasha.webp` },
   { id: 'product-rose-quartz-set', slug: 'the-rose-quartz-ritual-set', index: '04', nameCn: '粉色爱心刮痧板套装', nameEn: 'Rose Quartz Ritual Set', metaCn: '双效塑颜 · 奢宠礼盒', metaEn: 'Dual Sculptor · Luxury Set', price: '$58.00', img: `${R2}/rose-quartz-ritual-set.webp` },
-  { id: 'product-amethyst-sculptor', slug: 'the-amethyst-sculpting-board', index: '05', nameCn: '天然紫晶焕肤板', nameEn: 'Amethyst Sculpting Board', metaCn: '天然深紫晶 · 恒温冰润', metaEn: 'Raw Amethyst · Sub-zero Cooling', price: '$48.00', img: `${R2}/amethyst-sculpting-board.webp` },
+  { id: 'product-amethyst-sculptor', slug: 'the-amethyst-sculpting-board', index: '05', nameCn: '天然紫晶焕肤板', nameEn: 'Amethyst Sculpting Board', metaCn: '天然深紫晶 · 贴肤微凉', metaEn: 'Raw Amethyst · Naturally Cool', price: '$48.00', img: `${R2}/amethyst-sculpting-board.webp` },
   { id: 'product-amethyst-guasha', slug: 'the-amethyst-facial-guasha', index: '06', nameCn: '天然紫水晶刮痧板', nameEn: 'Amethyst Facial Gua Sha', metaCn: '多弧度精雕 · 经络舒缓', metaEn: 'Multi-curve Gem · Meridian Relief', price: '$42.00', img: `${R2}/amethyst-facial-guasha.webp` },
-  { id: 'product-sandalwood-guasha', slug: 'the-amethyst-facial-guasha', index: '07', nameCn: '檀木玉石经络焕肤板', nameEn: 'Sandalwood & Stone Board', metaCn: '天然木纹 · 穴位雕塑', metaEn: 'Natural Wood Grain · Acupressure', price: '$39.00', img: `${R2}/amethyst-rejuvenating-detail.webp` },
-  { id: 'product-jade-guasha', slug: 'the-jade-facial-guasha', index: '08', nameCn: '天然玉石面部刮痧板', nameEn: 'Jade Facial Gua Sha', metaCn: '天然翡翠岫玉 · 调和气血', metaEn: 'Authentic Green Jade · Harmonizing', price: '$35.00', img: `${R2}/jade-facial-guasha.webp` },
-  { id: 'product-bath-brush', slug: 'the-botanical-bath-brush', index: '09', nameCn: '天然木柄沐浴刷', nameEn: 'Botanical Bath Brush', metaCn: '环保荷木 · 天然猪鬃', metaEn: 'FSC Lotus Wood · Pure Bristles', price: '$28.00', img: `${R2}/botanical-bath-brush.webp` },
-  { id: 'product-soft-brush', slug: 'the-soft-bristle-body-brush', index: '10', nameCn: '软毛身体舒活刷', nameEn: 'Soft Bristle Body Brush', metaCn: '高密柔丝 · 绵密起泡', metaEn: 'Cloud Microfilaments · Rich Foam', price: '$24.00', img: `${R2}/soft-bristle-body-brush.webp` },
+  { id: 'product-jade-guasha', slug: 'the-jade-facial-guasha', index: '07', nameCn: '天然玉石面部刮痧板', nameEn: 'Jade Facial Gua Sha', metaCn: '天然绿玉 · 经典刮痧', metaEn: 'Natural Green Jade · Classic Gua Sha', price: '$35.00', img: `${R2}/jade-facial-guasha.webp` },
+  { id: 'product-bath-brush', slug: 'the-botanical-bath-brush', index: '08', nameCn: '天然木柄沐浴刷', nameEn: 'Botanical Bath Brush', metaCn: '环保荷木 · 天然猪鬃', metaEn: 'Lotus Wood · Natural Bristles', price: '$28.00', img: `${R2}/botanical-bath-brush.webp` },
+  { id: 'product-soft-brush', slug: 'the-soft-bristle-body-brush', index: '09', nameCn: '软毛身体舒活刷', nameEn: 'Soft Bristle Body Brush', metaCn: '高密柔丝 · 绵密起泡', metaEn: 'Cloud Microfilaments · Rich Foam', price: '$24.00', img: `${R2}/soft-bristle-body-brush.webp` },
 ];
 
 const selectedIds = ref([]);
@@ -102,7 +101,9 @@ function loadSelection() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) selectedIds.value = parsed;
+      // Drop ids of tools that no longer exist (e.g. the removed sandalwood board).
+      const known = new Set(bathTools.map((t) => t.id));
+      if (Array.isArray(parsed)) selectedIds.value = parsed.filter((id) => known.has(id));
     }
   } catch (e) {
     selectedIds.value = [];
@@ -133,7 +134,7 @@ const selectedList = computed(() => {
 });
 
 const featuredProducts = computed(() => {
-  return productStore.list.slice(0, 6);
+  return productStore.visibleList.slice(0, 6);
 });
 
 function addToCart(p) {
@@ -161,9 +162,6 @@ function handleRoutineToBag(routineResult) {
   selectedIds.value = Array.from(set);
   saveSelection();
 
-  if (routineResult.productSlugs) {
-    routineResult.productSlugs.forEach((slug) => cart.add(slug));
-  }
   drawerOpen.value = true;
 }
 
@@ -175,8 +173,7 @@ function handleKeydown(e) {
 
 onMounted(async () => {
   updateMeta({
-    title: 'PEAFFEE | Botanical Skincare & Daily Rituals',
-    description: 'Bespoke luxury botanical skincare and handcrafted bathware. Formulated for mindful daily rituals.',
+    description: 'Hand-polished rose quartz, amethyst and jade gua sha tools and lotus-wood bath brushes, made for a slower daily ritual.',
   });
   loadSelection();
   window.addEventListener('keydown', handleKeydown);

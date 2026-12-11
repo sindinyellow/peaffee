@@ -4,9 +4,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">{{ i18n.t('The Collections', '产品系列') }}</p>
-          <h2>{{ i18n.t('Complete Care for Every Skin.', '精研器具，回应每一种日常仪式。') }}</h2>
+          <h2>{{ i18n.t('Stone for the Face. Wood for the Bath.', '晶石塑颜，木刷沐浴。') }}</h2>
         </div>
-        <p class="lead">{{ i18n.t('From natural gemstone sculpting tools to handcrafted botanical bath brushes — crafted for simple, daily keepable sanctuaries.', '从天然矿物晶石刮痧板到手工荷木沐浴刷——专为可以轻松坚持的日常仪式而调配。') }}</p>
+        <p class="lead">{{ i18n.t('Natural crystal gua sha for the face and handcrafted brushes for the body: two simple lines, made for everyday use.', '面部用天然晶石刮痧板，身体用手工沐浴刷：两条简单的产品线，为每天使用而做。') }}</p>
       </div>
 
       <div class="cat-grid">
@@ -52,15 +52,15 @@ const collectionCards = computed(() => [
     key: 'body',
     title: i18n.t('Body Care & Bathware', '身体沐浴器具'),
     sub: i18n.t('Lotus Wood Brush · Soft Foam Brush', '长柄荷木刷 · 软毛舒活刷'),
-    desc: i18n.t('FSC certified wood and ultra-soft microfilaments for gentle polish and rich lather.', '长柄荷木天然猪鬃与高密云柔软丝，温和去除角质，深层净化肌肤毛孔。'),
-    tag: i18n.t('Deep Cleanse', '深层净透'),
+    desc: i18n.t('Lotus wood with natural bristles, or ultra-soft microfilaments for gentle polish and rich lather.', '荷木手柄配天然猪鬃，或高密柔软细丝：温和去除角质，打出细密泡沫。'),
+    tag: i18n.t('Lotus Wood', '荷木'),
     img: `${R2}/botanical-bath-brush.webp`,
   },
   {
     key: 'face',
     title: i18n.t('Sculpting Ritual Sets', '双效奢宠礼盒'),
     sub: i18n.t('Heart Contour · Precision Stone · Luxury Box', '心形板 · 局部精雕 · 礼盒装'),
-    desc: i18n.t('Complete dual-tool spa ritual collection for synchronized contour lifting and acupressure.', '院线级粉晶美肤礼盒，兼顾全脸紧致提拉与局部精细点穴，自用与送礼皆宜。'),
+    desc: i18n.t('Two rose quartz tools in a gift pouch: one for broad contour strokes, one for detail work.', '两件粉晶工具配礼袋：一件用于全脸大面积推刮，一件用于局部细节，自用送礼皆宜。'),
     tag: i18n.t('Ritual Suite', '双效礼盒'),
     img: `${R2}/rose-quartz-ritual-set.webp`,
   },

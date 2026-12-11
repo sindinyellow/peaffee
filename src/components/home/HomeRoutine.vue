@@ -4,7 +4,7 @@
       <div class="routine-copy">
         <p class="eyebrow">{{ i18n.t('Build Your Routine', '构建你的仪式') }}</p>
         <h2 data-od-id="routine-title">{{ i18n.t('Shape Your Bath Sanctuary.', '构建你的沐浴圣所。') }}</h2>
-        <p class="lead">{{ i18n.t('Choose your timing, tactile preference and focus — we instantly curate a disciplined, complete daily routine.', '选择你的时间、肤感与目标，我们会即时组合一套克制而完整的日常仪式。') }}</p>
+        <p class="lead">{{ i18n.t('Choose your timing, touch and focus, and we will suggest three tools that work together.', '选择时间、触感与重点，我们会为你搭配三件可以一起使用的器具。') }}</p>
       </div>
 
       <div class="routine-panel">
@@ -82,7 +82,7 @@
           <p>{{ routineResult.itemsText }}</p>
           <div class="routine-actions">
             <button class="btn btn-primary" type="button" @click="$emit('addRoutineToBag', routineResult)">
-              {{ i18n.t('Add Ritual Trio to Bag', '一键添加此组合至选品单') }}
+              {{ i18n.t('Add Trio to Selection', '一键添加此组合至选品单') }}
             </button>
             <router-link to="/shop" class="btn btn-ghost btn-arrow">
               {{ i18n.t('Explore in Shop', '在商店选购完整系列') }}
@@ -117,7 +117,6 @@ const routineResult = computed(() => {
       title: isCn ? '你的晨间唤醒仪式' : 'Your Morning Awakening Ritual',
       itemsText: isCn ? '云朵粉晶焕肤板 · 天然木柄沐浴刷 · 软毛身体舒活刷' : 'Cloud Rose Quartz Sculptor · Botanical Bath Brush · Soft Bristle Brush',
       toolIds: ['product-cloud-rose-quartz', 'product-bath-brush', 'product-soft-brush'],
-      productSlugs: ['the-active-serum', 'the-gentle-cleanser'],
     };
   }
 
@@ -126,16 +125,14 @@ const routineResult = computed(() => {
       title: isCn ? '你的深层净化仪式' : 'Your Deep Clarifying Ritual',
       itemsText: isCn ? '天然紫晶焕肤板 · 天然紫水晶刮痧板 · 天然木柄沐浴刷' : 'Amethyst Sculpting Board · Amethyst Gua Sha · Botanical Bath Brush',
       toolIds: ['product-amethyst-sculptor', 'product-amethyst-guasha', 'product-bath-brush'],
-      productSlugs: ['the-clay-mask', 'the-active-serum'],
     };
   }
 
   if (time === 'night' && touch === 'gentle' && goal === 'relief') {
     return {
       title: isCn ? '你的夜间舒缓仪式' : 'Your Nighttime Calming Ritual',
-      itemsText: isCn ? '心形粉晶焕肤板 · 天然玉石刮痧板 · 檀木玉石经络焕肤板' : 'Heart Rose Quartz · Jade Facial Gua Sha · Sandalwood Stone Board',
-      toolIds: ['product-heart-rose-quartz', 'product-jade-guasha', 'product-sandalwood-guasha'],
-      productSlugs: ['the-luxury-cream', 'the-overnight-veil'],
+      itemsText: isCn ? '心形粉晶焕肤板 · 天然玉石刮痧板 · 天然紫水晶刮痧板' : 'Heart Rose Quartz · Jade Facial Gua Sha · Amethyst Gua Sha',
+      toolIds: ['product-heart-rose-quartz', 'product-jade-guasha', 'product-amethyst-guasha'],
     };
   }
 
@@ -147,7 +144,6 @@ const routineResult = computed(() => {
       title: `${timeName} · ${goalName} ${isCn ? '定制组合' : 'Ritual'}`,
       itemsText: isCn ? '粉水晶玉石面部刮痧板 · 云朵粉晶焕肤板 · 软毛身体舒活刷' : 'Rose Quartz Gua Sha · Cloud Rose Quartz · Soft Bristle Brush',
       toolIds: ['product-rose-quartz-guasha', 'product-cloud-rose-quartz', 'product-soft-brush'],
-      productSlugs: ['the-active-serum', 'the-luxury-cream'],
     };
   }
 
@@ -155,7 +151,6 @@ const routineResult = computed(() => {
     title: `${timeName} · ${goalName} ${isCn ? '深层组合' : 'Ritual'}`,
     itemsText: isCn ? '天然紫晶焕肤板 · 天然紫水晶刮痧板 · 天然木柄沐浴刷' : 'Amethyst Sculpting Board · Amethyst Gua Sha · Botanical Bath Brush',
     toolIds: ['product-amethyst-sculptor', 'product-amethyst-guasha', 'product-bath-brush'],
-    productSlugs: ['the-active-serum', 'the-luxury-cream'],
   };
 });
 </script>

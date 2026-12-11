@@ -34,15 +34,15 @@
     <div class="pdp-trust-pills">
       <div class="pdp-trust-pill">
         <span class="pill-icon">✦</span>
-        <span>{{ i18n.t('100% Certified Natural', '100% 天然认证原材') }}</span>
+        <span>{{ i18n.t('Natural Material', '天然材质') }}</span>
       </div>
       <div class="pdp-trust-pill">
-        <span class="pill-icon">🛡</span>
-        <span>{{ i18n.t('Dermatologist Reviewed', '经皮肤科安全评审') }}</span>
+        <span class="pill-icon">◇</span>
+        <span>{{ i18n.t('Hand-Polished', '手工打磨') }}</span>
       </div>
       <div class="pdp-trust-pill">
         <span class="pill-icon">🌿</span>
-        <span>{{ i18n.t('Eco Luxury Packaging', '零塑料环保礼盒') }}</span>
+        <span>{{ i18n.t('Gift-Ready Pouch', '附赠收纳礼袋') }}</span>
       </div>
     </div>
   </div>

@@ -41,11 +41,11 @@ router.beforeEach(async (to) => {
 import { updateMeta } from '../utils/seo';
 
 const pageTitles = {
-  home: 'Botanical Skincare & Handcrafted Bathware',
-  shop: 'Shop All Products & Bath Tools',
+  home: 'Natural Crystal Gua Sha & Bath Tools',
+  shop: 'Shop Gua Sha & Bath Tools',
   cart: 'Your Shopping Bag',
   checkout: 'Secure Checkout',
-  about: 'Our Story & Craft Atelier',
+  about: 'Our Story',
   account: 'My Account',
   'reset-password': 'Reset Password',
   terms: 'Terms of Service',

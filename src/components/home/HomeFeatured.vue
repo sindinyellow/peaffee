@@ -3,11 +3,11 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">{{ i18n.t('Bestsellers & Cult Formulas', '明星单品系列') }}</p>
-          <h2>{{ i18n.t('The Formulas Everyone Re-buys.', '那些被反复回购的明星配方。') }}</h2>
+          <p class="eyebrow">{{ i18n.t('Selected Pieces', '精选器具') }}</p>
+          <h2>{{ i18n.t('Tools Made to Be Kept.', '值得长久留在身边的器具。') }}</h2>
         </div>
         <div class="featured-head-side">
-          <p class="lead">{{ i18n.t('Clinical botanical actives crafted for barrier comfort, fast absorption and visible glow.', '以植物为本、经临床验证的护肤配方，温和强化屏障，赋予肌肤自然水润光泽。') }}</p>
+          <p class="lead">{{ i18n.t('Natural stone polished by hand, and brushes built for daily use. No refills, no expiry date.', '天然晶石手工打磨，沐浴刷为每天使用而做。无需补货，也没有保质期。') }}</p>
           <router-link to="/shop" class="btn btn-secondary btn-sm">
             {{ i18n.t('Explore Full Catalog →', '浏览全部产品 →') }}
           </router-link>

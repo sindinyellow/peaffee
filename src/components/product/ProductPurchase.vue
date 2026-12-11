@@ -11,13 +11,6 @@
     <h1 class="pdp-title">{{ title }}</h1>
     <p v-if="i18n.lang === 'cn' && product.title_en" class="pdp-sub-en-title">{{ product.title_en }}</p>
 
-    <!-- Rating & Verified Reviews Jump -->
-    <div class="pdp-rating-row">
-      <div class="rating-stars" aria-label="5 stars rating">★★★★★</div>
-      <span class="rating-score">4.9 / 5.0</span>
-      <span class="pdp-rating-count">(120+ {{ i18n.t('Verified Reviews', '真实买家口碑') }})</span>
-      <a href="#reviews" class="pdp-rating-jump">{{ i18n.t('Read Notes', '查看札记') }} ↓</a>
-    </div>
 
     <!-- Pricing & Shipping Note -->
     <div class="pdp-price-row">
@@ -125,12 +118,12 @@
         <span>{{ i18n.t('Dispatched in 24h with tracked delivery & damage guarantee.', '24小时内顺丰/专线发货，全流程物流追踪，运输破损包赔。') }}</span>
       </div>
       <div class="pdp-guarantee-item">
-        <strong>⚖ {{ i18n.t('30-Day Sanctuary Guarantee', '30天无忧质保') }}</strong>
-        <span>{{ i18n.t('Authentic natural mineral materials backed by 30-day care policy.', '保证 100% 天然真品材质，支持 30 天无忧品质保障。') }}</span>
+        <strong>⚖ {{ i18n.t('30-Day Guarantee', '30天无忧质保') }}</strong>
+        <span>{{ i18n.t('Natural stone and wood, backed by our 30-day care policy.', '天然晶石与木材，支持 30 天无忧品质保障。') }}</span>
       </div>
       <div class="pdp-guarantee-item">
-        <strong>💬 {{ i18n.t('1-on-1 Skin Guidance', '1对1专属护理咨询') }}</strong>
-        <span>{{ i18n.t('Complimentary tailored routine advice from certified consultants.', '随时联系我们的护肤与器具顾问，获取定制手法与搭配方案。') }}</span>
+        <strong>💬 {{ i18n.t('1-on-1 Technique Help', '1对1手法指导') }}</strong>
+        <span>{{ i18n.t('Ask our care desk how to use and look after your tool.', '随时联系我们，获取使用手法与器具养护建议。') }}</span>
       </div>
     </div>
   </div>

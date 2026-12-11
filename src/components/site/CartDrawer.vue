@@ -14,7 +14,7 @@
           <div class="drawer-header">
             <div class="drawer-header-title">
               <span class="drawer-eyebrow">{{ i18n.t('Your Bag', '你的购物袋') }}</span>
-              <h3>{{ i18n.t('Sanctuary Bag', '所选护理器具') }} ({{ cart.count }})</h3>
+              <h3>{{ i18n.t('Your Bag', '购物袋') }} ({{ cart.count }})</h3>
             </div>
             <button
               type="button"

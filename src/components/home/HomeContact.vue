@@ -4,8 +4,8 @@
       <div class="inquiry-grid">
         <div class="inquiry-card">
           <p class="eyebrow">{{ i18n.t('Private Consultation', '私人定制咨询') }}</p>
-          <h3>{{ i18n.t('Tell us about your skin & sanctuary', '告诉我们你的肤质与护理偏好') }}</h3>
-          <p class="lead-sm">{{ i18n.t('Share your inquiries and our care team will reply within 24 hours with tailored routine suggestions.', '描述你的需求与偏好，我们的护理与器具团队将在 24 小时内回复建议。') }}</p>
+          <h3>{{ i18n.t('Ask us about choosing or using a tool', '关于器具选择与使用，欢迎咨询') }}</h3>
+          <p class="lead-sm">{{ i18n.t('Tell us what you are looking for and our team will reply within 24 hours with suggestions.', '描述你的需求与偏好，我们的护理与器具团队将在 24 小时内回复建议。') }}</p>
 
           <form @submit.prevent="submitContact" class="inquiry-form">
             <div class="form-row">
@@ -23,8 +23,8 @@
               <label>{{ i18n.t('Topic of Inquiry', '咨询主题') }}</label>
               <select v-model="contact.interest">
                 <option value="">{{ i18n.t('Choose a topic', '选择主题') }}</option>
-                <option value="routine">{{ i18n.t('Building Routine & Product Matching', '搭配护肤与沐浴方案') }}</option>
-                <option value="tools">{{ i18n.t('Bathware Tools & Care', '器具选配与养护') }}</option>
+                <option value="routine">{{ i18n.t('Choosing the Right Tool', '如何选择合适的器具') }}</option>
+                <option value="tools">{{ i18n.t('Technique & Tool Care', '使用手法与器具养护') }}</option>
                 <option value="order">{{ i18n.t('Order & Global Delivery', '订单与全球物流') }}</option>
                 <option value="wholesale">{{ i18n.t('Spa / Hotel / Wholesale Project', '水疗 / 酒店 / 批发合作') }}</option>
               </select>
@@ -32,7 +32,7 @@
 
             <div class="form-field">
               <label>{{ i18n.t('Message *', '留言内容 *') }}</label>
-              <textarea v-model="contact.message" rows="3" required :placeholder="i18n.t('Describe your skin, sanctuary space or requirements…', '描述你的空间、偏好或需求…')"></textarea>
+              <textarea v-model="contact.message" rows="3" required :placeholder="i18n.t('What would you like help with?', '请描述你的问题或需求…')"></textarea>
             </div>
 
             <div v-if="contactError" class="form-error">{{ contactError }}</div>
@@ -49,7 +49,7 @@
         <aside class="inquiry-info-box">
           <p class="eyebrow">{{ i18n.t('Direct Connect', '即时联系') }}</p>
           <h3>{{ i18n.t('Prefer to talk directly?', '想直接沟通？') }}</h3>
-          <p class="lead-sm">{{ i18n.t('Reach our atelier care desk on any channel.', '任一渠道联系我们，回复迅速。') }}</p>
+          <p class="lead-sm">{{ i18n.t('Reach our care desk on any channel.', '任一渠道联系我们，回复迅速。') }}</p>
 
           <div class="info-item">
             <span class="info-label">Email</span>
@@ -64,8 +64,8 @@
           </div>
 
           <div class="info-item">
-            <span class="info-label">{{ i18n.t('Location', '工坊地点') }}</span>
-            <span class="info-val">{{ i18n.t('Kyoto North Atelier · Dispatch Worldwide', '京都以北工坊 · 全球配送') }}</span>
+            <span class="info-label">{{ i18n.t('Shipping', '配送') }}</span>
+            <span class="info-val">{{ i18n.t('Dispatch Worldwide', '全球配送') }}</span>
           </div>
         </aside>
       </div>

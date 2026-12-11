@@ -9,7 +9,7 @@
         </div>
         <div class="trust-badge-item">
           <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-          <span class="trust-text">{{ i18n.t('100% Vegan & Cruelty-Free', '纯素与零残忍配方') }}</span>
+          <span class="trust-text">{{ i18n.t('Natural Stone & Wood', '天然晶石与木材') }}</span>
         </div>
         <div class="trust-badge-item">
           <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
@@ -26,8 +26,8 @@
     <div class="footer-newsletter-section">
       <div class="shop-container footer-newsletter-inner">
         <div class="newsletter-copy">
-          <h3>{{ i18n.t('Subscribe to Peaffee Journal', '订阅 Peaffee 植物护肤周刊') }}</h3>
-          <p>{{ i18n.t('Get 10% off your first ritual order + botanical skincare notes.', '订阅即享首单 9 折（使用优惠码 WELCOME10）与护肤知识。') }}</p>
+          <h3>{{ i18n.t('Subscribe to Peaffee Journal', '订阅 Peaffee 手记') }}</h3>
+          <p>{{ i18n.t('Get 10% off your first order, plus gua sha techniques and tool care notes.', '订阅即享首单 9 折（使用优惠码 WELCOME10），以及刮痧手法与器具养护知识。') }}</p>
         </div>
         <form class="newsletter-form" @submit.prevent="submitNewsletter">
           <div class="newsletter-input-wrap">
@@ -53,7 +53,7 @@
     <div class="shop-container shop-footer-inner">
       <div>
         <img src="https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/peaffee-logo.svg" alt="PEAFFEE" width="120" height="30">
-        <p class="shop-footer-tagline">{{ i18n.t('Botanical skincare for a slower, more thoughtful daily ritual.', '植物护肤，让每天的护理更从容、更有意识。') }}</p>
+        <p class="shop-footer-tagline">{{ i18n.t('Natural crystal and handcrafted bath tools for a slower daily ritual.', '天然晶石与手工沐浴器具，让每天的护理慢下来。') }}</p>
       </div>
       <div class="shop-footer-links">
         <router-link to="/" class="footer-link">{{ i18n.t('Home', '首页') }}</router-link>

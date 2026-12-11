@@ -4,34 +4,34 @@
     <section id="story" data-od-id="artisan-story">
       <div class="story-grid">
         <div class="story-image">
-          <img :src="`${R2}/bath-asset-3.png`" :alt="i18n.t('Artisan assembling natural fiber brush on cedar workbench', '工匠在雪松工作台上手工装配天然纤维浴刷')" loading="lazy" />
+          <img :src="`${R2}/bath-asset-3.png`" :alt="i18n.t('Handcrafted wooden bath brush on a workbench', '工作台上的手工木质沐浴刷')" loading="lazy" />
           <div class="story-caption">
-            <p class="meta">{{ i18n.t('North of Kyoto · Small Batch Atelier', '京都以北 · 小批量工坊') }}</p>
-            <p>{{ i18n.t('“Every grain polished along the wood, never against it.”', '“每一次打磨都顺着木纹，而不是对抗它。”') }}</p>
+            <p class="meta">{{ i18n.t('Hand-Finished', '手工完成') }}</p>
+            <p>{{ i18n.t('“Every edge polished until it glides, never drags.”', '“每一道边缘都打磨到顺滑，不拉扯肌肤。”') }}</p>
           </div>
         </div>
 
         <div class="story-copy">
-          <p class="eyebrow">{{ i18n.t('Atelier / Provenance', '工坊 / 溯源') }}</p>
+          <p class="eyebrow">{{ i18n.t('Materials', '材质') }}</p>
           <h2>{{ i18n.t('Materials Speak First. Design Follows.', '材料先开口，设计随后。') }}</h2>
-          <p class="lead">{{ i18n.t('We collaborate with intimate ateliers, allowing timber, copper, stone and flax to preserve traces of time. Natural variance is never a flaw — it is each instrument’s signature.', '我们与小型工坊协作，让木材、金属、石与织物保留时间留下的痕迹。天然差异不是瑕疵，而是每件器具的签名。') }}</p>
+          <p class="lead">{{ i18n.t('Each tool is cut from natural stone or wood, so colour, veining and grain differ slightly from piece to piece. That variance is not a flaw; it is what makes each one yours.', '每件器具都取自天然晶石或木材，颜色、纹理与木纹会略有不同。这种差异不是瑕疵，而是让每一件都独一无二的原因。') }}</p>
 
           <div class="material-list">
             <div class="material">
-              <strong>{{ i18n.t('Hinoki Wood', '桧木') }}</strong>
-              <span>{{ i18n.t('Dense grain and soothing warmth, harvested from responsibly managed forests.', '细密木纹与温润握感，来自负责任管理林地。') }}</span>
+              <strong>{{ i18n.t('Rose Quartz', '粉晶') }}</strong>
+              <span>{{ i18n.t('A soft pink crystal, smooth and slightly cool. Our most versatile everyday stone.', '柔和的粉色晶石，触感顺滑微凉，是最适合日常使用的一款。') }}</span>
             </div>
             <div class="material">
-              <strong>{{ i18n.t('Forged Brass', '锻铜') }}</strong>
-              <span>{{ i18n.t('Hand-brushed finish develops a soft, singular patina over years of use.', '手工拉丝表面会随使用形成柔和、独特的包浆。') }}</span>
+              <strong>{{ i18n.t('Amethyst', '紫晶') }}</strong>
+              <span>{{ i18n.t('Deep violet with natural banding. Holds its coolness well, which feels good on morning puffiness.', '深紫色带天然纹理，凉感保持较久，适合晨起消肿时使用。') }}</span>
             </div>
             <div class="material">
-              <strong>{{ i18n.t('Basalt Stone', '火山石') }}</strong>
-              <span>{{ i18n.t('Natural micro-pores deliver balanced friction; every piece uniquely formed.', '天然孔隙提供克制摩擦，每一枚形态略有不同。') }}</span>
+              <strong>{{ i18n.t('Jade', '玉石') }}</strong>
+              <span>{{ i18n.t('The traditional gua sha stone: dense, weighty and calm in the hand.', '传统刮痧用石：质地致密，握感沉稳。') }}</span>
             </div>
             <div class="material">
-              <strong>{{ i18n.t('Flax Linen', '亚麻') }}</strong>
-              <span>{{ i18n.t('Unbleached long-staple weave that breathes, dries swiftly, and softens with every wash.', '未经漂白的长纤维织物，吸水、快干，并随使用变柔。') }}</span>
+              <strong>{{ i18n.t('Lotus Wood', '荷木') }}</strong>
+              <span>{{ i18n.t('Light, water-tolerant wood for our bath brush handles, paired with natural bristles.', '轻盈耐水的木材，用于沐浴刷手柄，配天然鬃毛。') }}</span>
             </div>
           </div>
 
@@ -50,28 +50,28 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">{{ i18n.t('Why Choose Us', '为什么选择我们') }}</p>
-            <h2>{{ i18n.t('Skincare & Bathware You Can Trust.', '值得信赖的护理之选。') }}</h2>
+            <h2>{{ i18n.t('Simple Tools, Honestly Made.', '简单的器具，用心地做。') }}</h2>
           </div>
-          <p class="lead">{{ i18n.t('No 10-step overwhelm. Clean, vegan, dermatologist-reviewed textures designed to be kept, not abandoned.', '拒绝繁琐十步流程。纯净纯素、通过皮肤科评审，简单到可以持续坚持。') }}</p>
+          <p class="lead">{{ i18n.t('No ten-step routine. A stone, a few drops of your usual face oil, and five minutes.', '不需要十步流程。一块晶石、几滴你常用的面部油、五分钟就够了。') }}</p>
         </div>
 
         <div class="why-grid">
           <div class="why-card">
             <div class="why-icon">✦</div>
-            <h3>{{ i18n.t('Botanical Actives', '植萃活性成分') }}</h3>
-            <p>{{ i18n.t('Plant-first formulas backed by clinical actives — hyaluronic acid, bio-ceramides and green-tea antioxidants at effective concentrations.', '以植物为本、临床活性成分为支撑——多重玻尿酸、仿生神经酰胺与绿茶抗氧化因子，浓度有效、配比讲究。') }}</p>
+            <h3>{{ i18n.t('Natural Stone', '天然晶石') }}</h3>
+            <p>{{ i18n.t('Rose quartz, amethyst and jade, cut from natural stone. Colour and inclusions vary slightly from piece to piece.', '粉晶、紫晶与玉石均取自天然石材，颜色与内含物会因每块石头略有不同。') }}</p>
           </div>
 
           <div class="why-card">
             <div class="why-icon">🛡</div>
-            <h3>{{ i18n.t('Barrier-Safe by Design', '屏障友好设计') }}</h3>
-            <p>{{ i18n.t('Every product is pH-balanced and dermatologist reviewed to respect your moisture barrier — even for sensitive skin days.', '每一款产品都经 pH 平衡调配并通过皮肤科评审，温和守护皮脂膜——敏感肌同样安心。') }}</p>
+            <h3>{{ i18n.t('Hand-Polished Edges', '手工打磨边缘') }}</h3>
+            <p>{{ i18n.t('Curves and edges are rounded and polished by hand, so the stone glides over oiled skin without dragging.', '弧线与边缘经手工圆润打磨，配合面部油使用时顺滑不拉扯。') }}</p>
           </div>
 
           <div class="why-card">
             <div class="why-icon">⚖</div>
-            <h3>{{ i18n.t('Sustainable Craft', '可持续工艺') }}</h3>
-            <p>{{ i18n.t('FSC certified timber, recyclable glass containers, plastic-free packaging, and small-batch craftsmanship that lasts.', 'FSC 认证木材、可回收玻璃容器与无塑料包装，小批量工艺经久耐用。') }}</p>
+            <h3>{{ i18n.t('Made to Last', '经久耐用') }}</h3>
+            <p>{{ i18n.t('No refills and no expiry date. Rinse the stone and let brushes air-dry, and they will last for years.', '无需补货，也没有保质期。晶石用后冲洗，木刷自然晾干，可以用上很多年。') }}</p>
           </div>
         </div>
       </div>

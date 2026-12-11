@@ -29,9 +29,20 @@ const TRANSLATIONS = {
 
   // Categories
   'All products': { cn: '全部产品', ja: 'すべての商品', fr: 'Tous les produits', de: 'Alle Produkte', es: 'Todos los productos' },
-  'Face care': { cn: '面部护理', ja: 'フェイスケア', fr: 'Soins du visage', de: 'Gesichtspflege', es: 'Cuidado facial' },
-  'Body care': { cn: '身体护理', ja: 'ボディケア', fr: 'Soins du corps', de: 'Körperpflege', es: 'Cuidado corporal' },
-  'Daily protection': { cn: '日间防护', ja: 'デイリープロテクション', fr: 'Protection quotidienne', de: 'Täglicher Schutz', es: 'Protección diaria' },
+  'Face tools': {
+    cn: '面部器具',
+    ja: 'フェイスツール',
+    fr: 'Outils visage',
+    de: 'Gesichtstools',
+    es: 'Herramientas faciales'
+  },
+  'Bath brushes': {
+    cn: '沐浴刷',
+    ja: 'バスブラシ',
+    fr: 'Brosses de bain',
+    de: 'Badebürsten',
+    es: 'Cepillos de baño'
+  },
 
   // Hero Section
   'Botanical skincare for daily rituals': { cn: '为日常仪式而生的植物护肤', ja: '日々のケアのための植物スキンケア', fr: 'Soins botaniques pour vos rituels quotidiens', de: 'Pflanzliche Hautpflege für tägliche Rituale', es: 'Cuidado botánico para tus rituales diarios' },
@@ -118,11 +129,29 @@ const TRANSLATIONS = {
   },
 
   // Shop View
-  'Find your everyday formulas': { cn: '找到你的日常护理', ja: '毎日のフォーミュラを見つける', fr: 'Trouvez vos formules quotidiennes', de: 'Finden Sie Ihre tägliche Pflege', es: 'Encuentra tus fórmulas diarias' },
-  'Search products…': { cn: '搜索商品、成分…', ja: '商品や成分を検索…', fr: 'Rechercher un produit…', de: 'Produkte durchsuchen…', es: 'Buscar productos…' },
+  'Natural crystal & bath tools': {
+    cn: '天然晶石与沐浴器具',
+    ja: '天然石とバスツール',
+    fr: 'Cristaux naturels & outils de bain',
+    de: 'Naturkristall & Badewerkzeuge',
+    es: 'Cristal natural y herramientas de baño'
+  },
+  'Search products…': {
+    cn: '搜索商品…',
+    ja: '商品を検索…',
+    fr: 'Rechercher des produits…',
+    de: 'Produkte suchen…',
+    es: 'Buscar productos…'
+  },
   'No matching products found': { cn: '未找到匹配的商品', ja: '一致する商品が見つかりませんでした', fr: 'Aucun produit correspondant trouvé', de: 'Keine passenden Produkte gefunden', es: 'No se encontraron productos' },
   'Reset filters': { cn: '重置筛选', ja: 'フィルターをリセット', fr: 'Réinitialiser les filtres', de: 'Filter zurücksetzen', es: 'Restablecer filtros' },
-  'Key ingredients': { cn: '核心成分', ja: '主な成分', fr: 'Ingrédients clés', de: 'Hauptinhaltsstoffe', es: 'Ingredientes clave' },
+  'Material': {
+    cn: '材质',
+    ja: '素材',
+    fr: 'Matière',
+    de: 'Material',
+    es: 'Material'
+  },
   'Best for': { cn: '适合肤质', ja: 'おすすめの肌質', fr: 'Recommandé pour', de: 'Empfohlen für', es: 'Recomendado para' },
   'How to use': { cn: '使用方法', ja: '使用方法', fr: 'Conseils d\'utilisation', de: 'Anwendung', es: 'Modo de uso' },
   'Added to bag': { cn: '已加入购物袋', ja: 'カートに追加されました', fr: 'Ajouté au panier', de: 'Zum Warenkorb hinzugefügt', es: 'Añadido a la bolsa' },
@@ -158,81 +187,105 @@ const TRANSLATIONS = {
 
   // Trust Badges
   'SSL Secure Checkout': { cn: '256位 SSL 安全加密', ja: '256ビット SSL 暗号化決済', fr: 'Paiement Sécurisé SSL 256 bits', de: '256-Bit SSL-gesicherte Kasse', es: 'Pago Seguro SSL de 256 bits' },
-  '100% Vegan & Cruelty-Free': { cn: '纯素与零残忍配方', ja: '100% ヴィーガン＆クルエルティフリー', fr: '100% Végétalien & Sans Cruauté', de: '100% Vegan & Tierversuchsfrei', es: '100% Vegano y Libre de Crueldad' },
+  'Natural Stone & Wood': {
+    cn: '天然晶石与木材',
+    ja: '天然石と木材',
+    fr: 'Pierre et bois naturels',
+    de: 'Naturstein & Holz',
+    es: 'Piedra y madera naturales'
+  },
   'Global Tracked Shipping': { cn: '全球可追踪物流', ja: '追跡番号付き世界配送', fr: 'Livraison Mondiale Suivie', de: 'Weltweiter Versicherter Versand', es: 'Envío Global con Seguimiento' },
   '30-Day Guarantee': { cn: '30天无忧退换保障', ja: '30日間満足保証', fr: 'Garantie Satisfait 30 Jours', de: '30 Tage Zufriedenheitsgarantie', es: 'Garantía de Satisfacción 30 Días' },
 
   // Footer & Newsletter
-  'Botanical skincare for a slower, more thoughtful daily ritual.': {
-    cn: '植物护肤，让每天的护理更从容、更有意识。',
-    ja: '日々の暮らしを整える、丁寧で上質なボタニカルスキンケア。',
-    fr: 'Des soins botaniques pour un rituel quotidien apaisé et conscient.',
-    de: 'Pflanzliche Hautpflege für ein achtsames, entschleunigtes Pflegeritual.',
-    es: 'Cuidado botánico para un ritual diario pausado y consciente.'
+  'Natural crystal and handcrafted bath tools for a slower daily ritual.': {
+    cn: '天然晶石与手工沐浴器具，让每天的护理慢下来。',
+    ja: '天然石と手仕事のバスツールで、日々のケアをゆっくりと。',
+    fr: 'Cristaux naturels et outils de bain artisanaux pour un rituel quotidien plus lent.',
+    de: 'Naturkristalle und handgefertigte Badewerkzeuge für ein entschleunigtes Alltagsritual.',
+    es: 'Cristal natural y herramientas de baño artesanales para un ritual diario más pausado.'
   },
-  'Subscribe to Peaffee Journal': { cn: '订阅 Peaffee 植物护肤周刊', ja: 'Peaffee ニュースレターを購読', fr: 'Abonnez-vous au Journal Peaffee', de: 'Peaffee Journal abonnieren', es: 'Suscríbete al boletín de Peaffee' },
-  'Get 10% off your first ritual order + botanical skincare notes.': {
-    cn: '订阅即享首单 9 折（使用优惠码 WELCOME10）与护肤知识。',
-    ja: '初回注文10%OFFコード（WELCOME10）と植物美容のお便りをお届け。',
-    fr: 'Bénéficiez de 10% de réduction sur votre première commande avec WELCOME10.',
-    de: 'Erhalten Sie 10% Rabatt auf Ihre erste Bestellung mit WELCOME10.',
-    es: 'Obtén un 10% de descuento en tu primer pedido con el código WELCOME10.'
+  'Subscribe to Peaffee Journal': {
+    cn: '订阅 Peaffee 手记',
+    ja: 'Peaffee ジャーナルを購読',
+    fr: 'S\'abonner au Journal Peaffee',
+    de: 'Peaffee Journal abonnieren',
+    es: 'Suscríbete al Journal de Peaffee'
+  },
+  'Get 10% off your first order, plus gua sha techniques and tool care notes.': {
+    cn: '订阅即享首单 9 折（使用优惠码 WELCOME10），以及刮痧手法与器具养护知识。',
+    ja: '初回注文10%OFF（コード WELCOME10）に加え、かっさの使い方やお手入れのヒントをお届けします。',
+    fr: '10 % de remise sur votre première commande avec WELCOME10, plus des techniques de gua sha et des conseils d\'entretien.',
+    de: '10 % Rabatt auf Ihre erste Bestellung mit WELCOME10, dazu Gua-Sha-Techniken und Pflegetipps.',
+    es: '10 % de descuento en tu primer pedido con WELCOME10, además de técnicas de gua sha y consejos de cuidado.'
   },
   'Your email address': { cn: '输入你的电子邮箱', ja: 'メールアドレスを入力', fr: 'Votre adresse e-mail', de: 'Ihre E-Mail-Adresse', es: 'Tu correo electrónico' },
   'Subscribe': { cn: '立即订阅', ja: '購読する', fr: 'S\'abonner', de: 'Abonnieren', es: 'Suscribirse' },
   // About & Brand Story
-  'Botanical skincare for the rituals you return to.': {
-    cn: '为值得反复使用的日常仪式而生的植物护肤。',
-    ja: '毎日続けたくなるスキンケアのために生まれたボタニカル処方。',
-    fr: 'Des soins botaniques pour vos rituels quotidiens les plus précieux.',
-    de: 'Pflanzliche Pflege für die Rituale, zu denen Sie immer wieder zurückkehren.',
-    es: 'Cuidado botánico para los rituales que siempre quieres repetir.'
+  'Natural stone and wood, for the rituals you return to.': {
+    cn: '天然晶石与木材，为值得反复的日常仪式而做。',
+    ja: '何度でも戻りたくなる儀式のための、天然石と木。',
+    fr: 'Pierre et bois naturels, pour les rituels auxquels on revient.',
+    de: 'Naturstein und Holz für die Rituale, zu denen Sie immer wieder zurückkehren.',
+    es: 'Piedra y madera naturales, para los rituales a los que siempre vuelves.'
   },
-  'Peaffee began with a simple belief: skincare should feel like a ritual, not a routine. We grow what we can, source what we cannot, and let the botanicals speak for themselves.': {
-    cn: 'Peaffee 始于一个朴素的信念：护肤应当是一种仪式，而非一项流程。我们能种的就自己种，种不了的就精心挑选，让植物本身说话。',
-    ja: 'Peaffeeはシンプルな想いから始まりました。スキンケアは単なる作業ではなく、心を整える儀式であるべきです。',
-    fr: 'Peaffee est né d\'une conviction simple : les soins de la peau doivent être un rituel, pas une corvée.',
-    de: 'Peaffee entstand aus der Überzeugung: Hautpflege sollte sich wie ein Ritual anfühlen, nicht wie eine Pflicht.',
-    es: 'Peaffee nació de una creencia simple: el cuidado de la piel debe ser un ritual, no una rutina.'
+  'Peaffee began with a simple belief: caring for yourself should feel like a ritual, not a chore. A cool stone in the morning, a brush in the bath. A few unhurried minutes that are yours.': {
+    cn: 'Peaffee 始于一个朴素的信念：照顾自己应当是一种仪式，而不是一件差事。清晨一块微凉的晶石，沐浴时一把木刷，几分钟只属于自己的从容时光。',
+    ja: 'Peaffeeはシンプルな想いから始まりました。自分をいたわる時間は、義務ではなく儀式であるべきだと。朝はひんやりとした石を、バスタイムにはブラシを。あなただけの、急がない数分間を。',
+    fr: 'Peaffee est né d\'une conviction simple : prendre soin de soi doit être un rituel, pas une corvée. Une pierre fraîche le matin, une brosse dans le bain. Quelques minutes sans hâte, rien qu\'à vous.',
+    de: 'Peaffee entstand aus einer einfachen Überzeugung: Selbstfürsorge sollte sich wie ein Ritual anfühlen, nicht wie eine Pflicht. Ein kühler Stein am Morgen, eine Bürste im Bad. Ein paar ruhige Minuten nur für Sie.',
+    es: 'Peaffee nació de una creencia simple: cuidarse debe sentirse como un ritual, no como una obligación. Una piedra fresca por la mañana, un cepillo en el baño. Unos minutos sin prisa, solo para ti.'
   },
   'Our philosophy': { cn: '我们的理念', ja: '私たちの哲学', fr: 'Notre philosophie', de: 'Unsere Philosophie', es: 'Nuestra filosofía' },
-  'Every formula is built around a single intention — skin that feels calm, hydrated, and alive. We keep our ingredient lists short, our batches small, and our standards uncompromising.': {
-    cn: '每一支配方都围绕一个纯粹的目的——让肌肤感到平静、水润、有生命力。我们把成分表做短，把批次做小，把标准做到不妥协。',
-    ja: 'すべての処方はひとつの目的に向かっています。肌が穏やかで、潤いに満ち、生き生きとすること。',
-    fr: 'Chaque formule a une intention : une peau apaisée, hydratée et vivante. Des formules courtes et des exigences sans compromis.',
-    de: 'Jede Formel hat ein Ziel: Haut, die sich beruhigt, hydratisiert und lebendig anfühlt.',
-    es: 'Cada fórmula tiene un único propósito: una piel tranquila, hidratada y llena de vida.'
+  'We make a small number of tools and try to make each one well: natural rose quartz, amethyst and jade for the face, and lotus-wood brushes for the body. No refills, no expiry date, just tools that get better with use.': {
+    cn: '我们只做少数几件器具，并努力把每一件做好：面部用天然粉晶、紫晶与玉石，身体用荷木沐浴刷。无需补货，没有保质期，只有越用越顺手的器具。',
+    ja: '私たちが作る道具はわずかですが、その一つひとつを丁寧に仕上げています。顔には天然のローズクォーツ、アメジスト、翡翠を、体には蓮の木のブラシを。詰め替えも使用期限もなく、使うほどに手になじむ道具です。',
+    fr: 'Nous fabriquons peu d\'outils et nous efforçons de bien faire chacun : quartz rose, améthyste et jade naturels pour le visage, brosses en bois de lotus pour le corps. Pas de recharge, pas de date de péremption, seulement des outils qui s\'améliorent avec l\'usage.',
+    de: 'Wir stellen nur wenige Werkzeuge her und versuchen, jedes gut zu machen: natürlicher Rosenquarz, Amethyst und Jade für das Gesicht, Bürsten aus Lotusholz für den Körper. Keine Nachfüllpackungen, kein Ablaufdatum – nur Werkzeuge, die mit der Zeit besser werden.',
+    es: 'Hacemos pocas herramientas y procuramos que cada una esté bien hecha: cuarzo rosa, amatista y jade naturales para el rostro, y cepillos de madera de loto para el cuerpo. Sin recambios ni fecha de caducidad: solo herramientas que mejoran con el uso.'
   },
-  'From our care team to our packaging, we try to treat every step the way we treat skin: gently, deliberately, and with the long view.': {
-    cn: '从护理团队到产品包装，我们努力以对待肌肤的方式来对待每一个环节：温柔、专注、着眼长远。',
-    ja: 'ケアチームからパッケージに至るまで、肌を慈しむのと同じように、優しく、丁寧に、長い視点でお届けします。',
-    fr: 'De notre équipe à nos emballages, nous soignons chaque détail avec douceur et bienveillance.',
-    de: 'Von unserem Beratungsteam bis zur Verpackung: Wir behandeln jeden Schritt wie die Haut – sanft und achtsam.',
-    es: 'Desde nuestro equipo hasta el empaque, cuidamos cada paso como cuidamos la piel: con calma y delicadeza.'
+  'From our care team to our packaging, we try to treat every step the same way: gently, deliberately, and with the long view.': {
+    cn: '从客服团队到产品包装，我们努力以同样的方式对待每一个环节：温柔、专注、着眼长远。',
+    ja: 'ケアチームからパッケージまで、すべての工程に同じ姿勢で向き合います。やさしく、丁寧に、長い目で。',
+    fr: 'De notre équipe à nos emballages, nous traitons chaque étape de la même façon : avec douceur, attention et sur le long terme.',
+    de: 'Vom Beratungsteam bis zur Verpackung behandeln wir jeden Schritt gleich: sanft, bewusst und mit Weitblick.',
+    es: 'Desde nuestro equipo hasta el empaque, tratamos cada paso de la misma manera: con suavidad, intención y visión a largo plazo.'
   },
-  'Botanical-first': { cn: '植物为本', ja: '植物ファースト', fr: 'Le végétal d\'abord', de: 'Pflanzen im Mittelpunkt', es: 'Primero lo botánico' },
-  'Skin care rooted in plants — extracted gently, blended honestly, never over-formulated.': {
-    cn: '以植物为核心的护肤——温和萃取、坦诚配比、拒绝过度添加。',
-    ja: '植物の力に根ざしたスキンケア。穏やかな抽出と誠実な配合で、過剰な添加を行いません。',
-    fr: 'Des soins ancrés dans les plantes — extraits en douceur, formulés avec intégrité.',
-    de: 'Pflanzenbasierte Hautpflege – schonend extrahiert, ehrlich gemischt, nie überformuliert.',
-    es: 'Cuidado arraigado en las plantas: extractos suaves, formulación honesta y sin excesos.'
+  'Natural materials': {
+    cn: '天然材质',
+    ja: '天然素材',
+    fr: 'Matières naturelles',
+    de: 'Natürliche Materialien',
+    es: 'Materiales naturales'
   },
-  'Small-batch': { cn: '小批量精制', ja: 'スモールバッチ製法', fr: 'Petits lots', de: 'Kleine Chargen', es: 'Pequeños lotes' },
-  'Made in small batches so every jar leaves our studio at the peak of freshness.': {
-    cn: '小批量制作，确保每一瓶都带着最新鲜的状态离开我们的工作室。',
-    ja: '作りたての新鮮な状態でお届けできるよう、小ロット生産にこだわっています。',
-    fr: 'Fabriqué en petits lots pour que chaque flacon vous parvienne à sa fraîcheur maximale.',
-    de: 'In kleinen Chargen gefertigt, damit jedes Glas in maximaler Frische zu Ihnen gelangt.',
-    es: 'Elaborado en lotes pequeños para que cada envase llegue con la máxima frescura.'
+  'Natural stone and wood, so every piece carries its own colour, veining and grain.': {
+    cn: '取自天然晶石与木材，每一件都带着自己的颜色、纹理与木纹。',
+    ja: '天然の石と木だから、一つひとつに異なる色、模様、木目があります。',
+    fr: 'Pierre et bois naturels : chaque pièce a sa propre couleur, ses veines et son grain.',
+    de: 'Naturstein und Holz – jedes Stück hat seine eigene Farbe, Maserung und Struktur.',
+    es: 'Piedra y madera naturales: cada pieza tiene su propio color, vetas y grano.'
+  },
+  'Hand-finished': {
+    cn: '手工打磨',
+    ja: '手仕上げ',
+    fr: 'Finition à la main',
+    de: 'Von Hand veredelt',
+    es: 'Acabado a mano'
+  },
+  'Edges and curves are polished by hand until they glide over the skin without dragging.': {
+    cn: '边缘与弧线经手工打磨，直到能在肌肤上顺滑滑动、不拉扯。',
+    ja: 'エッジと曲線は、肌の上をひっかかりなく滑るまで手で磨き上げています。',
+    fr: 'Les bords et les courbes sont polis à la main jusqu\'à glisser sur la peau sans accrocher.',
+    de: 'Kanten und Rundungen werden von Hand poliert, bis sie ohne Ziehen über die Haut gleiten.',
+    es: 'Los bordes y curvas se pulen a mano hasta que se deslizan sobre la piel sin tirar.'
   },
   'Thoughtful care': { cn: '贴心护理', ja: '心通うケア', fr: 'Soins attentionnés', de: 'Achtsame Betreuung', es: 'Cuidado atento' },
-  'A real human care team helps you find your ritual — because skin is personal.': {
-    cn: '真人护理团队帮你找到属于自己的仪式——因为肌肤是私人的。',
-    ja: '肌は一人ひとり違うから。専門のスタッフがあなたにぴったりの儀式を見つけます。',
-    fr: 'Une vraie équipe humaine vous aide à trouver votre rituel — car votre peau est unique.',
-    de: 'Ein persönliches Team hilft Ihnen, Ihr Ritual zu finden – denn Haut ist individuell.',
-    es: 'Un equipo real te ayuda a encontrar tu ritual: porque cada piel es única.'
+  'A real person answers your questions about choosing a tool and how to use it.': {
+    cn: '由真人解答你关于器具选择与使用手法的问题。',
+    ja: '道具選びや使い方についてのご質問には、スタッフが直接お答えします。',
+    fr: 'Une vraie personne répond à vos questions sur le choix et l\'utilisation de vos outils.',
+    de: 'Ein echter Mensch beantwortet Ihre Fragen zur Auswahl und Anwendung.',
+    es: 'Una persona real responde tus preguntas sobre cómo elegir y usar tu herramienta.'
   },
   'Begin your ritual.': { cn: '开启你的护理仪式。', ja: 'あなたの儀式をはじめましょう。', fr: 'Commencez votre rituel.', de: 'Beginnen Sie Ihr Ritual.', es: 'Comienza tu ritual.' },
   'Shop the collection': { cn: '查看产品系列', ja: 'コレクションを見る', fr: 'Découvrir la collection', de: 'Kollektion entdecken', es: 'Ver la colección' },

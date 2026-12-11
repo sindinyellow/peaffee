@@ -16,27 +16,27 @@
     </div>
 
     <div class="pdp-tab-content">
-      <!-- Tab 1: Key Actives & Material Craft -->
+      <!-- Tab 1: Material -->
       <div v-if="activeTab === 'actives'" class="tab-pane">
         <div class="tab-content-grid">
           <div class="tab-copy">
-            <h3>{{ i18n.t('Botanical & Mineral Authenticity', '天然成分与材质机理') }}</h3>
+            <h3>{{ i18n.t('About the Material', '关于材质') }}</h3>
             <p class="lead-text">{{ active }}</p>
             <p>{{ desc }}</p>
             <ul class="tab-feature-list">
-              <li><strong>{{ i18n.t('Sourcing', '产地溯源') }}：</strong>{{ i18n.t('Selected Grade-A natural crystals and responsibly managed FSC timber.', '甄选 A 级高透天然矿晶与 FSC 认证责任管理天然木材。') }}</li>
-              <li><strong>{{ i18n.t('Thermal Properties', '恒温热学表现') }}：</strong>{{ i18n.t('Maintains cool contact to immediately calm redness, shrink pores and tone facial texture.', '天然晶石独特的微孔与晶体结构，能持久维持冰凉触感，瞬间镇静紧致。') }}</li>
-              <li><strong>{{ i18n.t('Clean Formulation', '纯净承诺') }}：</strong>{{ i18n.t('100% free of synthetic dyes, plastics, mineral oils and harsh additives.', '100% 无人工色素、无注胶、无塑料成分与刺激性添加物。') }}</li>
+              <li><strong>{{ i18n.t('Natural Material', '天然材质') }}：</strong>{{ i18n.t('Cut from natural stone or wood and polished by hand, so colour, veining and grain vary slightly from piece to piece.', '取自天然晶石或木材并经手工打磨，颜色、纹理与木纹会因每件略有不同。') }}</li>
+              <li><strong>{{ i18n.t('Cool to the Touch', '贴肤微凉') }}：</strong>{{ i18n.t('Natural stone stays cool against the skin, which feels especially good in the morning.', '天然晶石贴肤自然微凉，晨间使用尤其舒适。') }}</li>
+              <li><strong>{{ i18n.t('Handle with Care', '小心轻放') }}：</strong>{{ i18n.t('Natural stone can chip if dropped on hard surfaces. Store it in the pouch between uses.', '天然晶石跌落在硬质地面可能磕损，不用时请放回收纳袋。') }}</li>
             </ul>
           </div>
           <div class="tab-visual-card">
             <div class="tab-visual-stat">
-              <strong>98<span>%</span></strong>
-              <p>{{ i18n.t('Felt immediate de-puffing and facial contour definition after first use.', '体验者反馈首次使用后即可见明显消肿与下颌线条紧致。') }}</p>
+              <strong>{{ i18n.t('5 min', '5 分钟') }}</strong>
+              <p>{{ i18n.t('A short, gentle session is enough. Light pressure works better than force.', '每次几分钟就够了。轻柔的力度比用力按压更好。') }}</p>
             </div>
             <div class="tab-visual-stat">
-              <strong>100<span>%</span></strong>
-              <p>{{ i18n.t('Pure natural origin certified safe for delicate skin barriers.', '纯天然原矿与植物来源，温和呵护敏弱皮脂膜。') }}</p>
+              <strong>{{ i18n.t('+ Oil', '+ 面油') }}</strong>
+              <p>{{ i18n.t('Always glide over a few drops of face oil so the stone never drags the skin.', '使用时务必先涂几滴面部油，避免晶石拉扯肌肤。') }}</p>
             </div>
           </div>
         </div>
@@ -48,7 +48,7 @@
           <div class="ritual-step-card">
             <span class="step-badge">STEP 01</span>
             <h4>{{ i18n.t('Prepare & Lubricate', '净化与润滑') }}</h4>
-            <p>{{ i18n.t('Cleanse face with warm water. Apply 3-5 drops of botanical serum or facial oil evenly to ensure fluid glide without skin friction.', '温水洁面后，均匀涂抹 3-5 滴活性精华液或修护面油，使角质层处于充盈润泽状态，确保刮拭顺滑不拉扯。') }}</p>
+            <p>{{ i18n.t('Cleanse your face with warm water, then apply 3-5 drops of your usual face oil so the tool glides without friction.', '温水洁面后，均匀涂抹 3-5 滴你常用的面部油，确保刮拭顺滑不拉扯。') }}</p>
           </div>
           <div class="ritual-step-card">
             <span class="step-badge">STEP 02</span>
@@ -57,26 +57,8 @@
           </div>
           <div class="ritual-step-card">
             <span class="step-badge">STEP 03</span>
-            <h4>{{ i18n.t('Seal & Preserve', '锁水与器具养护') }}</h4>
-            <p>{{ i18n.t('Press luxury cream to seal hydration. Rinse your tool under tepid water, gently pat dry, and store in the velvet pouch.', '轻按面霜锁水固本。使用后用温水清洗器具并用柔布擦干，放回专用丝绒袋中常温保存。') }}</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 3: Clinical Results -->
-      <div v-if="activeTab === 'results'" class="tab-pane">
-        <div class="results-stats-row">
-          <div class="result-block">
-            <span class="result-number">98%</span>
-            <p class="result-label">{{ i18n.t('Agreed skin puffiness and morning water retention visibly decreased within 5 minutes.', '98% 体验者认同使用 5 分钟内晨起水肿明显消退') }}</p>
-          </div>
-          <div class="result-block">
-            <span class="result-number">95%</span>
-            <p class="result-label">{{ i18n.t('Reported sharpened jawline and firmer contour definition after 14 days of daily ritual.', '95% 体验者连续使用 14 天后下颌线轮廓更清晰立体') }}</p>
-          </div>
-          <div class="result-block">
-            <span class="result-number">100%</span>
-            <p class="result-label">{{ i18n.t('Would recommend MuseSkin ritual tools to close friends and sanctuary seekers.', '100% 体验者愿意向朋友与家人推荐此护理器具') }}</p>
+            <h4>{{ i18n.t('Finish & Care', '收尾与器具养护') }}</h4>
+            <p>{{ i18n.t('Finish with your usual moisturiser. Rinse the tool under lukewarm water, pat dry, and store it in the velvet pouch.', '最后使用你日常的保湿产品。用温水冲洗器具并用柔布擦干，放回丝绒袋中常温保存。') }}</p>
           </div>
         </div>
       </div>
@@ -94,7 +76,7 @@
               <td>{{ category }}</td>
             </tr>
             <tr>
-              <th>{{ i18n.t('Material / Ingredients', '材质与主要成分') }}</th>
+              <th>{{ i18n.t('Material', '材质') }}</th>
               <td>{{ active }}</td>
             </tr>
             <tr>
@@ -103,7 +85,7 @@
             </tr>
             <tr>
               <th>{{ i18n.t('Recommended Usage', '建议频次') }}</th>
-              <td>{{ i18n.t('Daily morning / evening ritual or 3-4 times per week as deep spa therapy.', '日常早晚护理，或每周 3-4 次深度 SPA 理疗。') }}</td>
+              <td>{{ i18n.t('Daily, morning or evening, for 5-10 minutes.', '每日早晚均可，每次 5-10 分钟。') }}</td>
             </tr>
             <tr>
               <th>{{ i18n.t('Package Contents', '包装内含') }}</th>
@@ -122,7 +104,7 @@
           </div>
           <div class="ship-card">
             <h4>🎁 {{ i18n.t('Plastic-Free Eco Packaging', '零塑料环保礼盒包装') }}</h4>
-            <p>{{ i18n.t('Each order arrives safely wrapped in FSC-certified unbleached tissue, corrugated protective box, and cotton ribbon without plastic bubble wraps.', '每份订单均采用 FSC 认证环保纸盒与纯棉丝带精致打包，杜绝一次性塑料气泡膜。') }}</p>
+            <p>{{ i18n.t('Each order is wrapped in unbleached tissue inside a corrugated protective box, tied with cotton ribbon, without plastic bubble wrap.', '每份订单均采用环保纸盒与纯棉丝带打包，不使用一次性塑料气泡膜。') }}</p>
           </div>
         </div>
       </div>
@@ -148,9 +130,8 @@ const i18n = useI18n();
 const activeTab = ref('actives');
 
 const tabs = computed(() => [
-  { key: 'actives', label: i18n.t('Material & Science', '材质与科技') },
+  { key: 'actives', label: i18n.t('Material', '材质') },
   { key: 'ritual', label: i18n.t('How to Use / Ritual', '使用仪式与手法') },
-  { key: 'results', label: i18n.t('Clinical Results', '实测效果') },
   { key: 'specs', label: i18n.t('Specifications', '规格参数') },
   { key: 'shipping', label: i18n.t('Shipping & Returns', '配送与售后') },
 ]);

@@ -3,7 +3,7 @@
     <!-- Complete the Ritual Bundle Deal -->
     <section v-if="bundlePairProduct" class="pdp-bundle-section">
       <div class="bundle-head">
-        <p class="eyebrow">{{ i18n.t('Complete The Ritual', '护肤仪式搭配') }}</p>
+        <p class="eyebrow">{{ i18n.t('Complete The Ritual', '面部与身体搭配') }}</p>
         <h2>{{ i18n.t('Pair Together & Save 10%', '黄金搭配组合 · 享 10% 礼遇') }}</h2>
       </div>
 
@@ -45,7 +45,7 @@
     <section v-if="relatedProducts.length" class="pdp-related-section">
       <div class="section-head-simple">
         <p class="eyebrow">{{ i18n.t('You May Also Like', '搭配推荐') }}</p>
-        <h2>{{ i18n.t('Related Sanctuary Instruments', '猜你也会喜欢的仪式单品') }}</h2>
+        <h2>{{ i18n.t('More from the Collection', '更多器具') }}</h2>
       </div>
 
       <div class="related-grid">

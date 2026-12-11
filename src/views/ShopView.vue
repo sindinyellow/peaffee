@@ -7,7 +7,7 @@
         <div class="shop-container">
           <div class="shop-section-heading">
             <div>
-              <span class="shop-eyebrow">{{ i18n.t('Find your everyday formulas', '找到你的日常护理') }}</span>
+              <span class="shop-eyebrow">{{ i18n.t('Natural crystal & bath tools', '天然晶石与沐浴器具') }}</span>
               <h2>{{ i18n.t('The rituals you return to.', '值得反复使用的护理仪式。') }}</h2>
             </div>
           </div>
@@ -33,7 +33,7 @@
                 v-model="searchQuery"
                 type="text"
                 class="shop-search-input"
-                :placeholder="i18n.t('Search products…', '搜索商品、成分…')"
+                :placeholder="i18n.t('Search products…', '搜索商品…')"
                 aria-label="Search products"
               >
               <button
@@ -106,10 +106,6 @@
 
               <div class="product-card-info">
                 <span class="product-card-category">{{ categoryOf(p) }}</span>
-                <div class="product-card-rating">
-                  <span class="rating-stars">★★★★★</span>
-                  <span class="rating-score">4.9</span>
-                </div>
                 <div class="product-card-title-row">
                   <router-link :to="`/product/${p.slug}`" class="product-card-title">{{ titleOf(p) }}</router-link>
                   <span class="product-card-price">{{ money(p.price_cents) }}</span>
@@ -141,15 +137,11 @@
           <div class="product-modal-info">
             <span class="shop-eyebrow">{{ categoryOf(activeProduct) }}</span>
             <h2>{{ titleOf(activeProduct) }}</h2>
-            <div class="product-modal-rating-row">
-              <span class="rating-stars">★★★★★</span>
-              <span class="rating-score">4.9 / 5.0 (120+ {{ i18n.t('Customer Reviews', '买家真实口碑') }})</span>
-            </div>
             <div class="product-modal-price">{{ money(activeProduct.price_cents) }}</div>
             <p class="product-modal-desc">{{ descOf(activeProduct) }}</p>
             <div class="product-facts">
-              <div class="product-fact"><strong>{{ i18n.t('Key ingredients', '核心成分') }}</strong><span>{{ activeOf(activeProduct) }}</span></div>
-              <div class="product-fact"><strong>{{ i18n.t('Best for', '适合肤质') }}</strong><span>{{ skinOf(activeProduct) }}</span></div>
+              <div class="product-fact"><strong>{{ i18n.t('Material', '材质') }}</strong><span>{{ activeOf(activeProduct) }}</span></div>
+              <div class="product-fact"><strong>{{ i18n.t('Good for', '适用') }}</strong><span>{{ skinOf(activeProduct) }}</span></div>
               <div class="product-fact"><strong>{{ i18n.t('How to use', '使用方法') }}</strong><span>{{ usageOf(activeProduct) }}</span></div>
             </div>
 
@@ -199,7 +191,7 @@ const modalQty = ref(1);
 watch(
   () => route.query.category,
   (v) => {
-    filter.value = ['all', 'face', 'body', 'protection'].includes(v) ? v : 'all';
+    filter.value = ['all', 'face', 'body'].includes(v) ? v : 'all';
   },
   { immediate: true }
 );
@@ -220,12 +212,11 @@ function resetFilters() {
 
 const filters = computed(() => [
   { key: 'all', label: i18n.t('All products', '全部产品') },
-  { key: 'face', label: i18n.t('Face care', '面部护理') },
-  { key: 'body', label: i18n.t('Body care', '身体护理') },
-  { key: 'protection', label: i18n.t('Daily protection', '日间防护') },
+  { key: 'face', label: i18n.t('Face tools', '面部器具') },
+  { key: 'body', label: i18n.t('Bath brushes', '沐浴刷') },
 ]);
 
-const products = computed(() => productStore.list);
+const products = computed(() => productStore.visibleList);
 
 const visibleProducts = computed(() => {
   let list = products.value;
