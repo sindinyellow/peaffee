@@ -216,7 +216,7 @@ const filters = computed(() => [
   { key: 'body', label: i18n.t('Bath brushes', '沐浴刷') },
 ]);
 
-const products = computed(() => productStore.visibleList);
+const products = computed(() => productStore.list);
 
 const visibleProducts = computed(() => {
   let list = products.value;

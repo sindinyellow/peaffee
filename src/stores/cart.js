@@ -28,6 +28,12 @@ export const useCartStore = defineStore('cart', {
       else this.items[slug] = qty;
       this.persist();
     },
+    removeUnavailable(availableSlugs) {
+      const stale = Object.keys(this.items).filter((slug) => !availableSlugs.has(slug));
+      if (!stale.length) return;
+      stale.forEach((slug) => delete this.items[slug]);
+      this.persist();
+    },
     clear() {
       this.items = {};
       this.persist();

@@ -134,7 +134,7 @@ const selectedList = computed(() => {
 });
 
 const featuredProducts = computed(() => {
-  return productStore.visibleList.slice(0, 6);
+  return productStore.list.slice(0, 6);
 });
 
 function addToCart(p) {

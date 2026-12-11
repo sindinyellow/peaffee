@@ -325,7 +325,7 @@
     "price_cents": 8800,
     "stock": 100,
     "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/hero.webp",
-    "status": "active",
+    "status": "inactive",
     "featured": false,
     "sort_order": 9
   },
@@ -358,7 +358,7 @@
     "price_cents": 9500,
     "stock": 100,
     "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/cream.webp",
-    "status": "active",
+    "status": "inactive",
     "featured": false,
     "sort_order": 10
   },
@@ -391,7 +391,7 @@
     "price_cents": 4500,
     "stock": 100,
     "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/cleanser.webp",
-    "status": "active",
+    "status": "inactive",
     "featured": false,
     "sort_order": 11
   },
@@ -424,7 +424,7 @@
     "price_cents": 5500,
     "stock": 100,
     "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/toner.webp",
-    "status": "active",
+    "status": "inactive",
     "featured": false,
     "sort_order": 12
   },
@@ -457,7 +457,7 @@
     "price_cents": 7500,
     "stock": 100,
     "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/eyecream.webp",
-    "status": "active",
+    "status": "inactive",
     "featured": false,
     "sort_order": 13
   },
@@ -490,7 +490,7 @@
     "price_cents": 4800,
     "stock": 100,
     "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/sunscreen.webp",
-    "status": "active",
+    "status": "inactive",
     "featured": false,
     "sort_order": 14
   },
@@ -523,7 +523,7 @@
     "price_cents": 6500,
     "stock": 100,
     "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/bodylotion.webp",
-    "status": "active",
+    "status": "inactive",
     "featured": false,
     "sort_order": 15
   },
@@ -556,7 +556,7 @@
     "price_cents": 5800,
     "stock": 100,
     "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/mask.webp",
-    "status": "active",
+    "status": "inactive",
     "featured": false,
     "sort_order": 16
   },
@@ -589,7 +589,7 @@
     "price_cents": 6200,
     "stock": 100,
     "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/botanical-essence.webp",
-    "status": "active",
+    "status": "inactive",
     "featured": false,
     "sort_order": 17
   },
@@ -622,7 +622,7 @@
     "price_cents": 8200,
     "stock": 100,
     "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/peptide-lift.webp",
-    "status": "active",
+    "status": "inactive",
     "featured": false,
     "sort_order": 18
   },
@@ -655,7 +655,7 @@
     "price_cents": 7200,
     "stock": 100,
     "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/body-elixir.webp",
-    "status": "active",
+    "status": "inactive",
     "featured": false,
     "sort_order": 19
   },
@@ -688,7 +688,7 @@
     "price_cents": 6800,
     "stock": 100,
     "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/overnight-veil.webp",
-    "status": "active",
+    "status": "inactive",
     "featured": false,
     "sort_order": 20
   }

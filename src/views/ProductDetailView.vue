@@ -219,21 +219,21 @@ const galleryThumbnails = computed(() => {
 });
 
 const prevProduct = computed(() => {
-  const list = productStore.visibleList;
+  const list = productStore.list;
   if (!product.value || !list.length) return null;
   const idx = list.findIndex((p) => p.slug === product.value.slug);
   return idx > 0 ? list[idx - 1] : null;
 });
 
 const nextProduct = computed(() => {
-  const list = productStore.visibleList;
+  const list = productStore.list;
   if (!product.value || !list.length) return null;
   const idx = list.findIndex((p) => p.slug === product.value.slug);
   return idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
 });
 
 const bundlePairProduct = computed(() => {
-  const list = productStore.visibleList;
+  const list = productStore.list;
   if (!product.value || !list.length) return null;
   // Pair a face stone with a body brush and vice versa: a full face-and-body ritual.
   const isBody = product.value.slug.includes('brush') || product.value.category === 'body';
@@ -282,7 +282,7 @@ const faqs = [
 ];
 
 const relatedProducts = computed(() => {
-  const list = productStore.visibleList;
+  const list = productStore.list;
   if (!product.value || !list.length) return [];
   return list.filter((p) => p.slug !== product.value.slug).slice(0, 4);
 });
@@ -353,7 +353,7 @@ async function loadProduct(slug) {
 
   await productStore.fetchProducts();
 
-  const found = productStore.isHidden(slug) ? null : productStore.getProduct(slug);
+  const found = productStore.getProduct(slug);
   product.value = found || null;
   loading.value = false;
 

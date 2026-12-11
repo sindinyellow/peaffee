@@ -1,9 +1,7 @@
 import { defineStore } from 'pinia';
 import api from '../api/client';
 import { DEFAULT_CATALOG } from '../data/products';
-import { SITE } from '../config/site';
-
-const HIDDEN = new Set(SITE.hiddenProductSlugs || []);
+import { useCartStore } from './cart';
 
 export const useProductStore = defineStore('products', {
   state: () => ({
@@ -12,10 +10,7 @@ export const useProductStore = defineStore('products', {
     loaded: false,
   }),
   getters: {
-    // Full catalog lookup: carts/checkout may still reference hidden items.
     bySlug: (state) => new Map(state.list.map((p) => [p.slug, p])),
-    // What the storefront shows (shop grid, home, related, product pages).
-    visibleList: (state) => state.list.filter((p) => !HIDDEN.has(p.slug)),
   },
   actions: {
     async fetchProducts(force = false) {
@@ -26,6 +21,10 @@ export const useProductStore = defineStore('products', {
         if (data?.products?.length) {
           this.list = data.products;
           this.loaded = true;
+          // The API only returns active products: drop anything taken down
+          // (e.g. the retired skincare line) from a visitor's saved bag so it
+          // doesn't show as a blank line or fail at checkout.
+          useCartStore().removeUnavailable(new Set(this.list.map((p) => p.slug)));
         }
       } catch (err) {
         console.warn('API unavailable, keeping default catalog fallback:', err.message);
@@ -36,9 +35,6 @@ export const useProductStore = defineStore('products', {
     },
     getProduct(slug) {
       return this.bySlug.get(slug);
-    },
-    isHidden(slug) {
-      return HIDDEN.has(slug);
     },
   },
 });

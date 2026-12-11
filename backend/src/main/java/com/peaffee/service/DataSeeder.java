@@ -76,7 +76,14 @@ public class DataSeeder implements CommandLineRunner {
         }
         for (ProductDraft d : drafts) {
             Product product = productRepository.findBySlug(d.slug()).orElseGet(Product::new);
+            boolean isNew = product.getId() == null;
             apply(product, d);
+            // Status is managed from the admin console (and migrations) once a product
+            // exists; only new rows take it from the seed, so a restart never undoes
+            // a take-down or re-activation.
+            if (isNew) {
+                product.setStatus(Product.ProductStatus.valueOf(d.status()));
+            }
             productRepository.save(product);
         }
         log.info("Seeded {} products", drafts.length);
@@ -131,7 +138,6 @@ public class DataSeeder implements CommandLineRunner {
         p.setPriceCents(d.priceCents());
         p.setStock(d.stock());
         p.setImageUrl(d.imageUrl());
-        p.setStatus(Product.ProductStatus.valueOf(d.status()));
         p.setFeatured(d.featured());
         p.setSortOrder(d.sortOrder());
     }
