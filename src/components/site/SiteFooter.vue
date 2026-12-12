@@ -91,9 +91,9 @@ function submitNewsletter() {
 
 <style scoped>
 .footer-trust-bar {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(43, 39, 35, 0.12);
   padding: 24px 0;
-  background: rgba(0, 0, 0, 0.12);
+  background: transparent;
 }
 .footer-trust-grid {
   display: grid;
@@ -106,13 +106,13 @@ function submitNewsletter() {
   align-items: center;
   gap: 10px;
   justify-content: center;
-  color: rgba(244, 239, 230, 0.85);
+  color: rgba(43, 39, 35, 0.8);
 }
 .trust-icon {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  color: #e6d2b5;
+  color: #8d6e3b;
 }
 .trust-text {
   font-size: 11px;
@@ -122,7 +122,7 @@ function submitNewsletter() {
 
 .footer-newsletter-section {
   padding: 48px 0 36px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(43, 39, 35, 0.12);
 }
 .footer-newsletter-inner {
   display: flex;
@@ -134,13 +134,13 @@ function submitNewsletter() {
 .newsletter-copy h3 {
   font-family: var(--font-serif);
   font-size: 24px;
-  color: #faf9f6;
+  color: #2b2723;
   font-weight: 400;
   margin-bottom: 6px;
 }
 .newsletter-copy p {
   font-size: 13px;
-  color: rgba(244, 239, 230, 0.75);
+  color: rgba(43, 39, 35, 0.75);
 }
 .newsletter-form {
   min-width: 320px;
@@ -154,24 +154,24 @@ function submitNewsletter() {
 .newsletter-input {
   flex: 1;
   padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #fff;
+  border: 1px solid rgba(43, 39, 35, 0.25);
   border-radius: 4px;
-  color: #fff;
+  color: #2b2723;
   font-size: 13px;
   outline: none;
   transition: border-color .2s;
 }
 .newsletter-input:focus {
-  border-color: #e6d2b5;
+  border-color: #8d6e3b;
 }
 .newsletter-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(43, 39, 35, 0.4);
 }
 .newsletter-submit-btn {
   padding: 12px 20px;
-  background: #e6d2b5;
-  color: #1f3a2b;
+  background: #2b2723;
+  color: #f7f4ee;
   border: none;
   border-radius: 4px;
   font-size: 12px;
@@ -186,7 +186,7 @@ function submitNewsletter() {
   opacity: 0.9;
 }
 .newsletter-success-msg {
-  color: #a8d5ba;
+  color: #6b7f3a;
   font-size: 12px;
   margin-top: 8px;
 }
@@ -216,6 +216,6 @@ function submitNewsletter() {
   color: inherit;
 }
 .footer-chat-btn:hover {
-  color: #e6d2b5;
+  color: #8d6e3b;
 }
 </style>

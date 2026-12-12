@@ -20,3 +20,14 @@ backend/mvn-settings.xml
 .vscode/
 downloaded_product_images/
 
+# Local-only work data, source assets & review captures
+.workbuddy/
+brand_originals/
+scripts/bgplates/
+scripts/inspect/
+scripts/refshot/
+scripts/roi_check/
+scripts/rebrand_logos.py
+scripts/rebrand_two.py
+scripts/tool_scenes.py
+

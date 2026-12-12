@@ -3,23 +3,24 @@
     <SiteHeader />
 
     <main id="content">
+      <HomeAnnouncement />
       <HomeHero />
-      <HomeCollections />
+      <HomeBelief />
       <HomeBathMatrix
         :bath-tools="bathTools"
         :selected-ids="selectedIds"
         @toggle-selection="toggleSelection"
         @open-drawer="drawerOpen = true"
       />
+      <HomeSceneBanner />
       <HomeFeatured
         :featured-products="featuredProducts"
         @add-to-cart="addToCart"
       />
-      <HomeRoutine
-        @add-routine-to-bag="handleRoutineToBag"
-      />
-      <HomeStory />
-      <HomeReviews />
+      <HomeRoutineGallery />
+      <HomeResults />
+      <HomePillars />
+      <HomeCommunity />
       <HomeContact />
     </main>
 
@@ -54,13 +55,15 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import SiteHeader from '../components/site/SiteHeader.vue';
 import SiteFooter from '../components/site/SiteFooter.vue';
+import HomeAnnouncement from '../components/home/HomeAnnouncement.vue';
 import HomeHero from '../components/home/HomeHero.vue';
-import HomeCollections from '../components/home/HomeCollections.vue';
+import HomeBelief from '../components/home/HomeBelief.vue';
 import HomeBathMatrix from '../components/home/HomeBathMatrix.vue';
 import HomeFeatured from '../components/home/HomeFeatured.vue';
-import HomeRoutine from '../components/home/HomeRoutine.vue';
-import HomeStory from '../components/home/HomeStory.vue';
-import HomeReviews from '../components/home/HomeReviews.vue';
+import HomeRoutineGallery from '../components/home/HomeRoutineGallery.vue';
+import HomeSceneBanner from '../components/home/HomeSceneBanner.vue';import HomeResults from '../components/home/HomeResults.vue';
+import HomePillars from '../components/home/HomePillars.vue';
+import HomeCommunity from '../components/home/HomeCommunity.vue';
 import HomeContact from '../components/home/HomeContact.vue';
 import HomeDrawer from '../components/home/HomeDrawer.vue';
 import { useCartStore } from '../stores/cart';
@@ -85,8 +88,8 @@ const STORAGE_KEY = 'muse-skin-selection';
 const bathTools = [
   { id: 'product-cloud-rose-quartz', slug: 'the-cloud-rose-quartz-sculptor', index: '01', nameCn: '云朵粉晶焕肤板', nameEn: 'Cloud Rose Quartz Sculptor', metaCn: '天然粉晶 · 云朵弧线', metaEn: 'Natural Rose Quartz · Cloud Contour', price: '$38.00', img: `${R2}/cloud-rose-quartz-sculptor.webp` },
   { id: 'product-heart-rose-quartz', slug: 'the-heart-rose-quartz-sculptor', index: '02', nameCn: '心形粉晶焕肤板', nameEn: 'Heart Rose Quartz Sculptor', metaCn: '经典心形 · 精准提拉', metaEn: 'Heart Contour · Jawline Sculpt', price: '$36.00', img: `${R2}/heart-rose-quartz-sculptor.webp` },
-  { id: 'product-rose-quartz-guasha', slug: 'the-rose-quartz-facial-guasha', index: '03', nameCn: '粉水晶玉石面部刮痧板', nameEn: 'Rose Quartz Facial Gua Sha', metaCn: '天然A级粉晶 · 经典翼型', metaEn: 'Grade-A Crystal · Wing Silhouette', price: '$32.00', img: `${R2}/rose-quartz-facial-guasha.webp` },
-  { id: 'product-rose-quartz-set', slug: 'the-rose-quartz-ritual-set', index: '04', nameCn: '粉色爱心刮痧板套装', nameEn: 'Rose Quartz Ritual Set', metaCn: '双效塑颜 · 奢宠礼盒', metaEn: 'Dual Sculptor · Luxury Set', price: '$58.00', img: `${R2}/rose-quartz-ritual-set.webp` },
+  { id: 'product-rose-quartz-guasha', slug: 'the-rose-quartz-facial-guasha', index: '03', nameCn: '粉水晶玉石面部刮痧板', nameEn: 'Rose Quartz Facial Gua Sha', metaCn: '天然A级粉晶 · 经典翼型', metaEn: 'Grade-A Crystal · Wing Silhouette', price: '$32.00', img: '/assets/generated/guasha-scene.jpg' },
+  { id: 'product-rose-quartz-set', slug: 'the-rose-quartz-ritual-set', index: '04', nameCn: '粉色爱心刮痧板套装', nameEn: 'Rose Quartz Ritual Set', metaCn: '双效塑颜 · 奢宠礼盒', metaEn: 'Dual Sculptor · Luxury Set', price: '$58.00', img: '/assets/generated/ritualset-scene.jpg' },
   { id: 'product-amethyst-sculptor', slug: 'the-amethyst-sculpting-board', index: '05', nameCn: '天然紫晶焕肤板', nameEn: 'Amethyst Sculpting Board', metaCn: '天然深紫晶 · 恒温冰润', metaEn: 'Raw Amethyst · Sub-zero Cooling', price: '$48.00', img: `${R2}/amethyst-sculpting-board.webp` },
   { id: 'product-amethyst-guasha', slug: 'the-amethyst-facial-guasha', index: '06', nameCn: '天然紫水晶刮痧板', nameEn: 'Amethyst Facial Gua Sha', metaCn: '多弧度精雕 · 经络舒缓', metaEn: 'Multi-curve Gem · Meridian Relief', price: '$42.00', img: `${R2}/amethyst-facial-guasha.webp` },
   { id: 'product-sandalwood-guasha', slug: 'the-amethyst-facial-guasha', index: '07', nameCn: '檀木玉石经络焕肤板', nameEn: 'Sandalwood & Stone Board', metaCn: '天然木纹 · 穴位雕塑', metaEn: 'Natural Wood Grain · Acupressure', price: '$39.00', img: `${R2}/amethyst-rejuvenating-detail.webp` },
@@ -132,8 +135,12 @@ const selectedList = computed(() => {
   return bathTools.filter((t) => selectedIds.value.includes(t.id));
 });
 
+// Featured (body care) section: skincare formulas only — tool items are shown in the matrix above
 const featuredProducts = computed(() => {
-  return productStore.list.slice(0, 6);
+  const toolSlugs = new Set(bathTools.map((t) => t.slug));
+  const formulas = productStore.list.filter((p) => !toolSlugs.has(p.slug));
+  // Curated 4 (one clean row, matching the reference site); full range on /shop.
+  return (formulas.length ? formulas : productStore.list).slice(0, 4);
 });
 
 function addToCart(p) {
@@ -153,18 +160,6 @@ function addAllSelectedToCart() {
     label: i18n.t('View Bag', '查看购物袋'),
     handler: () => ui.openCart(),
   });
-}
-
-function handleRoutineToBag(routineResult) {
-  const idsToAdd = routineResult.toolIds || [];
-  const set = new Set([...selectedIds.value, ...idsToAdd]);
-  selectedIds.value = Array.from(set);
-  saveSelection();
-
-  if (routineResult.productSlugs) {
-    routineResult.productSlugs.forEach((slug) => cart.add(slug));
-  }
-  drawerOpen.value = true;
 }
 
 function handleKeydown(e) {

@@ -24,7 +24,7 @@
       </ul>
 
       <div v-else class="empty-selection">
-        <p>{{ i18n.t('No bath tools selected yet. Pick items from the 10-piece matrix to build your suite.', '尚未选择器具。你可以从十件浴具矩阵中建立自己的组合。') }}</p>
+        <p>{{ i18n.t('No bath tools selected yet. Pick items to build your suite.', '尚未选择器具。可先建立自己的组合。') }}</p>
       </div>
 
       <div v-if="selectedList.length" class="drawer-actions">
