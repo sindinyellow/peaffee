@@ -3,7 +3,7 @@
     <div class="pdp-main-image-wrap">
       <img
         class="pdp-main-image"
-        :src="selectedImage || product.image_url"
+        :src="selectedImage || thumbnails[0] || product.image_url"
         :alt="title"
         loading="eager"
       />
@@ -22,7 +22,7 @@
         :key="idx"
         type="button"
         class="pdp-thumb-btn"
-        :class="{ active: (selectedImage || product.image_url) === img }"
+        :class="{ active: (selectedImage || thumbnails[0] || product.image_url) === img }"
         :aria-label="`View image ${idx + 1}`"
         @click="$emit('update:selectedImage', img)"
       >

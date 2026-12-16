@@ -86,10 +86,59 @@ const R2 = SITE.r2Domain || 'https://pub-43406c238a96463d95e2178d10ae1446.r2.dev
 const STORAGE_KEY = 'muse-skin-selection';
 
 const bathTools = [
-  { id: 'product-cloud-rose-quartz', slug: 'the-cloud-rose-quartz-sculptor', index: '01', nameCn: '云朵粉晶焕肤板', nameEn: 'Cloud Rose Quartz Sculptor', metaCn: '天然粉晶 · 云朵弧线', metaEn: 'Natural Rose Quartz · Cloud Contour', price: '$38.00', img: `${R2}/cloud-rose-quartz-sculptor.webp` },
+  {
+    id: 'product-cloud-rose-quartz',
+    slug: 'the-cloud-rose-quartz-sculptor',
+    index: '01',
+    nameCn: '云朵粉晶焕肤板',
+    nameEn: 'Cloud Rose Quartz Sculptor',
+    metaCn: '天然粉晶 · 云朵弧线',
+    metaEn: 'Natural Rose Quartz · Cloud Contour',
+    price: '$38.00',
+    img: '/assets/rebrand/cloud-rose-quartz-sculptor-v2.webp',
+    images: [
+      '/assets/rebrand/cloud-rose-quartz-sculptor-v2.webp',
+      '/assets/rebrand/cloud-rose-quartz-sculptor-2.webp',
+      '/assets/rebrand/cloud-rose-quartz-sculptor-3.webp',
+      '/assets/rebrand/cloud-sculptor-usage-face-v2.webp',
+    ],
+  },
   { id: 'product-heart-rose-quartz', slug: 'the-heart-rose-quartz-sculptor', index: '02', nameCn: '心形粉晶焕肤板', nameEn: 'Heart Rose Quartz Sculptor', metaCn: '经典心形 · 精准提拉', metaEn: 'Heart Contour · Jawline Sculpt', price: '$36.00', img: `${R2}/heart-rose-quartz-sculptor.webp` },
-  { id: 'product-rose-quartz-guasha', slug: 'the-rose-quartz-facial-guasha', index: '03', nameCn: '粉水晶玉石面部刮痧板', nameEn: 'Rose Quartz Facial Gua Sha', metaCn: '天然A级粉晶 · 经典翼型', metaEn: 'Grade-A Crystal · Wing Silhouette', price: '$32.00', img: '/assets/generated/guasha-scene.jpg' },
-  { id: 'product-rose-quartz-set', slug: 'the-rose-quartz-ritual-set', index: '04', nameCn: '粉色爱心刮痧板套装', nameEn: 'Rose Quartz Ritual Set', metaCn: '双效塑颜 · 奢宠礼盒', metaEn: 'Dual Sculptor · Luxury Set', price: '$58.00', img: '/assets/generated/ritualset-scene.jpg' },
+  {
+    id: 'product-rose-quartz-guasha',
+    slug: 'the-rose-quartz-facial-guasha',
+    index: '03',
+    nameCn: '粉晶滚轮金属刮痧板',
+    nameEn: 'Rose Quartz Roller Gua Sha',
+    metaCn: '天然粉晶滚轮 · 镜面金属二合一',
+    metaEn: 'Rose Quartz Roller · Mirror Silver Gua Sha',
+    price: '$32.00',
+    img: '/assets/rebrand/rose-quartz-roller-guasha.webp',
+    images: [
+      '/assets/rebrand/rose-quartz-roller-guasha.webp',
+      '/assets/rebrand/rose-quartz-roller-guasha-2.webp',
+      '/assets/rebrand/rose-quartz-roller-guasha-3.webp',
+      '/assets/rebrand/rose-quartz-roller-guasha-usage.webp',
+    ],
+  },
+  {
+    id: 'product-rose-petal-brush',
+    slug: 'the-rose-petal-detangling-brush',
+    index: '04',
+    nameCn: '玫瑰花瓣镂空顺发梳',
+    nameEn: 'Rose Petal Detangling Brush',
+    metaCn: '10° 凹面弧度 · 弹性镂空气垫',
+    metaEn: '10° Concave Curve · Hollow Cushion',
+    price: '$32.00',
+    img: '/assets/rebrand/rose-petal-brush.webp',
+    images: [
+      '/assets/rebrand/rose-petal-brush.webp',
+      '/assets/rebrand/rose-petal-brush-2.webp',
+      '/assets/rebrand/rose-petal-brush-3.webp',
+      '/assets/rebrand/rose-petal-brush-lifestyle.webp',
+      '/assets/rebrand/rose-petal-brush-gift.webp',
+    ],
+  },
   { id: 'product-amethyst-sculptor', slug: 'the-amethyst-sculpting-board', index: '05', nameCn: '天然紫晶焕肤板', nameEn: 'Amethyst Sculpting Board', metaCn: '天然深紫晶 · 恒温冰润', metaEn: 'Raw Amethyst · Sub-zero Cooling', price: '$48.00', img: `${R2}/amethyst-sculpting-board.webp` },
   { id: 'product-amethyst-guasha', slug: 'the-amethyst-facial-guasha', index: '06', nameCn: '天然紫水晶刮痧板', nameEn: 'Amethyst Facial Gua Sha', metaCn: '多弧度精雕 · 经络舒缓', metaEn: 'Multi-curve Gem · Meridian Relief', price: '$42.00', img: `${R2}/amethyst-facial-guasha.webp` },
   { id: 'product-sandalwood-guasha', slug: 'the-amethyst-facial-guasha', index: '07', nameCn: '檀木玉石经络焕肤板', nameEn: 'Sandalwood & Stone Board', metaCn: '天然木纹 · 穴位雕塑', metaEn: 'Natural Wood Grain · Acupressure', price: '$39.00', img: `${R2}/amethyst-rejuvenating-detail.webp` },
@@ -170,7 +219,7 @@ function handleKeydown(e) {
 
 onMounted(async () => {
   updateMeta({
-    title: 'PEAFFEE | Botanical Skincare & Daily Rituals',
+    title: 'PEAFFEE',
     description: 'Bespoke luxury botanical skincare and handcrafted bathware. Formulated for mindful daily rituals.',
   });
   loadSelection();

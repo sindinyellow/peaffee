@@ -17,6 +17,6 @@ export const SITE = {
 
   // ---- Business ----
   currency: 'USD',
-  domain: 'https://sindir.cn',
+  domain: 'https://peaffee.com',
   copyright: '© 2026 Peaffee',
 };

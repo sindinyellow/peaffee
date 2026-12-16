@@ -40,7 +40,7 @@ const i18n = useI18n();
 const R2 = SITE.r2Domain || 'https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets';
 
 const tiles = computed(() => [
-  { src: `${R2}/rose-quartz-ritual-set.webp`, en: 'Rose Quartz Ritual Set', cn: '粉晶礼盒套装' },
+  { src: '/assets/rebrand/rose-petal-brush-gift.webp', en: 'Rose Petal Detangling Brush', cn: '玫瑰花瓣镂空顺发梳' },
   { src: `${R2}/bath-asset-2.png`, en: 'Bath tools flat lay', cn: '沐浴器具平铺' },
   { src: `${R2}/jade-facial-guasha.webp`, en: 'Jade Gua Sha', cn: '玉石刮痧板' },
   { src: `${R2}/bath-asset-3.png`, en: 'Handcrafted brush', cn: '手工沐浴刷' },

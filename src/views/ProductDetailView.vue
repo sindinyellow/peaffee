@@ -92,6 +92,13 @@
           />
         </div>
 
+        <!-- PDP Editorial Usage & Scene Showcase -->
+        <ProductEditorial
+          v-if="product.editorial"
+          :editorial="product.editorial"
+          :product-title="titleOf(product)"
+        />
+
         <!-- PDP Deep Dive Tabs -->
         <ProductTabs
           :product="product"
@@ -162,6 +169,7 @@ import SiteHeader from '../components/site/SiteHeader.vue';
 import SiteFooter from '../components/site/SiteFooter.vue';
 import ProductGallery from '../components/product/ProductGallery.vue';
 import ProductPurchase from '../components/product/ProductPurchase.vue';
+import ProductEditorial from '../components/product/ProductEditorial.vue';
 import ProductTabs from '../components/product/ProductTabs.vue';
 import ProductReviews from '../components/product/ProductReviews.vue';
 import ProductFaq from '../components/product/ProductFaq.vue';
@@ -211,6 +219,9 @@ const selectedVariantName = computed(() => {
 
 const galleryThumbnails = computed(() => {
   if (!product.value) return [];
+  if (Array.isArray(product.value.gallery_images) && product.value.gallery_images.length) {
+    return [...new Set(product.value.gallery_images)];
+  }
   const list = [product.value.image_url];
   if (product.value.slug.includes('rose-quartz') || product.value.slug.includes('guasha')) {
     list.push('https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/rose-quartz-ritual-set.webp');

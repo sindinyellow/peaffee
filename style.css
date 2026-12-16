@@ -3793,37 +3793,4 @@ h1, h2, h3, h4 {
     .faq-answer {
         padding: 0 18px 16px;
     }
-}
-
-/* ---- Tawk.to Floating Bubble Compact Scaling ---- */
-/* 等比缩小右下角常驻悬浮球（约缩小 25%），且不影响点击展开后的聊天窗口 */
-iframe[title="chat widget"]:not([style*="height: 100%"]):not([style*="height: 5"]):not([style*="height: 6"]):not([style*="height: 7"]):not([style*="height: 8"]):not([style*="height: 9"]),
-div[style*="z-index: 2147483647"]:has(iframe:not([style*="height: 100%"]):not([style*="height: 5"]):not([style*="height: 6"]):not([style*="height: 7"])),
-#tawk-bubble-container,
-.tawk-min-container {
-    transform: scale(0.75) !important;
-    transform-origin: bottom right !important;
-    opacity: 0.9 !important;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease !important;
-}
-
-iframe[title="chat widget"]:not([style*="height: 100%"]):hover,
-div[style*="z-index: 2147483647"]:has(iframe:not([style*="height: 100%"])):hover,
-#tawk-bubble-container:hover,
-.tawk-min-container:hover {
-    opacity: 1 !important;
-    transform: scale(0.80) !important;
-}
-
-/* 隐藏 Tawk.to 自动触发的假“1条未读消息”小红点与弹窗提示 */
-iframe[title*="notification" i],
-iframe[title*="attention" i],
-#tawk-notification-container,
-div[class*="tawk-badge"],
-span[class*="tawk-badge"],
-.tawk-badge-count {
-    display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
 }

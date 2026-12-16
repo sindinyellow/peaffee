@@ -41,7 +41,7 @@ router.beforeEach(async (to) => {
 import { updateMeta } from '../utils/seo';
 
 const pageTitles = {
-  home: 'Botanical Skincare & Handcrafted Bathware',
+  home: 'PEAFFEE',
   shop: 'Shop All Products & Bath Tools',
   cart: 'Your Shopping Bag',
   checkout: 'Secure Checkout',

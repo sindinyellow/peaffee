@@ -32,10 +32,47 @@
           :data-od-id="tool.id"
         >
           <div class="ml-product-photo">
-            <img :src="tool.img" :alt="i18n.lang === 'cn' ? tool.nameCn : tool.nameEn" loading="lazy" />
+            <router-link :to="`/product/${tool.slug}`" class="ml-product-photo-link">
+              <Transition name="ml-fade" mode="out-in">
+                <img
+                  :key="currentImageOf(tool)"
+                  :src="currentImageOf(tool)"
+                  :alt="i18n.lang === 'cn' ? tool.nameCn : tool.nameEn"
+                  loading="lazy"
+                />
+              </Transition>
+            </router-link>
+            <template v-if="imagesOf(tool).length > 1">
+              <button
+                type="button"
+                class="ml-card-arrow ml-card-arrow-prev"
+                aria-label="Previous image"
+                @click.prevent.stop="stepImage(tool, -1)"
+              >‹</button>
+              <button
+                type="button"
+                class="ml-card-arrow ml-card-arrow-next"
+                aria-label="Next image"
+                @click.prevent.stop="stepImage(tool, 1)"
+              >›</button>
+              <div class="ml-card-dots" role="tablist" aria-label="Product images">
+                <button
+                  v-for="(imgUrl, idx) in imagesOf(tool)"
+                  :key="imgUrl"
+                  type="button"
+                  class="ml-card-dot"
+                  :class="{ active: activeIndexOf(tool) === idx }"
+                  :aria-label="`Image ${idx + 1}`"
+                  :aria-selected="activeIndexOf(tool) === idx"
+                  @click.prevent.stop="setImage(tool, idx)"
+                ></button>
+              </div>
+            </template>
           </div>
           <div class="ml-product-meta">{{ i18n.t('Type:', '类型：') }} {{ i18n.lang === 'cn' ? tool.catCn : tool.catEn }}</div>
-          <h3 class="ml-product-title">{{ i18n.lang === 'cn' ? tool.nameCn : tool.nameEn }}</h3>
+          <h3 class="ml-product-title">
+            <router-link :to="`/product/${tool.slug}`">{{ i18n.lang === 'cn' ? tool.nameCn : tool.nameEn }}</router-link>
+          </h3>
           <div class="ml-product-foot">
             <span class="ml-product-price">{{ tool.price }}</span>
             <button
@@ -76,7 +113,7 @@ const CATS = {
   'product-cloud-rose-quartz': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
   'product-heart-rose-quartz': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
   'product-rose-quartz-guasha': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
-  'product-rose-quartz-set': { key: 'sets', cn: '礼盒套装', en: 'Gift Sets' },
+  'product-rose-petal-brush': { key: 'brushes', cn: '玫瑰顺发梳', en: 'Detangling Brushes' },
   'product-amethyst-sculptor': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
   'product-amethyst-guasha': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
   'product-sandalwood-guasha': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
@@ -92,7 +129,7 @@ const toolsWithCat = computed(() =>
 const tabs = computed(() => [
   { key: 'all', label: i18n.t('All Tools', '全部器具') },
   { key: 'gua-sha', label: i18n.t('Gua Sha', '刮痧板') },
-  { key: 'brushes', label: i18n.t('Body Brushes', '身体刷') },
+  { key: 'brushes', label: i18n.t('Brushes', '梳刷器具') },
   { key: 'sets', label: i18n.t('Gift Sets', '礼盒套装') },
 ]);
 
@@ -104,6 +141,36 @@ const visibleTools = computed(() => {
     : toolsWithCat.value.filter((t) => t.key === activeTab.value);
   return list.slice(0, 4);
 });
+
+const activeImageMap = ref({});
+
+function imagesOf(tool) {
+  if (Array.isArray(tool.images) && tool.images.length) return tool.images;
+  return tool.img ? [tool.img] : [];
+}
+
+function activeIndexOf(tool) {
+  const imgs = imagesOf(tool);
+  if (!imgs.length) return 0;
+  const idx = activeImageMap.value[tool.id] || 0;
+  return ((idx % imgs.length) + imgs.length) % imgs.length;
+}
+
+function currentImageOf(tool) {
+  const imgs = imagesOf(tool);
+  return imgs[activeIndexOf(tool)] || tool.img;
+}
+
+function stepImage(tool, delta) {
+  const imgs = imagesOf(tool);
+  if (imgs.length <= 1) return;
+  const next = ((activeIndexOf(tool) + delta) % imgs.length + imgs.length) % imgs.length;
+  activeImageMap.value = { ...activeImageMap.value, [tool.id]: next };
+}
+
+function setImage(tool, idx) {
+  activeImageMap.value = { ...activeImageMap.value, [tool.id]: idx };
+}
 
 function isSelected(id) {
   return props.selectedIds.includes(id);

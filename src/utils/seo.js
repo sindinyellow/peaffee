@@ -9,8 +9,8 @@ export function updateMeta({
   type = 'website',
   product = null,
 } = {}) {
-  const siteTitle = 'PEAFFEE | Botanical Skincare & Daily Rituals';
-  const finalTitle = title ? `${title} | PEAFFEE` : siteTitle;
+  const siteTitle = 'PEAFFEE';
+  const finalTitle = title && title !== 'PEAFFEE' ? `${title} | PEAFFEE` : siteTitle;
   document.title = finalTitle;
 
   const defaultDesc = 'Peaffee botanical skincare for simple, thoughtful daily rituals. Explore active serums, barrier care, gentle cleansers, and handcrafted bathware.';
@@ -19,7 +19,7 @@ export function updateMeta({
   const defaultImage = 'https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/hero.webp';
   const finalImage = image || defaultImage;
 
-  const currentUrl = url || (typeof window !== 'undefined' ? window.location.href : 'https://sindir.cn');
+  const currentUrl = url || (typeof window !== 'undefined' ? window.location.href : 'https://peaffee.com');
 
   setMeta('description', finalDesc);
   setMeta('og:title', finalTitle, 'property');

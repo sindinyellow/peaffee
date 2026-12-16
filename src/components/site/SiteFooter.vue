@@ -59,7 +59,6 @@
         <router-link to="/" class="footer-link">{{ i18n.t('Home', '首页') }}</router-link>
         <router-link to="/shop" class="footer-link">{{ i18n.t('Shop', '产品系列') }}</router-link>
         <router-link to="/about" class="footer-link">{{ i18n.t('Our Story', '品牌故事') }}</router-link>
-        <button type="button" class="footer-link footer-chat-btn" @click="openLiveChat">{{ i18n.t('Live Support', '在线客服') }}</button>
         <router-link to="/terms" class="footer-link">{{ i18n.t('Terms', '服务条款') }}</router-link>
         <router-link to="/privacy" class="footer-link">{{ i18n.t('Privacy', '隐私政策') }}</router-link>
         <a :href="'mailto:' + SITE.email" class="footer-link">{{ SITE.email }}</a>
@@ -74,7 +73,6 @@ import { ref } from 'vue';
 import { useI18n } from '../../stores/i18n';
 import { useUiStore } from '../../stores/ui';
 import { SITE } from '../../config/site';
-import { openLiveChat } from '../../utils/chat';
 
 const i18n = useI18n();
 const ui = useUiStore();
@@ -204,18 +202,5 @@ function submitNewsletter() {
     width: 100%;
     min-width: 0;
   }
-}
-
-.footer-chat-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  font-family: inherit;
-  font-size: inherit;
-  color: inherit;
-}
-.footer-chat-btn:hover {
-  color: #8d6e3b;
 }
 </style>
