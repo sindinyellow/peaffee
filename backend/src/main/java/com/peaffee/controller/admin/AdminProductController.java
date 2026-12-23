@@ -36,7 +36,7 @@ public class AdminProductController {
         this.storageService = storageService;
     }
 
-    /** Upload a product image; returns the web path to paste into image_url. */
+    /** Upload a product image; returns the URL to store in image_url. */
     @PostMapping(value = "/upload-image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public Map<String, String> uploadImage(@RequestParam("image") MultipartFile image) {
         return Map.of("url", storageService.saveProductImage(image));

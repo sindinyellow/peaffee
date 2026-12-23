@@ -20,6 +20,7 @@
   <properties>
     <java.version>17</java.version>
     <jjwt.version>0.12.7</jjwt.version>
+    <awssdk.version>2.61.6</awssdk.version>
   </properties>
 
   <dependencies>
@@ -86,6 +87,28 @@
       <groupId>com.google.api-client</groupId>
       <artifactId>google-api-client</artifactId>
       <version>2.7.0</version>
+    </dependency>
+
+    <!-- Cloudflare R2 (S3-compatible) -->
+    <dependency>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>s3</artifactId>
+      <version>${awssdk.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>software.amazon.awssdk</groupId>
+          <artifactId>netty-nio-client</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>software.amazon.awssdk</groupId>
+          <artifactId>apache-client</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>url-connection-client</artifactId>
+      <version>${awssdk.version}</version>
     </dependency>
 
     <dependency>

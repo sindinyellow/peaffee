@@ -1,10 +1,11 @@
 import { defineStore } from 'pinia';
 import api from '../api/client';
 import { DEFAULT_CATALOG } from '../data/products';
+import { R2, imageUrl } from '../config/images';
 
 // Rebranded product photography (label text replaced with PEAFFEE, with new
-// bathroom-scene backgrounds) is served from local /assets/rebrand/ instead
-// of the R2 originals. Tools stay on their original photos.
+// bathroom-scene backgrounds) is served from R2 assets/rebrand/ instead
+// of the originals in assets/. Tools stay on their original photos.
 const REBRANDED = new Set([
   'body-elixir', 'bodylotion', 'botanical-essence', 'cleanser', 'cloud-rose-quartz-sculptor',
   'cream', 'eyecream', 'heart-amethyst-sculptor', 'hero', 'mask', 'overnight-veil', 'peptide-lift', 'rose-petal-brush',
@@ -13,20 +14,20 @@ const REBRANDED = new Set([
 
 const PRODUCT_MEDIA = {
   'the-cloud-rose-quartz-sculptor': {
-    image_url: '/assets/rebrand/cloud-rose-quartz-sculptor-v2.webp',
-    secondary_image_url: '/assets/rebrand/cloud-rose-quartz-sculptor-2.webp',
+    image_url: `${R2}/rebrand/cloud-rose-quartz-sculptor-v2.webp`,
+    secondary_image_url: `${R2}/rebrand/cloud-rose-quartz-sculptor-2.webp`,
     gallery_images: [
-      '/assets/rebrand/cloud-rose-quartz-sculptor-v2.webp',
-      '/assets/rebrand/cloud-rose-quartz-sculptor-2.webp',
-      '/assets/rebrand/cloud-rose-quartz-sculptor-3.webp',
-      '/assets/rebrand/cloud-rose-quartz-sculptor-hand.webp',
-      '/assets/rebrand/cloud-rose-quartz-sculptor-duo.webp',
-      '/assets/rebrand/cloud-sculptor-usage-face-v2.webp',
-      '/assets/rebrand/cloud-sculptor-scene-gift.webp',
+      `${R2}/rebrand/cloud-rose-quartz-sculptor-v2.webp`,
+      `${R2}/rebrand/cloud-rose-quartz-sculptor-2.webp`,
+      `${R2}/rebrand/cloud-rose-quartz-sculptor-3.webp`,
+      `${R2}/rebrand/cloud-rose-quartz-sculptor-hand.webp`,
+      `${R2}/rebrand/cloud-rose-quartz-sculptor-duo.webp`,
+      `${R2}/rebrand/cloud-sculptor-usage-face-v2.webp`,
+      `${R2}/rebrand/cloud-sculptor-scene-gift.webp`,
     ],
     editorial: {
       banner: {
-        image: '/assets/rebrand/cloud-sculptor-scene-spa.webp',
+        image: `${R2}/rebrand/cloud-sculptor-scene-spa.webp`,
         eyebrowEn: 'MORNING SANCTUARY RITUAL',
         eyebrowCn: '晨间浴室愈颜仪式',
         titleEn: 'Three quiet minutes to awaken your contours.',
@@ -37,7 +38,7 @@ const PRODUCT_MEDIA = {
       stories: [
         {
           step: '01',
-          image: '/assets/rebrand/cloud-sculptor-usage-face-v2.webp',
+          image: `${R2}/rebrand/cloud-sculptor-usage-face-v2.webp`,
           tagEn: 'Facial Sculpting & De-Puffing',
           tagCn: '面部提拉 · 消肿塑颜',
           titleEn: 'Hug the cheekbones & lift the jawline.',
@@ -57,7 +58,7 @@ const PRODUCT_MEDIA = {
         },
         {
           step: '02',
-          image: '/assets/rebrand/cloud-sculptor-usage-neck.webp',
+          image: `${R2}/rebrand/cloud-sculptor-usage-neck.webp`,
           tagEn: 'Neck & Lymphatic Release',
           tagCn: '颈部淋巴 · 经络舒缓',
           titleEn: 'Ease screen tension from jaw to collarbone.',
@@ -77,7 +78,7 @@ const PRODUCT_MEDIA = {
         },
         {
           step: '03',
-          image: '/assets/rebrand/cloud-sculptor-scene-gift.webp',
+          image: `${R2}/rebrand/cloud-sculptor-scene-gift.webp`,
           tagEn: 'Craftsmanship & Gift Presentation',
           tagCn: '匠心材质 · 奢宠礼赠',
           titleEn: 'Natural rose quartz, ready to gift or keep.',
@@ -99,18 +100,18 @@ const PRODUCT_MEDIA = {
     },
   },
   'the-heart-amethyst-sculptor': {
-    image_url: '/assets/rebrand/heart-amethyst-sculptor.webp',
-    secondary_image_url: '/assets/rebrand/heart-amethyst-sculptor-2.webp',
+    image_url: `${R2}/rebrand/heart-amethyst-sculptor.webp`,
+    secondary_image_url: `${R2}/rebrand/heart-amethyst-sculptor-2.webp`,
     gallery_images: [
-      '/assets/rebrand/heart-amethyst-sculptor.webp',
-      '/assets/rebrand/heart-amethyst-sculptor-2.webp',
-      '/assets/rebrand/heart-amethyst-sculptor-3.webp',
-      '/assets/rebrand/heart-amethyst-sculptor-lifestyle.webp',
-      '/assets/rebrand/heart-amethyst-sculptor-gift.webp',
+      `${R2}/rebrand/heart-amethyst-sculptor.webp`,
+      `${R2}/rebrand/heart-amethyst-sculptor-2.webp`,
+      `${R2}/rebrand/heart-amethyst-sculptor-3.webp`,
+      `${R2}/rebrand/heart-amethyst-sculptor-lifestyle.webp`,
+      `${R2}/rebrand/heart-amethyst-sculptor-gift.webp`,
     ],
     editorial: {
       banner: {
-        image: '/assets/rebrand/heart-amethyst-sculptor-spa.webp',
+        image: `${R2}/rebrand/heart-amethyst-sculptor-spa.webp`,
         eyebrowEn: 'CALMING CRYSTAL RITUAL',
         eyebrowCn: '紫晶舒缓愈颜仪式',
         titleEn: 'Cool amethyst stillness for sculpted, serene contours.',
@@ -121,7 +122,7 @@ const PRODUCT_MEDIA = {
       stories: [
         {
           step: '01',
-          image: '/assets/rebrand/heart-amethyst-sculptor-lifestyle.webp',
+          image: `${R2}/rebrand/heart-amethyst-sculptor-lifestyle.webp`,
           tagEn: 'Heart Contour & Jawline Sculpting',
           tagCn: '心形工学 · 精准提拉下颌线',
           titleEn: 'Lock in your jawline and soften brow & temple tension.',
@@ -141,7 +142,7 @@ const PRODUCT_MEDIA = {
         },
         {
           step: '02',
-          image: '/assets/rebrand/heart-amethyst-sculptor-3.webp',
+          image: `${R2}/rebrand/heart-amethyst-sculptor-3.webp`,
           tagEn: 'Natural Banded Amethyst Cooling',
           tagCn: '天然千层紫晶 · 冰润舒缓退红',
           titleEn: 'Translucent mineral striations with lasting cool touch.',
@@ -161,7 +162,7 @@ const PRODUCT_MEDIA = {
         },
         {
           step: '03',
-          image: '/assets/rebrand/heart-amethyst-sculptor-gift.webp',
+          image: `${R2}/rebrand/heart-amethyst-sculptor-gift.webp`,
           tagEn: 'Craftsmanship & Gift Presentation',
           tagCn: '天然原矿质感 · 奢宠礼盒随行',
           titleEn: 'Thoughtfully weighted crystal, ready to keep or gift.',
@@ -183,28 +184,28 @@ const PRODUCT_MEDIA = {
     },
   },
   'the-rose-quartz-facial-guasha': {
-    image_url: '/assets/rebrand/rose-quartz-roller-guasha.webp',
-    secondary_image_url: '/assets/rebrand/rose-quartz-roller-guasha-2.webp',
+    image_url: `${R2}/rebrand/rose-quartz-roller-guasha.webp`,
+    secondary_image_url: `${R2}/rebrand/rose-quartz-roller-guasha-2.webp`,
     gallery_images: [
-      '/assets/rebrand/rose-quartz-roller-guasha.webp',
-      '/assets/rebrand/rose-quartz-roller-guasha-2.webp',
-      '/assets/rebrand/rose-quartz-roller-guasha-3.webp',
-      '/assets/rebrand/rose-quartz-roller-guasha-usage.webp',
+      `${R2}/rebrand/rose-quartz-roller-guasha.webp`,
+      `${R2}/rebrand/rose-quartz-roller-guasha-2.webp`,
+      `${R2}/rebrand/rose-quartz-roller-guasha-3.webp`,
+      `${R2}/rebrand/rose-quartz-roller-guasha-usage.webp`,
     ],
   },
   'the-rose-petal-detangling-brush': {
-    image_url: '/assets/rebrand/rose-petal-brush.webp',
-    secondary_image_url: '/assets/rebrand/rose-petal-brush-2.webp',
+    image_url: `${R2}/rebrand/rose-petal-brush.webp`,
+    secondary_image_url: `${R2}/rebrand/rose-petal-brush-2.webp`,
     gallery_images: [
-      '/assets/rebrand/rose-petal-brush.webp',
-      '/assets/rebrand/rose-petal-brush-2.webp',
-      '/assets/rebrand/rose-petal-brush-3.webp',
-      '/assets/rebrand/rose-petal-brush-lifestyle.webp',
-      '/assets/rebrand/rose-petal-brush-gift.webp',
+      `${R2}/rebrand/rose-petal-brush.webp`,
+      `${R2}/rebrand/rose-petal-brush-2.webp`,
+      `${R2}/rebrand/rose-petal-brush-3.webp`,
+      `${R2}/rebrand/rose-petal-brush-lifestyle.webp`,
+      `${R2}/rebrand/rose-petal-brush-gift.webp`,
     ],
     editorial: {
       banner: {
-        image: '/assets/rebrand/rose-petal-brush-spa.webp',
+        image: `${R2}/rebrand/rose-petal-brush-spa.webp`,
         eyebrowEn: 'MORNING SANCTUARY RITUAL',
         eyebrowCn: '晨间浴室护发仪式',
         titleEn: 'Effortless root lift, wrapped in rose-petal calm.',
@@ -215,7 +216,7 @@ const PRODUCT_MEDIA = {
       stories: [
         {
           step: '01',
-          image: '/assets/rebrand/rose-petal-brush-lifestyle.webp',
+          image: `${R2}/rebrand/rose-petal-brush-lifestyle.webp`,
           tagEn: '10° Concave Lift & Detangling',
           tagCn: '10° 凹面弧度 · 蓬松高颅顶',
           titleEn: 'Follows your natural crown curve for airy root volume.',
@@ -235,7 +236,7 @@ const PRODUCT_MEDIA = {
         },
         {
           step: '02',
-          image: '/assets/rebrand/rose-petal-brush-2.webp',
+          image: `${R2}/rebrand/rose-petal-brush-2.webp`,
           tagEn: 'Hollow Rose Cushion & Scalp Relief',
           tagCn: '镂空花瓣气垫 · 温和舒压不积发',
           titleEn: 'Breathable spiral rebound that massages as it glides.',
@@ -255,7 +256,7 @@ const PRODUCT_MEDIA = {
         },
         {
           step: '03',
-          image: '/assets/rebrand/rose-petal-brush-gift.webp',
+          image: `${R2}/rebrand/rose-petal-brush-gift.webp`,
           tagEn: 'Pearlescent Craft & Gift Presentation',
           tagCn: '珠光细节 · 奢宠礼盒随行',
           titleEn: 'Matte-shimmer dusty rose, crafted to keep or gift.',
@@ -282,9 +283,9 @@ export function rebrandImage(url) {
   if (!url) return url;
   const m = String(url).match(/\/assets\/([A-Za-z0-9_-]+)\.(webp|png|jpe?g)(?:[?#].*)?$/i);
   if (m && REBRANDED.has(m[1].toLowerCase())) {
-    return `/assets/rebrand/${m[1]}.webp`;
+    return `${R2}/rebrand/${m[1]}.webp`;
   }
-  return url;
+  return imageUrl(url);
 }
 
 function withRebrand(products) {

@@ -1,4 +1,6 @@
-﻿/**
+﻿import { R2 } from '../config/images';
+
+/**
  * SEO, Open Graph & Structured Data helper for Peaffee / MuseSkin SPA
  */
 export function updateMeta({
@@ -16,7 +18,7 @@ export function updateMeta({
   const defaultDesc = 'Peaffee botanical skincare for simple, thoughtful daily rituals. Explore active serums, barrier care, gentle cleansers, and handcrafted bathware.';
   const finalDesc = description || defaultDesc;
 
-  const defaultImage = 'https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/hero.webp';
+  const defaultImage = `${R2}/hero.webp`;
   const finalImage = image || defaultImage;
 
   const currentUrl = url || (typeof window !== 'undefined' ? window.location.href : 'https://peaffee.com');

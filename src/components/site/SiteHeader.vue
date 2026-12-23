@@ -2,7 +2,7 @@
   <header class="shop-header">
     <div class="shop-container shop-header-inner">
       <router-link class="shop-brand" to="/" aria-label="Peaffee home">
-        <img src="https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/peaffee-logo.svg" alt="PEAFFEE" width="148" height="36">
+        <img :src="`${R2}/peaffee-logo.svg`" alt="PEAFFEE" width="148" height="36">
       </router-link>
       <nav class="shop-nav" aria-label="Site navigation">
         <router-link to="/" class="nav-link">{{ i18n.t('Home', '首页') }}</router-link>
@@ -172,6 +172,7 @@ import { useCartStore } from '../../stores/cart';
 import { useCurrencyStore, CURRENCIES } from '../../stores/currency';
 import { useI18n, LANGUAGES } from '../../stores/i18n';
 import { useUiStore } from '../../stores/ui';
+import { R2 } from '../../config/images';
 
 const i18n = useI18n();
 const cart = useCartStore();

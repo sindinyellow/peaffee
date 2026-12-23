@@ -70,6 +70,7 @@ import { useCartStore } from '../stores/cart';
 import { useProductStore } from '../stores/products';
 import { useUiStore } from '../stores/ui';
 import { useI18n } from '../stores/i18n';
+import { R2 } from '../config/images';
 import { SITE } from '../config/site';
 import { updateMeta } from '../utils/seo';
 
@@ -82,7 +83,6 @@ const router = useRouter();
 const pageRoot = ref(null);
 const drawerOpen = ref(false);
 
-const R2 = SITE.r2Domain || 'https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets';
 const STORAGE_KEY = 'muse-skin-selection';
 
 const bathTools = [
@@ -95,14 +95,14 @@ const bathTools = [
     metaCn: '天然粉晶 · 云朵弧线',
     metaEn: 'Natural Rose Quartz · Cloud Contour',
     price: '$38.00',
-    img: '/assets/rebrand/cloud-rose-quartz-sculptor-v2.webp',
+    img: `${R2}/rebrand/cloud-rose-quartz-sculptor-v2.webp`,
     images: [
-      '/assets/rebrand/cloud-rose-quartz-sculptor-v2.webp',
-      '/assets/rebrand/cloud-rose-quartz-sculptor-2.webp',
-      '/assets/rebrand/cloud-rose-quartz-sculptor-3.webp',
-      '/assets/rebrand/cloud-rose-quartz-sculptor-hand.webp',
-      '/assets/rebrand/cloud-rose-quartz-sculptor-duo.webp',
-      '/assets/rebrand/cloud-sculptor-usage-face-v2.webp',
+      `${R2}/rebrand/cloud-rose-quartz-sculptor-v2.webp`,
+      `${R2}/rebrand/cloud-rose-quartz-sculptor-2.webp`,
+      `${R2}/rebrand/cloud-rose-quartz-sculptor-3.webp`,
+      `${R2}/rebrand/cloud-rose-quartz-sculptor-hand.webp`,
+      `${R2}/rebrand/cloud-rose-quartz-sculptor-duo.webp`,
+      `${R2}/rebrand/cloud-sculptor-usage-face-v2.webp`,
     ],
   },
   {
@@ -114,13 +114,13 @@ const bathTools = [
     metaCn: '天然紫水晶 · 心形精准提拉',
     metaEn: 'Natural Amethyst · Heart Contour',
     price: '$36.00',
-    img: '/assets/rebrand/heart-amethyst-sculptor.webp',
+    img: `${R2}/rebrand/heart-amethyst-sculptor.webp`,
     images: [
-      '/assets/rebrand/heart-amethyst-sculptor.webp',
-      '/assets/rebrand/heart-amethyst-sculptor-2.webp',
-      '/assets/rebrand/heart-amethyst-sculptor-3.webp',
-      '/assets/rebrand/heart-amethyst-sculptor-lifestyle.webp',
-      '/assets/rebrand/heart-amethyst-sculptor-gift.webp',
+      `${R2}/rebrand/heart-amethyst-sculptor.webp`,
+      `${R2}/rebrand/heart-amethyst-sculptor-2.webp`,
+      `${R2}/rebrand/heart-amethyst-sculptor-3.webp`,
+      `${R2}/rebrand/heart-amethyst-sculptor-lifestyle.webp`,
+      `${R2}/rebrand/heart-amethyst-sculptor-gift.webp`,
     ],
   },
   {
@@ -132,12 +132,12 @@ const bathTools = [
     metaCn: '天然粉晶滚轮 · 镜面金属二合一',
     metaEn: 'Rose Quartz Roller · Mirror Silver Gua Sha',
     price: '$32.00',
-    img: '/assets/rebrand/rose-quartz-roller-guasha.webp',
+    img: `${R2}/rebrand/rose-quartz-roller-guasha.webp`,
     images: [
-      '/assets/rebrand/rose-quartz-roller-guasha.webp',
-      '/assets/rebrand/rose-quartz-roller-guasha-2.webp',
-      '/assets/rebrand/rose-quartz-roller-guasha-3.webp',
-      '/assets/rebrand/rose-quartz-roller-guasha-usage.webp',
+      `${R2}/rebrand/rose-quartz-roller-guasha.webp`,
+      `${R2}/rebrand/rose-quartz-roller-guasha-2.webp`,
+      `${R2}/rebrand/rose-quartz-roller-guasha-3.webp`,
+      `${R2}/rebrand/rose-quartz-roller-guasha-usage.webp`,
     ],
   },
   {
@@ -149,13 +149,13 @@ const bathTools = [
     metaCn: '10° 凹面弧度 · 弹性镂空气垫',
     metaEn: '10° Concave Curve · Hollow Cushion',
     price: '$32.00',
-    img: '/assets/rebrand/rose-petal-brush.webp',
+    img: `${R2}/rebrand/rose-petal-brush.webp`,
     images: [
-      '/assets/rebrand/rose-petal-brush.webp',
-      '/assets/rebrand/rose-petal-brush-2.webp',
-      '/assets/rebrand/rose-petal-brush-3.webp',
-      '/assets/rebrand/rose-petal-brush-lifestyle.webp',
-      '/assets/rebrand/rose-petal-brush-gift.webp',
+      `${R2}/rebrand/rose-petal-brush.webp`,
+      `${R2}/rebrand/rose-petal-brush-2.webp`,
+      `${R2}/rebrand/rose-petal-brush-3.webp`,
+      `${R2}/rebrand/rose-petal-brush-lifestyle.webp`,
+      `${R2}/rebrand/rose-petal-brush-gift.webp`,
     ],
   },
   { id: 'product-amethyst-sculptor', slug: 'the-amethyst-sculpting-board', index: '05', nameCn: '天然紫晶焕肤板', nameEn: 'Amethyst Sculpting Board', metaCn: '天然深紫晶 · 恒温冰润', metaEn: 'Raw Amethyst · Sub-zero Cooling', price: '$48.00', img: `${R2}/amethyst-sculpting-board.webp` },

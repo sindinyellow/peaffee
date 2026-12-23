@@ -65,7 +65,7 @@ docker compose up -d --build
 | 邮件 | `SMTP_HOST/PORT/USER/PASS`、`ADMIN_NOTIFY_EMAIL` | 5 类邮件；留空则打印 `[mail:disabled]` 日志 |
 | PayPal | `PAYPAL_CLIENT_ID/SECRET`、`PAYPAL_MODE`、`PAYPAL_WEBHOOK_ID` | developer.paypal.com 建 App；webhook 注册到 `https://域名/api/payments/paypal/webhook` |
 | 西联 | `WU_BENEFICIARY/BANK/ACCOUNT/SWIFT/CURRENCY` | 结算页展示给客户的收款指引 |
-| R2 | `R2_*` | 图片上传；旧 `r2.config.json` 已 gitignore，把值迁到 `.env` 后删除 |
+| R2 | `R2_*` | 后台商品图上传；五项须全部填写（全空则存本地，仅限开发）。`R2_CUSTOM_DOMAIN` 须与 `src/config/images.js` 的 `IMAGE_BASE` 一致。付款凭证始终存服务器本地；旧 `r2.config.json` 已 gitignore，把值迁到 `.env` 后删除 |
 
 > **旧 `r2.config.json` 含明文密钥**，已被 `.gitignore` 忽略。请把其中的值迁到 `.env` 后删除它。
 

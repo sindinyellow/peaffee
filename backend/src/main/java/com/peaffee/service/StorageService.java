@@ -2,8 +2,11 @@ package com.peaffee.service;
 
 import com.peaffee.config.AppProperties;
 import com.peaffee.exception.ApiException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import software.amazon.awssdk.core.exception.SdkException;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -14,10 +17,15 @@ import java.util.HexFormat;
 @Service
 public class StorageService {
 
+    private static final Logger log = LoggerFactory.getLogger(StorageService.class);
+
     private final Path uploadDir;
     private final SecureRandom random = new SecureRandom();
 
-    public StorageService(AppProperties app) {
+    private final R2ImageStore r2;
+
+    public StorageService(AppProperties app, R2ImageStore r2) {
+        this.r2 = r2;
         this.uploadDir = Path.of(app.uploadDir());
         try {
             Files.createDirectories(uploadDir);
@@ -53,7 +61,8 @@ public class StorageService {
 
     /**
      * Save a product image (raster formats only — no SVG, to avoid stored-XSS on the same
-     * origin). Returns the web path /uploads/<file>.
+     * origin). Goes to Cloudflare R2 and returns the public URL; without R2 config (local dev)
+     * it is written to uploadDir and the web path /uploads/<file> is returned.
      */
     public String saveProductImage(MultipartFile file) {
         String ct = file.getContentType();
@@ -71,8 +80,10 @@ public class StorageService {
         random.nextBytes(bytes);
         String filename = "product-" + HexFormat.of().formatHex(bytes) + ext;
         try {
+            if (r2.enabled()) return r2.put("uploads/" + filename, file.getBytes(), ct);
             file.transferTo(uploadDir.resolve(filename));
-        } catch (IOException e) {
+        } catch (IOException | SdkException e) {
+            log.error("Product image upload failed: {}", filename, e);
             throw ApiException.badRequest("Could not save image");
         }
         return "/uploads/" + filename;

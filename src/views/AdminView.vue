@@ -78,7 +78,7 @@
             <div v-if="stats.top_products.length" class="admin-top">
               <div v-for="(p, i) in stats.top_products" :key="i" class="admin-top-row">
                 <span class="admin-top-rank">{{ i + 1 }}</span>
-                <img :src="p.image_url" class="admin-top-img" :alt="p.title_en">
+                <img :src="imageUrl(p.image_url)" class="admin-top-img" :alt="p.title_en">
                 <div class="admin-top-name"><div>{{ p.title_en }}</div><div class="admin-muted">{{ p.title_cn }}</div></div>
                 <span class="admin-top-rev">{{ money(p.revenue_cents) }}</span>
                 <span class="admin-top-qty">×{{ p.qty }}</span>
@@ -128,7 +128,7 @@
           <thead><tr><th></th><th>标题</th><th>分类</th><th>价格</th><th>库存</th><th>状态</th><th></th></tr></thead>
           <tbody>
             <tr v-for="p in products" :key="p.id">
-              <td><img class="admin-thumb" :src="p.image_url" :alt="p.title_en" loading="lazy"></td>
+              <td><img class="admin-thumb" :src="imageUrl(p.image_url)" :alt="p.title_en" loading="lazy"></td>
               <td><strong>{{ p.title_en }}</strong><div class="admin-muted">{{ p.title_cn }}</div></td>
               <td>{{ categoryLabel(p.category) }}</td>
               <td>{{ money(p.price_cents) }}</td>
@@ -221,7 +221,7 @@
             <div class="admin-img-preview" role="button" :title="productForm.image_url ? '点击修改图片' : '点击上传图片'"
                  @click="uploadImgInput.click()">
               <template v-if="productForm.image_url">
-                <img :src="productForm.image_url" :alt="productForm.title_en">
+                <img :src="imageUrl(productForm.image_url)" :alt="productForm.title_en">
                 <div class="admin-img-overlay">
                   <span>{{ uploading ? '上传中…' : '点击修改图片' }}</span>
                 </div>
@@ -286,6 +286,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { useAuthStore } from '../stores/auth';
 import api from '../api/client';
+import { imageUrl } from '../config/images';
 
 const auth = useAuthStore();
 const tab = ref('dashboard');

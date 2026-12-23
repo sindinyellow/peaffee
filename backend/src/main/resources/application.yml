@@ -50,6 +50,13 @@ spring:
 app:
   base-url: ${BASE_URL:http://localhost:8080}
   upload-dir: ${UPLOAD_DIR:./uploads}
+  # Product images go to Cloudflare R2. All blank = local uploadDir (dev only).
+  r2:
+    endpoint: ${R2_ENDPOINT:}
+    bucket: ${R2_BUCKET:}
+    custom-domain: ${R2_CUSTOM_DOMAIN:}
+    access-key-id: ${R2_ACCESS_KEY_ID:}
+    secret-access-key: ${R2_SECRET_ACCESS_KEY:}
   admin-notify-email: ${ADMIN_NOTIFY_EMAIL:concierge@peaffee.com}
   # Sender address on customer-facing emails (separate from the inquiry-notify inbox).
   mail-from: ${MAIL_FROM:${ADMIN_NOTIFY_EMAIL:concierge@peaffee.com}}

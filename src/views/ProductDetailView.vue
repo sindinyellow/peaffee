@@ -179,6 +179,7 @@ import { useProductStore } from '../stores/products';
 import { useI18n } from '../stores/i18n';
 import { useUiStore } from '../stores/ui';
 import { updateMeta } from '../utils/seo';
+import { R2 } from '../config/images';
 
 const i18n = useI18n();
 const cart = useCartStore();
@@ -224,10 +225,10 @@ const galleryThumbnails = computed(() => {
   }
   const list = [product.value.image_url];
   if (product.value.slug.includes('rose-quartz') || product.value.slug.includes('guasha')) {
-    list.push('https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/rose-quartz-ritual-set.webp');
+    list.push(`${R2}/rose-quartz-ritual-set.webp`);
   }
   if (product.value.slug.includes('brush')) {
-    list.push('https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/soft-bristle-body-brush.webp');
+    list.push(`${R2}/soft-bristle-body-brush.webp`);
   }
   return [...new Set(list)];
 });
