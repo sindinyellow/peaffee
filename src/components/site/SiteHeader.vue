@@ -7,7 +7,7 @@
       <nav class="shop-nav" aria-label="Site navigation">
         <router-link to="/" class="nav-link">{{ i18n.t('Home', '首页') }}</router-link>
 
-        <router-link to="/shop" class="nav-link">{{ i18n.t('Shop', '产品系列') }}</router-link>
+        <router-link to="/shop" class="nav-link">{{ i18n.t('All Products', '全部产品') }}</router-link>
 
         <router-link to="/about" class="nav-link">{{ i18n.t('Our Story', '品牌故事') }}</router-link>
         <router-link to="/" class="nav-link" @click.prevent="goContact">{{ i18n.t('Contact', '联系我们') }}</router-link>
@@ -17,7 +17,7 @@
       <div class="shop-header-actions">
         <!-- Direct Mobile Shop Link (Visible on mobile header without opening menu) -->
         <router-link to="/shop" class="mobile-header-shop-btn">
-          {{ i18n.t('Shop', '产品系列') }}
+          {{ i18n.t('All Products', '全部产品') }}
         </router-link>
 
         <!-- Multi-language Dropdown Selector -->
@@ -102,7 +102,7 @@
       <div v-if="menuOpen" ref="drawerRef" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1" @click="closeMenu">
         <nav class="mobile-nav" aria-label="Mobile navigation">
           <router-link to="/" class="mobile-link" @click="closeMenu">{{ i18n.t('Home', '首页') }}</router-link>
-          <router-link to="/shop" class="mobile-link" @click="closeMenu">{{ i18n.t('Shop', '产品系列') }}</router-link>
+          <router-link to="/shop" class="mobile-link" @click="closeMenu">{{ i18n.t('All Products', '全部产品') }}</router-link>
           <router-link to="/account" class="mobile-link" @click="closeMenu">{{ i18n.t('Account', '账户') }}</router-link>
           <router-link to="/about" class="mobile-link" @click="closeMenu">{{ i18n.t('Our Story', '品牌故事') }}</router-link>
           <router-link to="/" class="mobile-link" @click.prevent="goContact">{{ i18n.t('Contact', '联系我们') }}</router-link>
@@ -214,9 +214,9 @@ watch(
 
 const categories = computed(() => [
   { key: 'all', label: i18n.t('All products', '全部产品') },
-  { key: 'face', label: i18n.t('Face care', '面部护理') },
-  { key: 'body', label: i18n.t('Body care', '身体护理') },
-  { key: 'protection', label: i18n.t('Daily protection', '日间防护') },
+  { key: 'tools', label: i18n.t('Body care tools', '护理器具') },
+  { key: 'product', label: i18n.t('Body care product', '护理产品') },
+  { key: 'hair', label: i18n.t('Hair care', '秀发护理') },
 ]);
 
 function toggleLangMenu() {

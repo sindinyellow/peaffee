@@ -7,7 +7,7 @@ import { DEFAULT_CATALOG } from '../data/products';
 // of the R2 originals. Tools stay on their original photos.
 const REBRANDED = new Set([
   'body-elixir', 'bodylotion', 'botanical-essence', 'cleanser', 'cloud-rose-quartz-sculptor',
-  'cream', 'eyecream', 'hero', 'mask', 'overnight-veil', 'peptide-lift', 'rose-petal-brush',
+  'cream', 'eyecream', 'heart-amethyst-sculptor', 'hero', 'mask', 'overnight-veil', 'peptide-lift', 'rose-petal-brush',
   'sunscreen', 'toner',
 ]);
 
@@ -19,6 +19,8 @@ const PRODUCT_MEDIA = {
       '/assets/rebrand/cloud-rose-quartz-sculptor-v2.webp',
       '/assets/rebrand/cloud-rose-quartz-sculptor-2.webp',
       '/assets/rebrand/cloud-rose-quartz-sculptor-3.webp',
+      '/assets/rebrand/cloud-rose-quartz-sculptor-hand.webp',
+      '/assets/rebrand/cloud-rose-quartz-sculptor-duo.webp',
       '/assets/rebrand/cloud-sculptor-usage-face-v2.webp',
       '/assets/rebrand/cloud-sculptor-scene-gift.webp',
     ],
@@ -91,6 +93,90 @@ const PRODUCT_MEDIA = {
             '100% 天然 A 级粉水晶原石切割，无注胶无染色',
             '随单附赠柔感丝绒抽绳保护袋，方便差旅随身携带',
             '支持上方勾选「奢宠礼盒仪式装」，配烫金硬盒与棉质丝带',
+          ],
+        },
+      ],
+    },
+  },
+  'the-heart-amethyst-sculptor': {
+    image_url: '/assets/rebrand/heart-amethyst-sculptor.webp',
+    secondary_image_url: '/assets/rebrand/heart-amethyst-sculptor-2.webp',
+    gallery_images: [
+      '/assets/rebrand/heart-amethyst-sculptor.webp',
+      '/assets/rebrand/heart-amethyst-sculptor-2.webp',
+      '/assets/rebrand/heart-amethyst-sculptor-3.webp',
+      '/assets/rebrand/heart-amethyst-sculptor-lifestyle.webp',
+      '/assets/rebrand/heart-amethyst-sculptor-gift.webp',
+    ],
+    editorial: {
+      banner: {
+        image: '/assets/rebrand/heart-amethyst-sculptor-spa.webp',
+        eyebrowEn: 'CALMING CRYSTAL RITUAL',
+        eyebrowCn: '紫晶舒缓愈颜仪式',
+        titleEn: 'Cool amethyst stillness for sculpted, serene contours.',
+        titleCn: '天然千层紫晶的冰润静谧，重塑清晰舒展的面部轮廓。',
+        descEn: 'Carved from natural chevron-banded amethyst, the Heart Sculptor pairs luminous lavender-plum crystal clarity with an ergonomic V-notch designed to release jaw and brow tension.',
+        descCn: '整块天然千层紫水晶切割打磨，通透矿纹与温润心形 V 槽相映成趣，轻柔滑过下颌线与眉心，安抚肌底躁动并唤醒紧致光采。',
+      },
+      stories: [
+        {
+          step: '01',
+          image: '/assets/rebrand/heart-amethyst-sculptor-lifestyle.webp',
+          tagEn: 'Heart Contour & Jawline Sculpting',
+          tagCn: '心形工学 · 精准提拉下颌线',
+          titleEn: 'Lock in your jawline and soften brow & temple tension.',
+          titleCn: 'V 型双弧精准卡位下颌骨，温和舒展颧骨与眉心压力。',
+          descEn: 'After pressing 3–5 drops of facial oil onto damp skin, nestle the heart V-notch along the chin and sweep upward toward the earlobe, then glide the wide curve gently across cheekbones.',
+          descCn: '涂抹 3–5 滴护理精油后，以心形凹槽贴合下巴沿下颌线提拉至耳根，再以圆润大弧面顺着颧骨向上轻抚，轻松释放咬肌与太阳穴紧绷。',
+          pointsEn: [
+            'Dual-bevel heart notch hugs jawline angles effortlessly',
+            'Rounded heart tips soothe under-eye and temple acupoints',
+            'Boosts oil & serum glide without pulling delicate skin',
+          ],
+          pointsCn: [
+            '心形 V 槽精密贴合下颌骨与颧骨转角，提拉更有力',
+            '圆润心尖可轻柔点按眼周与太阳穴，缓解用眼疲劳',
+            '镜面抛光边缘顺滑不拉扯角质层，敏感肌亦可安心使用',
+          ],
+        },
+        {
+          step: '02',
+          image: '/assets/rebrand/heart-amethyst-sculptor-3.webp',
+          tagEn: 'Natural Banded Amethyst Cooling',
+          tagCn: '天然千层紫晶 · 冰润舒缓退红',
+          titleEn: 'Translucent mineral striations with lasting cool touch.',
+          titleCn: '独一无二的天然紫白千层矿纹，持久冰润安抚肌肤。',
+          descEn: 'Every Heart Amethyst Sculptor showcases genuine chevron crystal banding and rich violet mineral depth that stays naturally cool against warm, tired skin—especially comforting in evening routines.',
+          descCn: '每一块心形紫晶板均保留天然原矿的千层冰裂纹理与深紫云雾层次，天然导热性带来持久沁凉触感，睡前使用可迅速缓解面部燥热泛红。',
+          pointsEn: [
+            '100% genuine chevron-banded amethyst — zero dyes or resin',
+            'Naturally cool mineral density calms redness & puffiness',
+            'Can be chilled for 5 minutes for an elevated morning depuff',
+          ],
+          pointsCn: [
+            '100% 天然紫水晶原石打磨，无注胶无染色，纹理各异',
+            '天然冰润石质即时安抚泛红与晨起水肿，收敛肌肤质感',
+            '支持冷藏后清晨消肿，或温水微暖后用于睡前放松仪式',
+          ],
+        },
+        {
+          step: '03',
+          image: '/assets/rebrand/heart-amethyst-sculptor-gift.webp',
+          tagEn: 'Craftsmanship & Gift Presentation',
+          tagCn: '天然原矿质感 · 奢宠礼盒随行',
+          titleEn: 'Thoughtfully weighted crystal, ready to keep or gift.',
+          titleCn: '温润压手质感，配定制丝绒袋与环保烫金礼盒。',
+          descEn: 'Each piece arrives with our brushed beige velvet drawstring pouch and bilingual ritual guide, with an optional FSC-certified cream presentation box tied in woven cotton ribbon.',
+          descCn: '随单配备暖米色丝绒抽绳保护袋与中英双语手法指南，方便差旅随身收纳；亦可选择棉质丝带环保硬盒，自用或礼赠皆极具仪式感。',
+          pointsEn: [
+            'Includes brushed velvet drawstring travel pouch',
+            'Bilingual step-by-step facial meridian ritual guide',
+            'Plastic-free cream rigid gift box option available above',
+          ],
+          pointsCn: [
+            '标配柔软丝绒抽绳袋，防磕碰防尘且便于出行携带',
+            '附中英双语面部经络指南，新手也能轻松上手',
+            '支持上方勾选「奢宠礼盒仪式装」，配棉质丝带环保硬盒',
           ],
         },
       ],

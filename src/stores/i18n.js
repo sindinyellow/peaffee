@@ -13,6 +13,7 @@ const TRANSLATIONS = {
   // Navigation & Core
   'Home': { cn: '首页', ja: 'ホーム', fr: 'Accueil', de: 'Startseite', es: 'Inicio' },
   'Shop': { cn: '产品系列', ja: 'ショップ', fr: 'Boutique', de: 'Shop', es: 'Tienda' },
+  'All Products': { cn: '全部产品', ja: 'すべての商品', fr: 'Tous les produits', de: 'Alle Produkte', es: 'Todos los productos' },
   'Account': { cn: '账户', ja: 'アカウント', fr: 'Compte', de: 'Konto', es: 'Cuenta' },
   'Bag': { cn: '购物袋', ja: 'バッグ', fr: 'Panier', de: 'Warenkorb', es: 'Bolsa' },
   'Add to bag': { cn: '加入购物袋', ja: 'カートに追加', fr: 'Ajouter au panier', de: 'In den Warenkorb', es: 'Añadir a la bolsa' },
@@ -29,6 +30,9 @@ const TRANSLATIONS = {
 
   // Categories
   'All products': { cn: '全部产品', ja: 'すべての商品', fr: 'Tous les produits', de: 'Alle Produkte', es: 'Todos los productos' },
+  'Body care tools': { cn: '护理器具', ja: 'ボディケアツール', fr: 'Outils de soin', de: 'Pflege-Tools', es: 'Herramientas de cuidado' },
+  'Body care product': { cn: '护理产品', ja: 'ボディケア製品', fr: 'Produits de soin', de: 'Pflegeprodukte', es: 'Productos de cuidado' },
+  'Hair care': { cn: '秀发护理', ja: 'ヘアケア', fr: 'Soins capillaires', de: 'Haarpflege', es: 'Cuidado capilar' },
   'Face care': { cn: '面部护理', ja: 'フェイスケア', fr: 'Soins du visage', de: 'Gesichtspflege', es: 'Cuidado facial' },
   'Body care': { cn: '身体护理', ja: 'ボディケア', fr: 'Soins du corps', de: 'Körperpflege', es: 'Cuidado corporal' },
   'Daily protection': { cn: '日间防护', ja: 'デイリープロテクション', fr: 'Protection quotidienne', de: 'Täglicher Schutz', es: 'Protección diaria' },

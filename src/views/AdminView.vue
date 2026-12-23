@@ -130,7 +130,7 @@
             <tr v-for="p in products" :key="p.id">
               <td><img class="admin-thumb" :src="p.image_url" :alt="p.title_en" loading="lazy"></td>
               <td><strong>{{ p.title_en }}</strong><div class="admin-muted">{{ p.title_cn }}</div></td>
-              <td>{{ p.category }}</td>
+              <td>{{ categoryLabel(p.category) }}</td>
               <td>{{ money(p.price_cents) }}</td>
               <td>{{ p.stock }}</td>
               <td>
@@ -236,7 +236,9 @@
               <label>Slug（网址标识）<input v-model="productForm.slug" class="admin-input" required></label>
               <label>Category
                 <select v-model="productForm.category" class="admin-input">
-                  <option>face</option><option>body</option><option>protection</option>
+                  <option value="tools">Body care tools / 护理器具</option>
+                  <option value="product">Body care product / 护理产品</option>
+                  <option value="hair">Hair care / 秀发护理</option>
                 </select>
               </label>
               <label>标题<input v-model="productForm[F('title_en')]" class="admin-input" required></label>
@@ -356,6 +358,12 @@ const statusLabels = {
   shipped: '已发货', completed: '已完成', cancelled: '已取消', refunded: '已退款',
 };
 const statusLabel = (s) => statusLabels[s] || s;
+const categoryLabels = {
+  tools: '护理器具 (Body care tools)',
+  product: '护理产品 (Body care product)',
+  hair: '秀发护理 (Hair care)',
+};
+const categoryLabel = (c) => categoryLabels[c] || c;
 const methodLabel = (m) => (m === 'paypal' ? 'PayPal' : '西联');
 
 async function loadAll() {
@@ -421,7 +429,7 @@ async function toggleInquiry(inquiry) {
 }
 function emptyForm() {
   return {
-    slug: '', title_en: '', title_cn: '', category: 'face', category_en: '', category_cn: '',
+    slug: '', title_en: '', title_cn: '', category: 'tools', category_en: '', category_cn: '',
     desc_en: '', desc_cn: '', grid_desc_en: '', grid_desc_cn: '',
     tag_en: '', tag_cn: '', active_en: '', active_cn: '',
     skin_en: '', skin_cn: '', usage_en: '', usage_cn: '',

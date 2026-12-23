@@ -111,9 +111,9 @@ const activeTab = ref('all');
 // Category tags added on top of the existing bathTools data (no product data changed).
 const CATS = {
   'product-cloud-rose-quartz': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
-  'product-heart-rose-quartz': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
+  'product-heart-amethyst': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
   'product-rose-quartz-guasha': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
-  'product-rose-petal-brush': { key: 'brushes', cn: '玫瑰顺发梳', en: 'Detangling Brushes' },
+  'product-rose-petal-brush': { key: 'hair', cn: '玫瑰顺发梳', en: 'Hair Care' },
   'product-amethyst-sculptor': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
   'product-amethyst-guasha': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
   'product-sandalwood-guasha': { key: 'gua-sha', cn: '刮痧板', en: 'Gua Sha Tools' },
@@ -129,8 +129,8 @@ const toolsWithCat = computed(() =>
 const tabs = computed(() => [
   { key: 'all', label: i18n.t('All Tools', '全部器具') },
   { key: 'gua-sha', label: i18n.t('Gua Sha', '刮痧板') },
-  { key: 'brushes', label: i18n.t('Brushes', '梳刷器具') },
-  { key: 'sets', label: i18n.t('Gift Sets', '礼盒套装') },
+  { key: 'brushes', label: i18n.t('Body Brushes', '身体沐浴刷') },
+  { key: 'hair', label: i18n.t('Hair Care', '秀发护理') },
 ]);
 
 // Show only a curated set of 4 per row — matches the reference site's

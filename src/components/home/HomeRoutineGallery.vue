@@ -51,7 +51,7 @@ const R2 = SITE.r2Domain || 'https://pub-43406c238a96463d95e2178d10ae1446.r2.dev
 // left = product card with carousel arrows, right = full-bleed scene photo.
 const groups = [
   {
-    img: '/assets/generated/model-guasha.jpg',
+    img: '/assets/rebrand/cloud-sculptor-model-collarbone.webp',
     nameEn: 'Rose Quartz Ritual Set',
     nameCn: '粉色爱心刮痧板套装',
     catEn: 'Crystal Tools',

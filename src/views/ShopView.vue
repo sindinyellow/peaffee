@@ -199,7 +199,8 @@ const modalQty = ref(1);
 watch(
   () => route.query.category,
   (v) => {
-    filter.value = ['all', 'face', 'body', 'protection'].includes(v) ? v : 'all';
+    const mapped = { face: 'tools', body: 'product', protection: 'hair' }[v] || v;
+    filter.value = ['all', 'tools', 'product', 'hair'].includes(mapped) ? mapped : 'all';
   },
   { immediate: true }
 );
@@ -220,9 +221,9 @@ function resetFilters() {
 
 const filters = computed(() => [
   { key: 'all', label: i18n.t('All products', '全部产品') },
-  { key: 'face', label: i18n.t('Face care', '面部护理') },
-  { key: 'body', label: i18n.t('Body care', '身体护理') },
-  { key: 'protection', label: i18n.t('Daily protection', '日间防护') },
+  { key: 'tools', label: i18n.t('Body care tools', '护理器具') },
+  { key: 'product', label: i18n.t('Body care product', '护理产品') },
+  { key: 'hair', label: i18n.t('Hair care', '秀发护理') },
 ]);
 
 const products = computed(() => productStore.list);
@@ -262,8 +263,8 @@ function secondaryImageOf(p) {
   if (p.slug.includes('amethyst')) return `${R2}/amethyst-rejuvenating-detail.webp`;
   if (p.slug.includes('jade')) return `${R2}/jade-facial-guasha.webp`;
   if (p.slug.includes('brush')) return `${R2}/soft-bristle-body-brush.webp`;
-  if (p.category === 'face') return `${R2}/bath-asset-3.png`;
-  if (p.category === 'body') return `${R2}/bath-asset-2.png`;
+  if (p.category === 'tools') return `${R2}/bath-asset-3.png`;
+  if (p.category === 'product') return `${R2}/bath-asset-2.png`;
   return null;
 }
 

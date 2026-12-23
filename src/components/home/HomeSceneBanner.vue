@@ -9,7 +9,7 @@
       </div>
       <router-link to="/shop" class="ml-scene-banner">
         <img
-          src="/assets/generated/spa-routine-scene.jpg"
+          src="/assets/rebrand/spa-routine-scene-v2.webp"
           :alt="i18n.t('A serene spa bathroom with folded towels, a rose quartz gua sha and serum', '宁静的spa浴室：白毛巾、粉晶刮痧板与精华')"
           loading="lazy"
         />

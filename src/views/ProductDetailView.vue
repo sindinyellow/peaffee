@@ -37,7 +37,7 @@
           <div class="pdp-breadcrumbs">
             <router-link to="/">{{ i18n.t('Home', '首页') }}</router-link>
             <span class="pdp-bc-sep">/</span>
-            <router-link to="/shop">{{ i18n.t('Shop', '产品系列') }}</router-link>
+            <router-link to="/shop">{{ i18n.t('All Products', '全部产品') }}</router-link>
             <span class="pdp-bc-sep">/</span>
             <router-link :to="{ path: '/shop', query: { category: product.category } }">
               {{ categoryOf(product) }}
@@ -249,7 +249,7 @@ const nextProduct = computed(() => {
 const bundlePairProduct = computed(() => {
   const list = productStore.list;
   if (!product.value || !list.length) return null;
-  if (product.value.slug.includes('brush') || product.value.category === 'body') {
+  if (product.value.slug.includes('brush') || (product.value.category === 'product' && product.value.slug !== 'the-body-lotion')) {
     return list.find((p) => p.slug === 'the-body-lotion') || list[0];
   }
   return list.find((p) => p.slug === 'the-active-serum') || list[1];

@@ -37,10 +37,10 @@ const i18n = useI18n();
 const R2 = SITE.r2Domain || 'https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets';
 
 const results = computed(() => [
-  { key: 'lift', en: 'Lift & Contour', cn: '提拉 · 轮廓', img: `${R2}/cloud-rose-quartz-sculptor.webp`, query: 'face' },
-  { key: 'depuff', en: 'De-Puff', cn: '消水肿 · 焕活', img: '/assets/rebrand/rose-quartz-roller-guasha.webp', query: 'face' },
-  { key: 'massage', en: 'Massage', cn: '按摩 · 舒缓', img: `${R2}/jade-facial-guasha.webp`, query: 'face' },
-  { key: 'body', en: 'Body Rituals', cn: '身体 · 沐浴', img: `${R2}/bath-asset-2.png`, query: 'body' },
+  { key: 'lift', en: 'Lift & Contour', cn: '提拉 · 轮廓', img: '/assets/rebrand/cloud-rose-quartz-sculptor-stand.webp', query: 'tools' },
+  { key: 'depuff', en: 'De-Puff', cn: '消水肿 · 焕活', img: '/assets/rebrand/rose-quartz-roller-guasha.webp', query: 'tools' },
+  { key: 'massage', en: 'Massage', cn: '按摩 · 舒缓', img: `${R2}/jade-facial-guasha.webp`, query: 'tools' },
+  { key: 'body', en: 'Body Rituals', cn: '身体 · 沐浴', img: `${R2}/bath-asset-2.png`, query: 'product' },
 ]);
 
 const active = ref(0);

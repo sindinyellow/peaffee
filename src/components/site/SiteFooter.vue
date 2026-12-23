@@ -57,7 +57,7 @@
       </div>
       <div class="shop-footer-links">
         <router-link to="/" class="footer-link">{{ i18n.t('Home', '首页') }}</router-link>
-        <router-link to="/shop" class="footer-link">{{ i18n.t('Shop', '产品系列') }}</router-link>
+        <router-link to="/shop" class="footer-link">{{ i18n.t('All Products', '全部产品') }}</router-link>
         <router-link to="/about" class="footer-link">{{ i18n.t('Our Story', '品牌故事') }}</router-link>
         <router-link to="/terms" class="footer-link">{{ i18n.t('Terms', '服务条款') }}</router-link>
         <router-link to="/privacy" class="footer-link">{{ i18n.t('Privacy', '隐私政策') }}</router-link>
