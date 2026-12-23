@@ -81,6 +81,7 @@
 - 部署引用新图片的前端**之前**，先运行 `node scripts/sync-images-to-r2.js`，否则页面会缺图。
 - 图片缓存一年，换图必须用新文件名。
 - 付款凭证（`wu-*`）是隐私文件，只能留在 `/opt/museskin/uploads`，不得进入公开存储桶。
+- 数据库备份只能传到私有桶 `R2_BACKUP_BUCKET`（不绑域名、不开 `r2.dev`），不得放进图片桶。
 - 首次切换域名：同步图片 → 迁移历史上传图（`--uploads /opt/museskin/uploads`）→ 部署后端和前端 → 备份数据库后执行 `scripts/migrate-image-urls.sql`。
 
 ---
