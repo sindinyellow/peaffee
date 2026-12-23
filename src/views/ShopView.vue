@@ -181,6 +181,7 @@ import { useCartStore } from '../stores/cart';
 import { useProductStore } from '../stores/products';
 import { useCurrencyStore } from '../stores/currency';
 import { useI18n } from '../stores/i18n';
+import { R2 } from '../config/images';
 import { useUiStore } from '../stores/ui';
 
 const i18n = useI18n();
@@ -255,7 +256,6 @@ const skinOf = (p) => (p ? i18n.t(p.skin_en, p.skin_cn) : '');
 const usageOf = (p) => (p ? i18n.t(p.usage_en, p.usage_cn) : '');
 const money = (cents) => currencyStore.format(cents);
 
-const R2 = 'https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets';
 function secondaryImageOf(p) {
   if (!p) return null;
   if (p.secondary_image_url) return p.secondary_image_url;

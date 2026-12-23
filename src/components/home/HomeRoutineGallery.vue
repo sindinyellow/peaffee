@@ -42,16 +42,15 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useI18n } from '../../stores/i18n';
-import { SITE } from '../../config/site';
+import { R2 } from '../../config/images';
 
 const i18n = useI18n();
-const R2 = SITE.r2Domain || 'https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets';
 
 // Two curated routine groups, matching the reference site's split layout:
 // left = product card with carousel arrows, right = full-bleed scene photo.
 const groups = [
   {
-    img: '/assets/rebrand/cloud-sculptor-model-collarbone.webp',
+    img: `${R2}/rebrand/cloud-sculptor-model-collarbone.webp`,
     nameEn: 'Rose Quartz Ritual Set',
     nameCn: '粉色爱心刮痧板套装',
     catEn: 'Crystal Tools',
@@ -68,7 +67,7 @@ const groups = [
     catEn: 'Body & Bath',
     catCn: '身体沐浴',
     price: '$28.00',
-    scene: '/assets/generated/spa-routine-scene-2.jpg',
+    scene: `${R2}/generated/spa-routine-scene-2.jpg`,
     sceneAltEn: 'A warm spa vanity with a wooden bath brush, linen towel and amber bottle',
     sceneAltCn: '温暖的spa洗手台：木柄沐浴刷、亚麻毛巾与琥珀瓶',
   },

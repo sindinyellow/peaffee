@@ -34,11 +34,10 @@
 import { ref } from 'vue';
 import { useI18n } from '../../stores/i18n';
 import { useUiStore } from '../../stores/ui';
-import { SITE } from '../../config/site';
+import { R2 } from '../../config/images';
 
 const i18n = useI18n();
 const ui = useUiStore();
-const R2 = SITE.r2Domain || 'https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets';
 const email = ref('');
 const done = ref(false);
 

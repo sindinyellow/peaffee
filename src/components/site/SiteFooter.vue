@@ -52,7 +52,7 @@
     <!-- Main Footer -->
     <div class="shop-container shop-footer-inner">
       <div>
-        <img src="https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/peaffee-logo.svg" alt="PEAFFEE" width="120" height="30">
+        <img :src="`${R2}/peaffee-logo.svg`" alt="PEAFFEE" width="120" height="30">
         <p class="shop-footer-tagline">{{ i18n.t('Botanical skincare for a slower, more thoughtful daily ritual.', '植物护肤，让每天的护理更从容、更有意识。') }}</p>
       </div>
       <div class="shop-footer-links">
@@ -72,6 +72,7 @@
 import { ref } from 'vue';
 import { useI18n } from '../../stores/i18n';
 import { useUiStore } from '../../stores/ui';
+import { R2 } from '../../config/images';
 import { SITE } from '../../config/site';
 
 const i18n = useI18n();

@@ -9,7 +9,7 @@
       </div>
       <router-link to="/shop" class="ml-scene-banner">
         <img
-          src="/assets/rebrand/spa-routine-scene-v2.webp"
+          :src="`${R2}/rebrand/spa-routine-scene-v2.webp`"
           :alt="i18n.t('A serene spa bathroom with folded towels, a rose quartz gua sha and serum', '宁静的spa浴室：白毛巾、粉晶刮痧板与精华')"
           loading="lazy"
         />
@@ -26,5 +26,6 @@
 
 <script setup>
 import { useI18n } from '../../stores/i18n';
+import { R2 } from '../../config/images';
 const i18n = useI18n();
 </script>

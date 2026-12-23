@@ -1,7 +1,3 @@
-import { SITE } from '../config/site';
-
-const R2 = SITE.r2Domain || 'https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets';
-
 export const DEFAULT_CATALOG = [
   {
     "id": 13,
@@ -30,7 +26,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Rose Quartz",
     "ritual_tag_cn": "天然粉晶",
     "price_cents": 3800,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/cloud-rose-quartz-sculptor.webp",
+    "image_url": "/assets/cloud-rose-quartz-sculptor.webp",
     "featured": false,
     "sort_order": 0
   },
@@ -154,7 +150,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Amethyst Stone",
     "ritual_tag_cn": "天然紫晶",
     "price_cents": 4800,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/amethyst-sculpting-board.webp",
+    "image_url": "/assets/amethyst-sculpting-board.webp",
     "featured": false,
     "sort_order": 4
   },
@@ -185,7 +181,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Amethyst Sculpt",
     "ritual_tag_cn": "紫晶精雕",
     "price_cents": 4200,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/amethyst-facial-guasha.webp",
+    "image_url": "/assets/amethyst-facial-guasha.webp",
     "featured": false,
     "sort_order": 5
   },
@@ -216,7 +212,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Natural Jade",
     "ritual_tag_cn": "天然玉石",
     "price_cents": 3500,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/jade-facial-guasha.webp",
+    "image_url": "/assets/jade-facial-guasha.webp",
     "featured": false,
     "sort_order": 6
   },
@@ -247,7 +243,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Bath Brush",
     "ritual_tag_cn": "天然沐浴刷",
     "price_cents": 2800,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/botanical-bath-brush.webp",
+    "image_url": "/assets/botanical-bath-brush.webp",
     "featured": false,
     "sort_order": 7
   },
@@ -278,7 +274,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Soft Brush",
     "ritual_tag_cn": "超柔泡泡刷",
     "price_cents": 2400,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/soft-bristle-body-brush.webp",
+    "image_url": "/assets/soft-bristle-body-brush.webp",
     "featured": false,
     "sort_order": 8
   },
@@ -309,7 +305,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "1.5% HA Active",
     "ritual_tag_cn": "",
     "price_cents": 8800,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/hero.webp",
+    "image_url": "/assets/hero.webp",
     "featured": false,
     "sort_order": 9
   },
@@ -340,7 +336,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Bio-Ceramides",
     "ritual_tag_cn": "",
     "price_cents": 9500,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/cream.webp",
+    "image_url": "/assets/cream.webp",
     "featured": false,
     "sort_order": 10
   },
@@ -371,7 +367,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Amino Acid Milk",
     "ritual_tag_cn": "",
     "price_cents": 4500,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/cleanser.webp",
+    "image_url": "/assets/cleanser.webp",
     "featured": false,
     "sort_order": 11
   },
@@ -402,7 +398,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Rose Hydrosol",
     "ritual_tag_cn": "",
     "price_cents": 5500,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/toner.webp",
+    "image_url": "/assets/toner.webp",
     "featured": false,
     "sort_order": 12
   },
@@ -433,7 +429,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Peptide & Caffeine",
     "ritual_tag_cn": "",
     "price_cents": 7500,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/eyecream.webp",
+    "image_url": "/assets/eyecream.webp",
     "featured": false,
     "sort_order": 13
   },
@@ -464,7 +460,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "SPF50 Non-Nano",
     "ritual_tag_cn": "",
     "price_cents": 4800,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/sunscreen.webp",
+    "image_url": "/assets/sunscreen.webp",
     "featured": false,
     "sort_order": 14
   },
@@ -495,7 +491,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Shea Butter",
     "ritual_tag_cn": "",
     "price_cents": 6500,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/bodylotion.webp",
+    "image_url": "/assets/bodylotion.webp",
     "featured": false,
     "sort_order": 15
   },
@@ -526,7 +522,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Kaolin Clay",
     "ritual_tag_cn": "",
     "price_cents": 5800,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/mask.webp",
+    "image_url": "/assets/mask.webp",
     "featured": false,
     "sort_order": 16
   },
@@ -557,7 +553,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Bifida Ferment",
     "ritual_tag_cn": "",
     "price_cents": 6200,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/botanical-essence.webp",
+    "image_url": "/assets/botanical-essence.webp",
     "featured": false,
     "sort_order": 17
   },
@@ -588,7 +584,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Copper Peptide",
     "ritual_tag_cn": "",
     "price_cents": 8200,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/peptide-lift.webp",
+    "image_url": "/assets/peptide-lift.webp",
     "featured": false,
     "sort_order": 18
   },
@@ -619,7 +615,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Rosehip & Argan",
     "ritual_tag_cn": "",
     "price_cents": 7200,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/body-elixir.webp",
+    "image_url": "/assets/body-elixir.webp",
     "featured": false,
     "sort_order": 19
   },
@@ -650,7 +646,7 @@ export const DEFAULT_CATALOG = [
     "ritual_tag_en": "Squalane Veil",
     "ritual_tag_cn": "",
     "price_cents": 6800,
-    "image_url": "https://pub-43406c238a96463d95e2178d10ae1446.r2.dev/assets/overnight-veil.webp",
+    "image_url": "/assets/overnight-veil.webp",
     "featured": false,
     "sort_order": 20
   }

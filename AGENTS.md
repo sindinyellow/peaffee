@@ -75,6 +75,17 @@
 
 ---
 
+## 图片（Cloudflare R2）
+
+- 图片域名只在 `src/config/images.js` 的 `IMAGE_BASE` 配置，须与后端 `.env` 的 `R2_CUSTOM_DOMAIN` 一致；代码里不要再写死图片域名或 `/assets/...` 路径。
+- 部署引用新图片的前端**之前**，先运行 `node scripts/sync-images-to-r2.js`，否则页面会缺图。
+- 图片缓存一年，换图必须用新文件名。
+- 付款凭证（`wu-*`）是隐私文件，只能留在 `/opt/museskin/uploads`，不得进入公开存储桶。
+- 数据库备份只能传到私有桶 `R2_BACKUP_BUCKET`（不绑域名、不开 `r2.dev`），不得放进图片桶。
+- 首次切换域名：同步图片 → 迁移历史上传图（`--uploads /opt/museskin/uploads`）→ 部署后端和前端 → 备份数据库后执行 `scripts/migrate-image-urls.sql`。
+
+---
+
 ## 4. 标准部署步骤
 
 始终遵循：**先推 Git → 备份旧版 → 构建上传 → 验证 → 写入 `VERSION`**。
