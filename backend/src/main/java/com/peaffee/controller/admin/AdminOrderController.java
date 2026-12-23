@@ -8,6 +8,9 @@ import com.peaffee.repository.OrderItemRepository;
 import com.peaffee.repository.OrderRepository;
 import com.peaffee.service.EmailService;
 import com.peaffee.service.PaymentService;
+import com.peaffee.service.PaypalService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,6 +19,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClientException;
 
 import java.time.Instant;
 import java.util.HashMap;
@@ -26,17 +31,22 @@ import java.util.Map;
 @RequestMapping("/api/admin/orders")
 public class AdminOrderController {
 
+    private static final Logger log = LoggerFactory.getLogger(AdminOrderController.class);
+
     private final OrderRepository orderRepository;
     private final OrderItemRepository orderItemRepository;
     private final PaymentService paymentService;
     private final EmailService emailService;
+    private final PaypalService paypalService;
 
     public AdminOrderController(OrderRepository orderRepository, OrderItemRepository orderItemRepository,
-                                PaymentService paymentService, EmailService emailService) {
+                                PaymentService paymentService, EmailService emailService,
+                                PaypalService paypalService) {
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
         this.paymentService = paymentService;
         this.emailService = emailService;
+        this.paypalService = paypalService;
     }
 
     public record StatusRequest(Order.OrderStatus orderStatus) {}
@@ -93,13 +103,19 @@ public class AdminOrderController {
         }
         order.setOrderStatus(target);
         orderRepository.save(order);
+        if (target == Order.OrderStatus.cancelled) {
+            paymentService.releaseStock(order.getOrderNo()); // no-op unless an unpaid order holds stock
+        }
         if (target == Order.OrderStatus.shipped) {
             emailService.sendOrderShippedEmail(order);
         }
         return Map.of("order", OrderResponse.from(order));
     }
 
-    /** Mark a paid order as refunded. */
+    /**
+     * Refund a paid order in full. PayPal orders are refunded through PayPal first and only marked once
+     * PayPal accepts; Western Union has no API, so the money must be sent back by hand.
+     */
     @PostMapping("/{orderNo}/refund")
     public Map<String, Object> refund(@PathVariable String orderNo) {
         Order order = orderRepository.findByOrderNo(orderNo.toUpperCase())
@@ -107,9 +123,33 @@ public class AdminOrderController {
         if (order.getPaymentStatus() != Order.PaymentStatus.paid) {
             throw ApiException.badRequest("Only paid orders can be refunded");
         }
-        order.setPaymentStatus(Order.PaymentStatus.refunded);
-        orderRepository.save(order);
-        return Map.of("order", OrderResponse.from(order));
+        if (order.getPaymentMethod() == Order.PaymentMethod.paypal) {
+            refundThroughPaypal(order);
+        }
+        return Map.of("order", OrderResponse.from(paymentService.markRefunded(order.getOrderNo())));
+    }
+
+    private void refundThroughPaypal(Order order) {
+        String captureId = order.getPaypalCaptureId();
+        if (captureId == null || captureId.isBlank()) {
+            throw ApiException.conflict("No PayPal payment is recorded for this order; refund it in PayPal");
+        }
+        try {
+            Object status = paypalService.refund(captureId).get("status");
+            // PENDING = accepted by PayPal, money still on its way (e.g. eCheck).
+            if (!"COMPLETED".equals(status) && !"PENDING".equals(status)) {
+                throw ApiException.conflict("PayPal did not complete the refund (" + status + ")");
+            }
+        } catch (HttpClientErrorException e) {
+            if (e.getResponseBodyAsString().contains("CAPTURE_FULLY_REFUNDED")) {
+                return; // refunded earlier, e.g. in the PayPal dashboard or by a request that timed out
+            }
+            log.error("PayPal refused refund for {}: {}", order.getOrderNo(), e.getMessage());
+            throw ApiException.conflict("PayPal refused the refund; check the payment in PayPal");
+        } catch (RestClientException e) {
+            log.error("PayPal refund outcome unknown for {}", order.getOrderNo(), e);
+            throw ApiException.serviceUnavailable("Could not reach PayPal; it is safe to try the refund again");
+        }
     }
 
     /** Manual Western Union confirmation — same finalize path as PayPal. */

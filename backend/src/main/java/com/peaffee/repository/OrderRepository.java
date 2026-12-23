@@ -4,6 +4,7 @@ import com.peaffee.entity.Order;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -25,6 +26,10 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select o from Order o where o.orderNo = :orderNo")
     Optional<Order> findByOrderNoForUpdate(@Param("orderNo") String orderNo);
+
+    @Modifying
+    @Query(value = "update orders set stock_reserved = :reserved where id = :id", nativeQuery = true)
+    void setStockReserved(@Param("id") Long id, @Param("reserved") boolean reserved);
 
     // NOTE: avoid concat() here — Hibernate can bind the String param as bytea on
     // PostgreSQL, producing `lower(bytea)` SQL errors. Pass the wrapped %pattern%

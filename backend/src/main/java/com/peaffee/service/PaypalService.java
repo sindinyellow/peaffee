@@ -1,5 +1,6 @@
 package com.peaffee.service;
 
+import com.fasterxml.jackson.databind.util.RawValue;
 import com.peaffee.config.PaypalProperties;
 import com.peaffee.exception.ApiException;
 import org.springframework.http.HttpHeaders;
@@ -77,6 +78,17 @@ public class PaypalService {
                 .body(Map.class);
     }
 
+    /** Refund whatever is still refundable on a capture (an empty body means the full remaining amount). */
+    public Map<String, Object> refund(String captureId) {
+        return restClient.post()
+                .uri("/v2/payments/captures/{id}/refund", captureId)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + getAccessToken())
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of())
+                .retrieve()
+                .body(Map.class);
+    }
+
     /** Verify a PayPal webhook signature over the verbatim request bytes. */
     public boolean verifyWebhook(Map<String, String> headers, String rawBody) {
         if (props.webhookId() == null || props.webhookId().isBlank()) {
@@ -89,7 +101,8 @@ public class PaypalService {
         payload.put("transmission_sig", headers.get("paypal-transmission-sig"));
         payload.put("transmission_time", headers.get("paypal-transmission-time"));
         payload.put("webhook_id", props.webhookId());
-        payload.put("webhook_event", rawBody);
+        // Must be a JSON object, not a string; RawValue embeds the body verbatim so the signature still matches.
+        payload.put("webhook_event", new RawValue(rawBody));
 
         Map<String, Object> resp = restClient.post()
                 .uri("/v1/notifications/verify-webhook-signature")

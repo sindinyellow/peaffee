@@ -23,15 +23,19 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     List<Product> findByStatusOrderBySortOrderAsc(Product.ProductStatus status);
 
-    /** Lock product rows for a payment-confirm stock decrement. */
+    /** Lock product rows before changing stock (fixed order, so concurrent orders cannot deadlock). */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("select p from Product p where p.id in :ids")
+    @Query("select p from Product p where p.id in :ids order by p.id")
     List<Product> lockByIds(@Param("ids") List<Long> ids);
 
     /** Atomic decrement that only succeeds when enough stock exists. */
     @Modifying
     @Query("update Product p set p.stock = p.stock - :qty where p.id = :id and p.stock >= :qty")
     int decrementStockIfEnough(@Param("id") Long id, @Param("qty") int qty);
+
+    @Modifying
+    @Query("update Product p set p.stock = p.stock + :qty where p.id = :id")
+    void incrementStock(@Param("id") Long id, @Param("qty") int qty);
 
     @Query("select count(p) from Product p where p.status = com.peaffee.entity.Product.ProductStatus.active and p.stock <= :threshold")
     long countLowStock(@Param("threshold") int threshold);

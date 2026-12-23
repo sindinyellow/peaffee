@@ -37,7 +37,7 @@ public class OrderService {
         this.app = app;
     }
 
-    /** Create an order + items in one transaction. Stock is validated but only decremented on payment. */
+    /** Create an order + items in one transaction. Stock is validated here but only deducted when payment starts. */
     @Transactional
     public Order createOrder(CreateOrderRequest req, Long userId) {
         int subtotal = 0;

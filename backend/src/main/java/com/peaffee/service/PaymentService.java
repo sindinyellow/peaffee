@@ -36,30 +36,87 @@ public class PaymentService {
     }
 
     /**
+     * Deduct stock for an order right before charging the customer, so nobody pays for an item
+     * that is gone. Idempotent; throws (and changes nothing) when any item is short.
+     */
+    @Transactional
+    public void reserveStock(String orderNo) {
+        Order order = orderRepository.findByOrderNoForUpdate(orderNo)
+                .orElseThrow(() -> ApiException.notFound("Order not found"));
+        if (order.getPaymentStatus() != Order.PaymentStatus.pending) {
+            throw ApiException.badRequest("Order is not payable");
+        }
+        if (order.isStockReserved()) {
+            return;
+        }
+        deductStock(orderItemRepository.findByOrderId(order.getId()));
+        orderRepository.setStockReserved(order.getId(), true);
+    }
+
+    /** Record a refund that has already been issued. Idempotent; stock is not returned automatically. */
+    @Transactional
+    public Order markRefunded(String orderNo) {
+        Order order = orderRepository.findByOrderNoForUpdate(orderNo)
+                .orElseThrow(() -> ApiException.notFound("Order not found"));
+        order.setPaymentStatus(Order.PaymentStatus.refunded);
+        return orderRepository.save(order);
+    }
+
+    /** Give reserved stock back once it is certain the order was not paid. No-op otherwise. */
+    @Transactional
+    public void releaseStock(String orderNo) {
+        Order order = orderRepository.findByOrderNoForUpdate(orderNo)
+                .orElseThrow(() -> ApiException.notFound("Order not found"));
+        if (!order.isStockReserved()) {
+            return;
+        }
+        List<OrderItem> items = orderItemRepository.findByOrderId(order.getId());
+        lockProducts(items);
+        for (OrderItem item : items) {
+            if (item.getProductId() != null) {
+                productRepository.incrementStock(item.getProductId(), item.getQuantity());
+            }
+        }
+        orderRepository.setStockReserved(order.getId(), false);
+    }
+
+    private void deductStock(List<OrderItem> items) {
+        lockProducts(items);
+        for (OrderItem item : items) {
+            if (item.getProductId() != null
+                    && productRepository.decrementStockIfEnough(item.getProductId(), item.getQuantity()) == 0) {
+                throw ApiException.conflict("Insufficient stock for " + item.getTitleEn());
+            }
+        }
+    }
+
+    private void lockProducts(List<OrderItem> items) {
+        List<Long> productIds = items.stream().map(OrderItem::getProductId).filter(Objects::nonNull).toList();
+        if (!productIds.isEmpty()) {
+            productRepository.lockByIds(productIds);
+        }
+    }
+
+    /**
      * The single payment-confirm path (PayPal capture, PayPal webhook, admin WU mark-paid):
-     * locks the order + product rows, decrements stock, marks paid/confirmed, emails after commit.
+     * locks the order + product rows, deducts stock unless already reserved, marks paid/confirmed, emails after commit.
      * Idempotent: an already-paid order returns early.
      */
     @Transactional
     public Order finalizeOrderPayment(String orderNo, String paypalOrderId, String paypalCaptureId) {
         Order order = orderRepository.findByOrderNoForUpdate(orderNo)
                 .orElseThrow(() -> ApiException.notFound("Order not found"));
-        if (order.getPaymentStatus() == Order.PaymentStatus.paid) {
+        // A late or redelivered webhook must not turn a refunded order back into a paid one.
+        if (order.getPaymentStatus() == Order.PaymentStatus.paid
+                || order.getPaymentStatus() == Order.PaymentStatus.refunded) {
             return order;
         }
 
         List<OrderItem> items = orderItemRepository.findByOrderId(order.getId());
-        List<Long> productIds = items.stream().map(OrderItem::getProductId).filter(Objects::nonNull).toList();
-        if (!productIds.isEmpty()) {
-            productRepository.lockByIds(productIds);
-            for (OrderItem item : items) {
-                if (item.getProductId() != null) {
-                    int rows = productRepository.decrementStockIfEnough(item.getProductId(), item.getQuantity());
-                    if (rows == 0) {
-                        throw ApiException.conflict("Insufficient stock for " + item.getTitleEn());
-                    }
-                }
-            }
+        if (order.isStockReserved()) {
+            orderRepository.setStockReserved(order.getId(), false); // already deducted by reserveStock
+        } else {
+            deductStock(items);
         }
 
         order.setPaymentStatus(Order.PaymentStatus.paid);

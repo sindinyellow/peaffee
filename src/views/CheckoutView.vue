@@ -133,7 +133,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, nextTick } from 'vue';
 import SiteHeader from '../components/site/SiteHeader.vue';
 import SiteFooter from '../components/site/SiteFooter.vue';
 import { useCartStore } from '../stores/cart';
@@ -220,6 +220,7 @@ async function placeOrder() {
     });
     order.value = data;
     if (data.paypal_client_id) {
+      await nextTick(); // the button container must be in the DOM first
       mountPayPal(data);
     }
   } catch (e) {
@@ -246,11 +247,11 @@ function renderButtons(orderData) {
   try {
     window.paypal.Buttons({
       createOrder: async () => {
-        const res = await api.post(`/payments/paypal/${orderData.id}/create-order`);
+        const res = await api.post('/payments/paypal/create-order', { order_id: orderData.id });
         return res.paypal_order_id;
       },
       onApprove: async (data) => {
-        await api.post(`/payments/paypal/${orderData.id}/capture`, { paypal_order_id: data.orderID });
+        await api.post('/payments/paypal/capture', { order_no: orderData.order_no, paypal_order_id: data.orderID });
         finishSuccess(orderData, i18n.t('Payment successful. We are preparing your order.', '支付成功，我们正在为你准备包裹。'));
       },
       onError: (err) => {

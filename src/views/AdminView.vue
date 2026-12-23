@@ -178,7 +178,7 @@
             <button v-if="selectedOrder.payment_method==='western_union' && selectedOrder.payment_status==='awaiting_confirmation'" class="admin-btn" @click="markPaid(selectedOrder.order_no)">确认到账</button>
             <button v-if="selectedOrder.order_status==='confirmed'" class="admin-btn" @click="setStatus(selectedOrder.order_no,'shipped')">标记发货</button>
             <button v-if="selectedOrder.order_status==='shipped'" class="admin-btn" @click="setStatus(selectedOrder.order_no,'completed')">标记完成</button>
-            <button v-if="selectedOrder.payment_status==='paid'" class="admin-btn admin-btn-danger" @click="refund(selectedOrder.order_no)">退款</button>
+            <button v-if="selectedOrder.payment_status==='paid'" class="admin-btn admin-btn-danger" :disabled="refunding" @click="refund(selectedOrder)">{{ refunding ? '退款中…' : '退款' }}</button>
             <button v-if="!['completed','cancelled'].includes(selectedOrder.order_status)" class="admin-btn admin-btn-danger" @click="setStatus(selectedOrder.order_no,'cancelled')">取消</button>
           </div>
           <table class="admin-table"><tbody>
@@ -414,10 +414,21 @@ async function markPaid(orderNo) {
   await api.post(`/admin/orders/${orderNo}/mark-paid`);
   await openOrder(orderNo);
 }
-async function refund(orderNo) {
-  if (!confirm('Refund this paid order?')) return;
-  await api.post(`/admin/orders/${orderNo}/refund`);
-  await openOrder(orderNo);
+const refunding = ref(false);
+async function refund(order) {
+  const message = order.payment_method === 'paypal'
+    ? `将通过 PayPal 把 ${money(order.total_cents)} 全额退给客户，无法撤销。确定退款？`
+    : '西联订单需要你线下把钱退给客户，这里只会标记为已退款。确定继续？';
+  if (!confirm(message)) return;
+  refunding.value = true;
+  try {
+    await api.post(`/admin/orders/${order.order_no}/refund`);
+    await openOrder(order.order_no);
+  } catch (e) {
+    alert(`退款失败：${e.message}`);
+  } finally {
+    refunding.value = false;
+  }
 }
 async function setStatus(orderNo, status) {
   await api.patch(`/admin/orders/${orderNo}/status`, { order_status: status });

@@ -97,6 +97,13 @@ public class Order {
     @Column(name = "total_cents", nullable = false)
     private int totalCents;
 
+    /**
+     * Stock was deducted ahead of payment. Read-only here so that saving a stale entity can't
+     * reset it; change it only through OrderRepository.setStockReserved.
+     */
+    @Column(name = "stock_reserved", nullable = false, insertable = false, updatable = false)
+    private boolean stockReserved;
+
     @Column(name = "currency", nullable = false)
     private String currency = "USD";
 

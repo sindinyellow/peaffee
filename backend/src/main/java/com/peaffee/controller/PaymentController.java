@@ -12,12 +12,16 @@ import com.peaffee.service.PaypalService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.HttpClientErrorException;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -28,6 +32,8 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/payments")
 public class PaymentController {
+
+    private static final Logger log = LoggerFactory.getLogger(PaymentController.class);
 
     private final PaypalService paypalService;
     private final PaymentService paymentService;
@@ -70,17 +76,27 @@ public class PaymentController {
             throw ApiException.badRequest("PayPal order id does not match");
         }
 
-        Map<String, Object> data = paypalService.capture(req.paypalOrderId());
+        // Hold the stock first: a sold-out order fails here, before any money moves.
+        paymentService.reserveStock(order.getOrderNo());
+        Map<String, Object> data = captureOrRelease(order.getOrderNo(), req.paypalOrderId());
         @SuppressWarnings("unchecked")
         var purchaseUnits = (java.util.List<Map<String, Object>>) data.get("purchase_units");
         Map<String, Object> purchaseUnit = purchaseUnits == null || purchaseUnits.isEmpty() ? Map.of() : purchaseUnits.get(0);
+        // PayPal shape: purchase_units[0].payments.captures[0]
         @SuppressWarnings("unchecked")
-        var captures = (java.util.List<Map<String, Object>>) purchaseUnit.get("payments");
-        Map<String, Object> captureObj = captures == null || captures.isEmpty() ? Map.of()
-                : ((java.util.List<Map<String, Object>>) captures.get(0)).get(0);
+        Map<String, Object> payments = (Map<String, Object>) purchaseUnit.get("payments");
+        @SuppressWarnings("unchecked")
+        var captures = payments == null ? null : (java.util.List<Map<String, Object>>) payments.get("captures");
+        Map<String, Object> captureObj = captures == null || captures.isEmpty() ? Map.of() : captures.get(0);
 
-        if (!"COMPLETED".equals(data.get("status")) || captureObj == null) {
-            throw ApiException.badRequest("Payment was not completed (" + data.get("status") + ")");
+        // The order can be COMPLETED while the capture itself is still PENDING (e.g. under review);
+        // in that case the webhook finalizes the order once the money arrives.
+        if (!"COMPLETED".equals(data.get("status")) || !"COMPLETED".equals(captureObj.get("status"))) {
+            Object status = captureObj.getOrDefault("status", data.get("status"));
+            if ("DECLINED".equals(status) || "FAILED".equals(status)) {
+                paymentService.releaseStock(order.getOrderNo());
+            }
+            throw ApiException.badRequest("Payment was not completed (" + status + ")");
         }
         @SuppressWarnings("unchecked")
         Map<String, Object> amount = (Map<String, Object>) captureObj.get("amount");
@@ -97,6 +113,29 @@ public class PaymentController {
         resp.put("payment_status", finalized.getPaymentStatus().name());
         resp.put("order_status", finalized.getOrderStatus().name());
         return resp;
+    }
+
+    /**
+     * Capture, returning the stock only when PayPal definitely refused. On timeouts / 5xx the money may
+     * have been taken, so the stock stays reserved until a retry, the webhook or an admin cancel settles it.
+     */
+    private Map<String, Object> captureOrRelease(String orderNo, String paypalOrderId) {
+        try {
+            return paypalService.capture(paypalOrderId);
+        } catch (HttpClientErrorException e) {
+            if (e.getResponseBodyAsString().contains("ORDER_ALREADY_CAPTURED")) {
+                throw ApiException.conflict("Payment already received and is being confirmed");
+            }
+            log.warn("PayPal refused capture for {}: {}", orderNo, e.getMessage());
+            paymentService.releaseStock(orderNo);
+            throw ApiException.badRequest("Payment was declined. Please try another payment method.");
+        } catch (ApiException e) { // PayPal not configured: nothing was sent
+            paymentService.releaseStock(orderNo);
+            throw e;
+        } catch (RuntimeException e) {
+            log.error("PayPal capture outcome unknown for {}; stock stays reserved", orderNo, e);
+            throw e;
+        }
     }
 
     /** PayPal webhook — reads the verbatim request body (signature is over exact bytes). */
@@ -117,7 +156,10 @@ public class PaymentController {
         try {
             valid = paypalService.verifyWebhook(headers, rawBody);
         } catch (Exception e) {
-            return ResponseEntity.ok(Map.of("received", true));
+            // Could not verify (PayPal unreachable, bad credentials…): non-2xx makes PayPal redeliver.
+            log.error("PayPal webhook verification request failed", e);
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                    .body(Map.of("error", "Webhook verification unavailable"));
         }
         if (!valid) {
             return ResponseEntity.badRequest().body(Map.of("error", "Invalid webhook signature"));
@@ -126,15 +168,28 @@ public class PaymentController {
         try {
             @SuppressWarnings("unchecked")
             Map<String, Object> event = objectMapper.readValue(rawBody, Map.class);
-            if ("PAYMENT.CAPTURE.COMPLETED".equals(event.get("event_type"))) {
+            boolean completed = "PAYMENT.CAPTURE.COMPLETED".equals(event.get("event_type"));
+            boolean denied = "PAYMENT.CAPTURE.DENIED".equals(event.get("event_type"))
+                    || "PAYMENT.CAPTURE.DECLINED".equals(event.get("event_type"));
+            if (completed || denied) {
                 @SuppressWarnings("unchecked")
                 Map<String, Object> resource = (Map<String, Object>) event.get("resource");
                 Object customId = resource == null ? null : resource.get("custom_id");
                 if (customId instanceof String orderNo && orderNo.startsWith("PF-")) {
                     try {
-                        paymentService.finalizeOrderPayment(orderNo, null, resource.get("id") == null ? null : String.valueOf(resource.get("id")));
-                    } catch (Exception ignored) {
-                        // Idempotent backup — capture endpoint is the source of truth.
+                        if (denied) {
+                            paymentService.releaseStock(orderNo);
+                        } else {
+                            paymentService.finalizeOrderPayment(orderNo, null, resource.get("id") == null ? null : String.valueOf(resource.get("id")));
+                        }
+                    } catch (ApiException e) {
+                        // Redelivery cannot fix this (unknown order, no stock left…): needs a manual look.
+                        log.error("PayPal webhook {} could not be applied to {}", event.get("event_type"), orderNo, e);
+                    } catch (RuntimeException e) {
+                        // Possibly temporary (e.g. database down): have PayPal redeliver; both calls are idempotent.
+                        log.error("PayPal webhook {} failed for {}; asking for redelivery", event.get("event_type"), orderNo, e);
+                        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                                .body(Map.of("error", "Webhook could not be processed"));
                     }
                 }
             }
