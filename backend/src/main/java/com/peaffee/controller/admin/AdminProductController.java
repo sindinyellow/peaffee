@@ -77,7 +77,11 @@ public class AdminProductController {
         p.setSlug(req.slug());
         p.setTitleEn(req.titleEn());
         p.setTitleCn(req.titleCn());
-        p.setCategory(Product.Category.valueOf(req.category()));
+        try {
+            p.setCategory(Product.Category.fromString(req.category()));
+        } catch (IllegalArgumentException e) {
+            throw ApiException.badRequest("Invalid category: " + req.category());
+        }
         p.setCategoryEn(req.categoryEn());
         p.setCategoryCn(req.categoryCn());
         p.setDescEn(req.descEn());

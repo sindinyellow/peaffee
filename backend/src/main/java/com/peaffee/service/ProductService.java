@@ -24,7 +24,7 @@ public class ProductService {
         }
         Product.Category cat;
         try {
-            cat = Product.Category.valueOf(category);
+            cat = Product.Category.fromString(category);
         } catch (IllegalArgumentException e) {
             return List.of();
         }

@@ -1,6 +1,7 @@
 package com.peaffee.config;
 
 import com.peaffee.security.JwtAuthenticationFilter;
+import com.peaffee.security.RateLimitingFilter;
 import com.peaffee.security.RestAccessDeniedHandler;
 import com.peaffee.security.RestAuthenticationEntryPoint;
 import org.springframework.context.annotation.Bean;
@@ -26,6 +27,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http,
+                                           RateLimitingFilter rateLimitingFilter,
                                            JwtAuthenticationFilter jwtFilter,
                                            RestAuthenticationEntryPoint entryPoint,
                                            RestAccessDeniedHandler deniedHandler) throws Exception {
@@ -42,6 +44,8 @@ public class SecurityConfig {
                                 "/api/auth/forgot-password", "/api/auth/reset-password").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/config").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/promo/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/currency/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/payments/western-union/instructions").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/inquiries").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/orders").permitAll()
@@ -53,6 +57,7 @@ public class SecurityConfig {
                                 "/api/payments/paypal/webhook").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("admin")
                         .anyRequest().authenticated())
+                .addFilterBefore(rateLimitingFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }

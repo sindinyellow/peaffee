@@ -11,7 +11,8 @@ import java.util.List;
 public record CreateOrderRequest(
         @NotNull Order.PaymentMethod paymentMethod,
         @Valid @NotNull CustomerRequest customer,
-        @Valid @Size(min = 1, max = 50) List<OrderItemRequest> items
+        @Valid @Size(min = 1, max = 50) List<OrderItemRequest> items,
+        String promoCode
 ) {
     public record CustomerRequest(
             @NotBlank @Size(max = 120) String name,

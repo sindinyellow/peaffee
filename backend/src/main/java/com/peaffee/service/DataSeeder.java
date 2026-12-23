@@ -74,12 +74,16 @@ public class DataSeeder implements CommandLineRunner {
             }
             drafts = objectMapper.readValue(in, ProductDraft[].class);
         }
+        int created = 0;
         for (ProductDraft d : drafts) {
-            Product product = productRepository.findBySlug(d.slug()).orElseGet(Product::new);
-            apply(product, d);
-            productRepository.save(product);
+            if (productRepository.findBySlug(d.slug()).isEmpty()) {
+                Product product = new Product();
+                apply(product, d);
+                productRepository.save(product);
+                created++;
+            }
         }
-        log.info("Seeded {} products", drafts.length);
+        log.info("Product seed: {} created, {} already present", created, drafts.length - created);
     }
 
     private void seedAdmin() {
@@ -106,7 +110,7 @@ public class DataSeeder implements CommandLineRunner {
         p.setSlug(d.slug());
         p.setTitleEn(d.titleEn());
         p.setTitleCn(d.titleCn());
-        p.setCategory(Product.Category.valueOf(d.category()));
+        p.setCategory(Product.Category.fromString(d.category()));
         p.setCategoryEn(d.categoryEn());
         p.setCategoryCn(d.categoryCn());
         p.setDescEn(d.descEn());

@@ -61,6 +61,8 @@ public class OrderController {
         resp.put("payment_method", order.getPaymentMethod().name());
         resp.put("payment_status", order.getPaymentStatus().name());
         resp.put("items_subtotal_cents", order.getItemsSubtotalCents());
+        resp.put("discount_cents", order.getDiscountCents());
+        resp.put("promo_code", order.getPromoCode());
         resp.put("shipping_cents", order.getShippingCents());
         resp.put("total_cents", order.getTotalCents());
         if (order.getPaymentMethod() == Order.PaymentMethod.western_union) {

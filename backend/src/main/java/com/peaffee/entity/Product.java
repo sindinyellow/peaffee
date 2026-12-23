@@ -25,7 +25,23 @@ import java.time.Instant;
 @Setter
 public class Product {
 
-    public enum Category { face, body, protection }
+    public enum Category {
+        tools,
+        product,
+        hair;
+
+        public static Category fromString(String raw) {
+            if (raw == null || raw.isBlank()) {
+                throw new IllegalArgumentException("Category cannot be blank");
+            }
+            return switch (raw.trim().toLowerCase()) {
+                case "tools", "face" -> tools;
+                case "product", "body" -> product;
+                case "hair", "protection" -> hair;
+                default -> valueOf(raw.trim().toLowerCase());
+            };
+        }
+    }
     public enum ProductStatus { active, inactive }
 
     @Id

@@ -85,6 +85,12 @@ public class Order {
     @Column(name = "items_subtotal_cents", nullable = false)
     private int itemsSubtotalCents;
 
+    @Column(name = "discount_cents", nullable = false)
+    private int discountCents;
+
+    @Column(name = "promo_code")
+    private String promoCode;
+
     @Column(name = "shipping_cents", nullable = false)
     private int shippingCents;
 

@@ -24,14 +24,16 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
     private final EmailService emailService;
+    private final PromoService promoService;
     private final AppProperties app;
     private final SecureRandom random = new SecureRandom();
 
     public OrderService(OrderRepository orderRepository, ProductRepository productRepository,
-                        EmailService emailService, AppProperties app) {
+                        EmailService emailService, PromoService promoService, AppProperties app) {
         this.orderRepository = orderRepository;
         this.productRepository = productRepository;
         this.emailService = emailService;
+        this.promoService = promoService;
         this.app = app;
     }
 
@@ -61,6 +63,17 @@ public class OrderService {
             items.add(item);
         }
 
+        int discountCents = 0;
+        String appliedPromo = null;
+        if (req.promoCode() != null && !req.promoCode().isBlank()) {
+            discountCents = promoService.calculateDiscount(req.promoCode(), subtotal);
+            if (discountCents > 0) {
+                appliedPromo = req.promoCode().trim().toUpperCase();
+            }
+        }
+        int discountedSubtotal = Math.max(0, subtotal - discountCents);
+        int shippingCents = computeShipping(discountedSubtotal);
+
         Order order = new Order();
         order.setOrderNo(generateOrderNo());
         order.setUserId(userId);
@@ -72,8 +85,10 @@ public class OrderService {
         order.setPaymentStatus(req.paymentMethod() == Order.PaymentMethod.western_union
                 ? Order.PaymentStatus.awaiting_confirmation : Order.PaymentStatus.pending);
         order.setItemsSubtotalCents(subtotal);
-        order.setShippingCents(computeShipping(subtotal));
-        order.setTotalCents(subtotal + order.getShippingCents());
+        order.setDiscountCents(discountCents);
+        order.setPromoCode(appliedPromo);
+        order.setShippingCents(shippingCents);
+        order.setTotalCents(discountedSubtotal + shippingCents);
         for (OrderItem item : items) {
             item.setOrder(order);
             order.getItems().add(item);
