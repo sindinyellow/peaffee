@@ -48,7 +48,7 @@ public class EmailService {
     @Async("emailExecutor")
     public void sendOrderConfirmationEmail(Order order, List<OrderItem> items) {
         send(order.getCustomerEmail(), "Order " + order.getOrderNo() + " received", "email/order-confirmation",
-                Map.of("order", order, "items", items, "isWu", order.getPaymentMethod() == Order.PaymentMethod.western_union));
+                Map.of("order", order, "items", items));
     }
 
     @Async("emailExecutor")

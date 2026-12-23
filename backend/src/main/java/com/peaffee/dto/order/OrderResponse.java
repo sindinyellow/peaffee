@@ -21,8 +21,6 @@ public record OrderResponse(
         String orderStatus,
         String paypalOrderId,
         String paypalCaptureId,
-        String wuReference,
-        String wuReceiptPath,
         int itemsSubtotalCents,
         int discountCents,
         String promoCode,
@@ -40,8 +38,8 @@ public record OrderResponse(
         return new OrderResponse(
                 o.getId(), o.getOrderNo(), o.getUserId(), o.getCustomerName(), o.getCustomerEmail(),
                 o.getCountry(), o.getShippingAddress(), o.getPaymentMethod().name(), o.getPaymentStatus().name(),
-                o.getOrderStatus().name(), o.getPaypalOrderId(), o.getPaypalCaptureId(), o.getWuReference(),
-                o.getWuReceiptPath(), o.getItemsSubtotalCents(), o.getDiscountCents(), o.getPromoCode(),
+                o.getOrderStatus().name(), o.getPaypalOrderId(), o.getPaypalCaptureId(),
+                o.getItemsSubtotalCents(), o.getDiscountCents(), o.getPromoCode(),
                 o.getShippingCents(), o.getTotalCents(),
                 o.getCurrency(), o.getPlacedAt(), o.getPaidAt(), o.getShippedAt(), o.getAdminNotes(),
                 o.getCreatedAt(), o.getUpdatedAt());

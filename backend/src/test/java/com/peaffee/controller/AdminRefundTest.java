@@ -82,14 +82,6 @@ class AdminRefundTest {
         verify(payments, never()).markRefunded(any());
     }
 
-    @Test
-    void westernUnionIsOnlyMarked() {
-        order.setPaymentMethod(Order.PaymentMethod.western_union);
-        admin.refund("PF-1");
-        verifyNoInteractions(paypal);
-        verify(payments).markRefunded("PF-1");
-    }
-
     private static HttpClientErrorException clientError(String issue) {
         return HttpClientErrorException.create(HttpStatus.UNPROCESSABLE_ENTITY, "", null,
                 ("{\"details\":[{\"issue\":\"" + issue + "\"}]}").getBytes(StandardCharsets.UTF_8), StandardCharsets.UTF_8);

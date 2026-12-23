@@ -52,9 +52,6 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     @Query("select count(o) from Order o where o.placedAt >= :startOfDay")
     long countPlacedSince(@Param("startOfDay") Instant startOfDay);
 
-    @Query("select count(o) from Order o where o.paymentStatus = com.peaffee.entity.Order.PaymentStatus.awaiting_confirmation")
-    long countPendingWu();
-
     /** Per-day order count + paid revenue since :from (Beijing time). Native: to_char/day grouping. */
     @Query(value = """
         select to_char(placed_at at time zone 'Asia/Shanghai', 'YYYY-MM-DD') as date,

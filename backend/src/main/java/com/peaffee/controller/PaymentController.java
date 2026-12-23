@@ -2,7 +2,6 @@ package com.peaffee.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.peaffee.config.PaypalProperties;
-import com.peaffee.config.WuProperties;
 import com.peaffee.dto.payment.CaptureRequest;
 import com.peaffee.entity.Order;
 import com.peaffee.exception.ApiException;
@@ -16,7 +15,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -39,17 +37,15 @@ public class PaymentController {
     private final PaymentService paymentService;
     private final OrderRepository orderRepository;
     private final PaypalProperties paypal;
-    private final WuProperties wu;
     private final ObjectMapper objectMapper;
 
     public PaymentController(PaypalService paypalService, PaymentService paymentService,
                              OrderRepository orderRepository, PaypalProperties paypal,
-                             WuProperties wu, ObjectMapper objectMapper) {
+                             ObjectMapper objectMapper) {
         this.paypalService = paypalService;
         this.paymentService = paymentService;
         this.orderRepository = orderRepository;
         this.paypal = paypal;
-        this.wu = wu;
         this.objectMapper = objectMapper;
     }
 
@@ -196,16 +192,5 @@ public class PaymentController {
         } catch (Exception ignored) {
         }
         return ResponseEntity.ok(Map.of("received", true));
-    }
-
-    @GetMapping("/western-union/instructions")
-    public Map<String, Object> wuInstructions() {
-        Map<String, Object> result = new HashMap<>();
-        result.put("beneficiary", wu.beneficiary());
-        result.put("bank", wu.bank());
-        result.put("account", wu.account());
-        result.put("swift", wu.swift());
-        result.put("currency", wu.currency());
-        return result;
     }
 }

@@ -29,7 +29,7 @@ class PaymentControllerCaptureTest {
     private final PaymentService paymentService = mock(PaymentService.class);
     private final OrderRepository orders = mock(OrderRepository.class);
     private final PaymentController controller = new PaymentController(paypalService, paymentService, orders,
-            new PaypalProperties("sandbox", "id", "secret", "HOOK"), null, mapper);
+            new PaypalProperties("sandbox", "id", "secret", "HOOK"), mapper);
 
     @BeforeEach
     void order() {

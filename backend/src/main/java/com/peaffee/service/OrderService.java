@@ -82,8 +82,7 @@ public class OrderService {
         order.setCountry(req.customer().country());
         order.setShippingAddress(req.customer().address());
         order.setPaymentMethod(req.paymentMethod());
-        order.setPaymentStatus(req.paymentMethod() == Order.PaymentMethod.western_union
-                ? Order.PaymentStatus.awaiting_confirmation : Order.PaymentStatus.pending);
+        order.setPaymentStatus(Order.PaymentStatus.pending);
         order.setItemsSubtotalCents(subtotal);
         order.setDiscountCents(discountCents);
         order.setPromoCode(appliedPromo);

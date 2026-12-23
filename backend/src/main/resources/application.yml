@@ -72,12 +72,6 @@ app:
     client-id: ${PAYPAL_CLIENT_ID:}
     client-secret: ${PAYPAL_CLIENT_SECRET:}
     webhook-id: ${PAYPAL_WEBHOOK_ID:}
-  wu:
-    beneficiary: ${WU_BENEFICIARY:Peaffee}
-    bank: ${WU_BANK:}
-    account: ${WU_ACCOUNT:}
-    swift: ${WU_SWIFT:}
-    currency: ${WU_CURRENCY:USD}
   shipping:
     # Flat shipping in cents; 0 = free shipping. If free-threshold > 0, shipping is
     # waived for orders at/above that subtotal (in cents).

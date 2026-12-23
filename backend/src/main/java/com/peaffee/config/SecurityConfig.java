@@ -46,11 +46,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/config").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/promo/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/currency/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/payments/western-union/instructions").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/inquiries").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/orders").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/orders/lookup").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/orders/*/wu-receipt").permitAll()
                         .requestMatchers(HttpMethod.POST,
                                 "/api/payments/paypal/create-order",
                                 "/api/payments/paypal/capture",

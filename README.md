@@ -11,7 +11,7 @@ Peaffee 植萃护肤品牌站：**Spring Boot 3 后端 + Vue 3 SPA 前端**，�
               ▼
 Spring Boot 3（backend/，Java 17）  ── JWT 无状态认证
  ├─ JPA + Flyway → PostgreSQL（users/products/orders/order_items/inquiries）
- ├─ PayPal REST v2 + 西联汇款（文件上传 + 人工确认）
+ ├─ PayPal REST v2
  ├─ Spring Mail + Thymeleaf（5 类邮件，无 SMTP 时日志降级）
  └─ 启动时幂等种子（12 商品 + 管理员）
 ```
@@ -64,8 +64,7 @@ docker compose up -d --build
 | 后端 | `JWT_SECRET`（≥32 字节）、`ADMIN_EMAIL/ADMIN_PASSWORD` | JWT 签名 + 种子管理员 |
 | 邮件 | `SMTP_HOST/PORT/USER/PASS`、`ADMIN_NOTIFY_EMAIL` | 5 类邮件；留空则打印 `[mail:disabled]` 日志 |
 | PayPal | `PAYPAL_CLIENT_ID/SECRET`、`PAYPAL_MODE`、`PAYPAL_WEBHOOK_ID` | developer.paypal.com 建 App；webhook 注册到 `https://域名/api/payments/paypal/webhook` |
-| 西联 | `WU_BENEFICIARY/BANK/ACCOUNT/SWIFT/CURRENCY` | 结算页展示给客户的收款指引 |
-| R2 | `R2_*` | 后台商品图上传；五项须全部填写（全空则存本地，仅限开发）。`R2_CUSTOM_DOMAIN` 须与 `src/config/images.js` 的 `IMAGE_BASE` 一致。付款凭证始终存服务器本地；旧 `r2.config.json` 已 gitignore，把值迁到 `.env` 后删除 |
+| R2 | `R2_*` | 后台商品图上传；五项须全部填写（全空则存本地，仅限开发）。`R2_CUSTOM_DOMAIN` 须与 `src/config/images.js` 的 `IMAGE_BASE` 一致。旧 `r2.config.json` 已 gitignore，把值迁到 `.env` 后删除 |
 
 > **旧 `r2.config.json` 含明文密钥**，已被 `.gitignore` 忽略。请把其中的值迁到 `.env` 后删除它。
 
@@ -86,11 +85,11 @@ npm run build     # 构建到 dist/
 与存档的 Node 版一致（`{error}` 错误体、snake_case、小写状态枚举）。核心端点：
 `/api/auth/*`（JWT）、`/api/products`、`/api/orders`（下单/查单）、`/api/payments/paypal/*`、`/api/inquiries`、`/api/admin/*`（管理员）。
 
-> 消费端结算已简化为 **PayPal 单通道**（信用卡经 PayPal）。西联/银行转账相关的后端端点仍保留，供 B2B 大额线下业务使用，但不作为消费者结算选项。
+> 消费端结算已简化为 **PayPal 单通道**（信用卡经 PayPal）。
 
 ## 上线前 Checklist
 
-- [ ] **换掉全部占位信息**：`src/config/site.js` 里的邮箱/电话/WhatsApp/社媒，`.env` 里的 `WU_*`、`ADMIN_*`
+- [ ] **换掉全部占位信息**：`src/config/site.js` 里的邮箱/电话/WhatsApp/社媒，`.env` 里的 `ADMIN_*`
 - [ ] **真实价格**：后台把 12 个商品的演示价格改成实际定价
 - [ ] **PayPal**：`.env` 填 `PAYPAL_CLIENT_ID/SECRET`，先用 `PAYPAL_MODE=sandbox` 走一遍完整付款，再切 `live`
 - [ ] **邮件**：`.env` 填 `SMTP_*`，验证 5 类邮件真实送达

@@ -2,7 +2,7 @@
  * 把前端引用、但原先由 Nginx 提供的图片同步到 R2（保留目录结构）。部署前端之前运行。
  *   node scripts/sync-images-to-r2.js                          # 同步 public/assets 下的素材
  *   node scripts/sync-images-to-r2.js --uploads <上传目录>      # 迁移历史上传的商品图
- * 上传目录里只处理 product-*；wu-* 是付款凭证，绝不能进公开存储桶。
+ * 上传目录里只处理 product-*，其他文件不会进公开存储桶。
  * 已存在的同名文件会跳过，不覆盖（换图请用新文件名，因为缓存为一年）。
  */
 import 'dotenv/config';

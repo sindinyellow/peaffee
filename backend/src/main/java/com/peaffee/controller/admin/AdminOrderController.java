@@ -112,10 +112,7 @@ public class AdminOrderController {
         return Map.of("order", OrderResponse.from(order));
     }
 
-    /**
-     * Refund a paid order in full. PayPal orders are refunded through PayPal first and only marked once
-     * PayPal accepts; Western Union has no API, so the money must be sent back by hand.
-     */
+    /** Refund a paid order in full through PayPal; it is only marked refunded once PayPal accepts. */
     @PostMapping("/{orderNo}/refund")
     public Map<String, Object> refund(@PathVariable String orderNo) {
         Order order = orderRepository.findByOrderNo(orderNo.toUpperCase())
@@ -123,9 +120,7 @@ public class AdminOrderController {
         if (order.getPaymentStatus() != Order.PaymentStatus.paid) {
             throw ApiException.badRequest("Only paid orders can be refunded");
         }
-        if (order.getPaymentMethod() == Order.PaymentMethod.paypal) {
-            refundThroughPaypal(order);
-        }
+        refundThroughPaypal(order);
         return Map.of("order", OrderResponse.from(paymentService.markRefunded(order.getOrderNo())));
     }
 
@@ -150,24 +145,6 @@ public class AdminOrderController {
             log.error("PayPal refund outcome unknown for {}", order.getOrderNo(), e);
             throw ApiException.serviceUnavailable("Could not reach PayPal; it is safe to try the refund again");
         }
-    }
-
-    /** Manual Western Union confirmation — same finalize path as PayPal. */
-    @PostMapping("/{orderNo}/mark-paid")
-    public Map<String, Object> markPaid(@PathVariable String orderNo) {
-        Order order = orderRepository.findByOrderNo(orderNo.toUpperCase())
-                .orElseThrow(() -> ApiException.notFound("Order not found"));
-        if (order.getPaymentMethod() != Order.PaymentMethod.western_union) {
-            throw ApiException.badRequest("Only Western Union orders can be manually marked paid");
-        }
-        if (order.getPaymentStatus() == Order.PaymentStatus.paid) {
-            Map<String, Object> already = new HashMap<>();
-            already.put("order", OrderResponse.from(order));
-            already.put("already", true);
-            return already;
-        }
-        Order finalized = paymentService.finalizeOrderPayment(order.getOrderNo(), null, null);
-        return Map.of("order", OrderResponse.from(finalized));
     }
 
     private Map<String, Object> detailMap(Order order) {

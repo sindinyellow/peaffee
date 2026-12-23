@@ -24,7 +24,6 @@
           <div class="admin-stat"><div class="admin-stat-value">{{ stats.total_orders }}</div><div class="admin-stat-label">总订单</div></div>
           <div class="admin-stat"><div class="admin-stat-value">{{ money(stats.revenue_cents_paid) }}</div><div class="admin-stat-label">已收款</div></div>
           <div class="admin-stat"><div class="admin-stat-value">{{ stats.orders_today }}</div><div class="admin-stat-label">今日订单</div></div>
-          <div class="admin-stat"><div class="admin-stat-value">{{ stats.pending_wu }}</div><div class="admin-stat-label">待确认西联</div></div>
           <div class="admin-stat"><div class="admin-stat-value">{{ stats.new_inquiries }}</div><div class="admin-stat-label">新询盘</div></div>
           <div class="admin-stat"><div class="admin-stat-value">{{ stats.low_stock_items }}</div><div class="admin-stat-label">低库存</div></div>
         </div>
@@ -106,9 +105,6 @@
           <div class="admin-panel">
             <h3 class="admin-panel-title">待办</h3>
             <div class="admin-todo">
-              <button type="button" class="admin-todo-item" :disabled="!stats.pending_wu" @click="go('orders')">
-                <span>待确认西联</span><b>{{ stats.pending_wu }}</b>
-              </button>
               <button type="button" class="admin-todo-item" :disabled="!stats.new_inquiries" @click="go('inquiries')">
                 <span>新询盘</span><b>{{ stats.new_inquiries }}</b>
               </button>
@@ -172,10 +168,7 @@
             <div><strong>支付</strong><br>{{ methodLabel(selectedOrder.payment_method) }} · <span class="admin-badge">{{ statusLabel(selectedOrder.payment_status) }}</span></div>
             <div><strong>订单</strong><br><span class="admin-badge">{{ statusLabel(selectedOrder.order_status) }}</span><br>{{ fmtDate(selectedOrder.placed_at) }}</div>
           </div>
-          <div v-if="selectedOrder.wu_reference" class="admin-muted">西联单号: {{ selectedOrder.wu_reference }}</div>
-          <div v-if="selectedOrder.wu_receipt_path" class="admin-muted">凭证已上传: {{ selectedOrder.wu_receipt_path }}</div>
           <div class="admin-actions">
-            <button v-if="selectedOrder.payment_method==='western_union' && selectedOrder.payment_status==='awaiting_confirmation'" class="admin-btn" @click="markPaid(selectedOrder.order_no)">确认到账</button>
             <button v-if="selectedOrder.order_status==='confirmed'" class="admin-btn" @click="setStatus(selectedOrder.order_no,'shipped')">标记发货</button>
             <button v-if="selectedOrder.order_status==='shipped'" class="admin-btn" @click="setStatus(selectedOrder.order_no,'completed')">标记完成</button>
             <button v-if="selectedOrder.payment_status==='paid'" class="admin-btn admin-btn-danger" :disabled="refunding" @click="refund(selectedOrder)">{{ refunding ? '退款中…' : '退款' }}</button>
@@ -355,7 +348,7 @@ const yOf = (v, arr) => {
 const linePoints = (arr) => arr.map((v, i) => `${xOf(i)},${yOf(v, arr)}`).join(' ');
 const pctOf = (count) => (distributionTotal.value ? ((count / distributionTotal.value) * 100).toFixed(1) : 0);
 const statusLabels = {
-  pending: '待付款', awaiting_confirmation: '待确认', confirmed: '已确认', paid: '已付款',
+  pending: '待付款', confirmed: '已确认', paid: '已付款',
   shipped: '已发货', completed: '已完成', cancelled: '已取消', refunded: '已退款',
 };
 const statusLabel = (s) => statusLabels[s] || s;
@@ -365,7 +358,7 @@ const categoryLabels = {
   hair: '秀发护理 (Hair care)',
 };
 const categoryLabel = (c) => categoryLabels[c] || c;
-const methodLabel = (m) => (m === 'paypal' ? 'PayPal' : '西联');
+const methodLabel = (m) => (m === 'paypal' ? 'PayPal' : m);
 
 async function loadAll() {
   loading.value = true;
@@ -411,16 +404,9 @@ async function openOrderFromDash(orderNo) {
   go('orders');
   await openOrder(orderNo);
 }
-async function markPaid(orderNo) {
-  await api.post(`/admin/orders/${orderNo}/mark-paid`);
-  await openOrder(orderNo);
-}
 const refunding = ref(false);
 async function refund(order) {
-  const message = order.payment_method === 'paypal'
-    ? `将通过 PayPal 把 ${money(order.total_cents)} 全额退给客户，无法撤销。确定退款？`
-    : '西联订单需要你线下把钱退给客户，这里只会标记为已退款。确定继续？';
-  if (!confirm(message)) return;
+  if (!confirm(`将通过 PayPal 把 ${money(order.total_cents)} 全额退给客户，无法撤销。确定退款？`)) return;
   refunding.value = true;
   try {
     await api.post(`/admin/orders/${order.order_no}/refund`);
@@ -604,7 +590,7 @@ onMounted(loadAll);
 .admin-badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; background: #ecebe8; color: #6b6b6b; }
 .admin-badge.active, .admin-badge.new, .admin-badge.paid, .admin-badge.completed { background: #e4f2ea; color: #2f7d4f; }
 .admin-badge.shipped, .admin-badge.confirmed { background: #e7eefb; color: #2f5596; }
-.admin-badge.pending, .admin-badge.awaiting_confirmation { background: #fdf0dc; color: #9a6a1f; }
+.admin-badge.pending { background: #fdf0dc; color: #9a6a1f; }
 .admin-badge.cancelled, .admin-badge.refunded, .admin-badge.inactive { background: #fbe7e7; color: #b23a3a; }
 .admin-muted { color: #6b6b6b; font-size: 13px; }
 .admin-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 16px 0; }

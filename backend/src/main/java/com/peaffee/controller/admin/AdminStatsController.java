@@ -61,7 +61,6 @@ public class AdminStatsController {
                 orderRepository.count(),
                 orderRepository.sumTotalCentsPaid(),
                 orderRepository.countPlacedSince(startOfDay),
-                orderRepository.countPendingWu(),
                 inquiryRepository.countByStatus("new"),
                 productRepository.countLowStock(5),
                 daily, distribution, topProducts, recent);

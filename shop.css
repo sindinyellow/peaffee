@@ -388,15 +388,6 @@
 .payment-step { margin: 18px 0 6px; }
 #paypal-button-container { margin: 12px 0 6px; }
 
-.wu-instructions-box { margin: 0 0 16px; padding: 16px; background: var(--shop-sand); border-radius: 8px; font-size: 13px; line-height: 1.8; }
-.wu-instructions-box p { margin: 0; }
-.wu-instructions-box strong { color: var(--shop-ink); }
-
-#wu-receipt-form label { display: block; margin-bottom: 14px; color: var(--shop-muted); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-#wu-receipt-form input[type="text"], #wu-receipt-form input[type="file"] { display: block; width: 100%; margin-top: 7px; padding: 12px 13px; border: 1px solid var(--shop-line); outline: 0; background: #fff; color: var(--shop-ink); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
-#wu-receipt-form input[type="file"] { padding: 9px 13px; }
-#wu-receipt-form input:focus { border-color: var(--shop-green); }
-
 .success-order-no { font-size: 14px !important; font-weight: 600; color: var(--shop-ink) !important; }
 
 /* ---- Account / auth ---- */
@@ -424,7 +415,7 @@
 .auth-badge-shipped { background: #e7eefb; color: #2f5596; }
 .auth-badge-completed { background: #e4f2ea; color: #2f7d4f; }
 .auth-badge-confirmed { background: #e7eefb; color: #2f5596; }
-.auth-badge-pending, .auth-badge-awaiting_confirmation { background: #fdf0dc; color: #9a6a1f; }
+.auth-badge-pending { background: #fdf0dc; color: #9a6a1f; }
 
 /* Friendly hint when the user expects an email: delivery can land in spam. */
 .spam-note {

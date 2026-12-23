@@ -32,8 +32,8 @@ import java.util.List;
 @Setter
 public class Order {
 
-    public enum PaymentMethod { paypal, western_union }
-    public enum PaymentStatus { pending, awaiting_confirmation, paid, refunded, cancelled }
+    public enum PaymentMethod { paypal }
+    public enum PaymentStatus { pending, paid, refunded, cancelled }
     public enum OrderStatus { pending, confirmed, shipped, completed, cancelled }
 
     @Id
@@ -75,12 +75,6 @@ public class Order {
 
     @Column(name = "paypal_capture_id", unique = true)
     private String paypalCaptureId;
-
-    @Column(name = "wu_reference")
-    private String wuReference;
-
-    @Column(name = "wu_receipt_path")
-    private String wuReceiptPath;
 
     @Column(name = "items_subtotal_cents", nullable = false)
     private int itemsSubtotalCents;

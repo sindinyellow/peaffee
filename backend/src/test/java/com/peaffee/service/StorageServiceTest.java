@@ -80,14 +80,6 @@ class StorageServiceTest {
     }
 
     @Test
-    void receiptNeverLeavesTheServer() throws Exception {
-        String url = service(configured()).saveReceipt("A1", image);
-        assertTrue(url.startsWith("/uploads/wu-A1-"));
-        assertTrue(received.isEmpty());
-        assertEquals(1, Files.list(dir).count());
-    }
-
-    @Test
     void withoutR2ConfigImagesStayLocal() throws Exception {
         String url = service(new AppProperties.R2("", "", "", "", "")).saveProductImage(image);
         assertTrue(url.startsWith("/uploads/product-"));

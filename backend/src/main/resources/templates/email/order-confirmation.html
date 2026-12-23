@@ -30,8 +30,7 @@
              <span th:text="${order.customerName}">name</span><br>
              <span th:text="${order.country}">country</span><br>
              <span th:text="${order.shippingAddress}">address</span></p>
-          <p th:if="${isWu}">To complete your order, please transfer <strong th:text="${#numbers.formatDecimal(order.totalCents / 100.0, 1, 2) + ' ' + order.currency}">amount</strong> with reference <strong th:text="${order.orderNo}">order no</strong> — we will confirm once it arrives.</p>
-          <p th:unless="${isWu}">You will be redirected to complete payment securely.</p>
+          <p>You will be redirected to complete payment securely.</p>
           <p>— The Peaffee care team</p>
         </td></tr>
       </table>

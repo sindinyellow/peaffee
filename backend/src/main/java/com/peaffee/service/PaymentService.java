@@ -1,7 +1,5 @@
 package com.peaffee.service;
 
-import com.peaffee.config.WuProperties;
-import com.peaffee.dto.order.WuInstructionsResponse;
 import com.peaffee.entity.Order;
 import com.peaffee.entity.OrderItem;
 import com.peaffee.exception.ApiException;
@@ -24,15 +22,13 @@ public class PaymentService {
     private final OrderItemRepository orderItemRepository;
     private final ProductRepository productRepository;
     private final EmailService emailService;
-    private final WuProperties wu;
 
     public PaymentService(OrderRepository orderRepository, OrderItemRepository orderItemRepository,
-                          ProductRepository productRepository, EmailService emailService, WuProperties wu) {
+                          ProductRepository productRepository, EmailService emailService) {
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
         this.productRepository = productRepository;
         this.emailService = emailService;
-        this.wu = wu;
     }
 
     /**
@@ -98,7 +94,7 @@ public class PaymentService {
     }
 
     /**
-     * The single payment-confirm path (PayPal capture, PayPal webhook, admin WU mark-paid):
+     * The single payment-confirm path (PayPal capture, PayPal webhook):
      * locks the order + product rows, deducts stock unless already reserved, marks paid/confirmed, emails after commit.
      * Idempotent: an already-paid order returns early.
      */
@@ -133,12 +129,5 @@ public class PaymentService {
             }
         });
         return order;
-    }
-
-    public WuInstructionsResponse wuInstructions(int totalCents) {
-        return new WuInstructionsResponse(
-                wu.beneficiary() == null || wu.beneficiary().isBlank() ? "Peaffee" : wu.beneficiary(),
-                wu.bank(), wu.account(), wu.swift(), wu.currency(),
-                String.format("%.2f", totalCents / 100.0));
     }
 }

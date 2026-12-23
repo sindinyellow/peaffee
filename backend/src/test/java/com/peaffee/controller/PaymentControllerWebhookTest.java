@@ -23,7 +23,7 @@ class PaymentControllerWebhookTest {
     private final PaypalService paypalService = mock(PaypalService.class);
     private final PaymentService paymentService = mock(PaymentService.class);
     private final PaymentController controller = new PaymentController(paypalService, paymentService, null,
-            new PaypalProperties("sandbox", "id", "secret", "HOOK"), null, new ObjectMapper());
+            new PaypalProperties("sandbox", "id", "secret", "HOOK"), new ObjectMapper());
 
     @Test
     void verifiedCaptureFinalizesOrder() throws Exception {

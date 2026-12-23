@@ -15,7 +15,7 @@ import software.amazon.awssdk.services.s3.S3Client;
 import java.net.URI;
 import java.util.stream.Stream;
 
-/** Public images in Cloudflare R2. Never store private files (e.g. payment receipts) here. */
+/** Public images in Cloudflare R2. Never store private files here. */
 @Component
 public class R2ImageStore {
 
