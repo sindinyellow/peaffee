@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import api from '../api/client';
 import { DEFAULT_CATALOG } from '../data/products';
 import { R2, imageUrl } from '../config/images';
+import { isCategoryVisible } from '../config/catalog';
 
 // Rebranded product photography (label text replaced with PEAFFEE, with new
 // bathroom-scene backgrounds) is served from R2 assets/rebrand/ instead
@@ -289,7 +290,7 @@ export function rebrandImage(url) {
 }
 
 function withRebrand(products) {
-  return (products || []).map((p) => ({
+  return (products || []).filter((p) => isCategoryVisible(p.category)).map((p) => ({
     ...p,
     image_url: rebrandImage(p.image_url),
     ...(PRODUCT_MEDIA[p.slug] || {}),

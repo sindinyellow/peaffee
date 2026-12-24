@@ -248,12 +248,13 @@ const nextProduct = computed(() => {
 });
 
 const bundlePairProduct = computed(() => {
-  const list = productStore.list;
-  if (!product.value || !list.length) return null;
+  if (!product.value) return null;
+  const list = productStore.list.filter((p) => p.slug !== product.value.slug);
+  if (!list.length) return null;
   if (product.value.slug.includes('brush') || (product.value.category === 'product' && product.value.slug !== 'the-body-lotion')) {
     return list.find((p) => p.slug === 'the-body-lotion') || list[0];
   }
-  return list.find((p) => p.slug === 'the-active-serum') || list[1];
+  return list.find((p) => p.slug === 'the-active-serum') || list[0];
 });
 
 const bundleTotalRawCents = computed(() => {

@@ -1,11 +1,15 @@
 import { defineStore } from 'pinia';
+import { HIDDEN_SLUGS } from '../config/catalog';
 
 const KEY = 'peaffee-cart';
 
 export const useCartStore = defineStore('cart', {
   state: () => ({
     items: (() => {
-      try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+        return Object.fromEntries(Object.entries(saved).filter(([slug]) => !HIDDEN_SLUGS.has(slug)));
+      } catch { return {}; }
     })(),
   }),
   getters: {

@@ -173,6 +173,7 @@ import { useCurrencyStore, CURRENCIES } from '../../stores/currency';
 import { useI18n, LANGUAGES } from '../../stores/i18n';
 import { useUiStore } from '../../stores/ui';
 import { R2 } from '../../config/images';
+import { isCategoryVisible } from '../../config/catalog';
 
 const i18n = useI18n();
 const cart = useCartStore();
@@ -218,7 +219,7 @@ const categories = computed(() => [
   { key: 'tools', label: i18n.t('Body care tools', '护理器具') },
   { key: 'product', label: i18n.t('Body care product', '护理产品') },
   { key: 'hair', label: i18n.t('Hair care', '秀发护理') },
-]);
+].filter((c) => isCategoryVisible(c.key)));
 
 function toggleLangMenu() {
   langMenuOpen.value = !langMenuOpen.value;

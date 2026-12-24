@@ -179,6 +179,7 @@ import SiteHeader from '../components/site/SiteHeader.vue';
 import SiteFooter from '../components/site/SiteFooter.vue';
 import { useCartStore } from '../stores/cart';
 import { useProductStore } from '../stores/products';
+import { isCategoryVisible } from '../config/catalog';
 import { useCurrencyStore } from '../stores/currency';
 import { useI18n } from '../stores/i18n';
 import { R2 } from '../config/images';
@@ -201,7 +202,7 @@ watch(
   () => route.query.category,
   (v) => {
     const mapped = { face: 'tools', body: 'product', protection: 'hair' }[v] || v;
-    filter.value = ['all', 'tools', 'product', 'hair'].includes(mapped) ? mapped : 'all';
+    filter.value = ['all', 'tools', 'product', 'hair'].includes(mapped) && isCategoryVisible(mapped) ? mapped : 'all';
   },
   { immediate: true }
 );
@@ -225,7 +226,7 @@ const filters = computed(() => [
   { key: 'tools', label: i18n.t('Body care tools', '护理器具') },
   { key: 'product', label: i18n.t('Body care product', '护理产品') },
   { key: 'hair', label: i18n.t('Hair care', '秀发护理') },
-]);
+].filter((f) => isCategoryVisible(f.key)));
 
 const products = computed(() => productStore.list);
 

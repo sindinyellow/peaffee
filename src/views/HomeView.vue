@@ -14,6 +14,7 @@
       />
       <HomeSceneBanner />
       <HomeFeatured
+        v-if="featuredProducts.length"
         :featured-products="featuredProducts"
         @add-to-cart="addToCart"
       />
@@ -206,9 +207,9 @@ const selectedList = computed(() => {
 // Featured (body care) section: skincare formulas only — tool items are shown in the matrix above
 const featuredProducts = computed(() => {
   const toolSlugs = new Set(bathTools.map((t) => t.slug));
-  const formulas = productStore.list.filter((p) => !toolSlugs.has(p.slug));
+  // Empty while skincare is hidden (config/catalog.js), which hides the section.
   // Curated 4 (one clean row, matching the reference site); full range on /shop.
-  return (formulas.length ? formulas : productStore.list).slice(0, 4);
+  return productStore.list.filter((p) => !toolSlugs.has(p.slug)).slice(0, 4);
 });
 
 function addToCart(p) {
