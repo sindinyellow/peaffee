@@ -22,11 +22,18 @@
       </svg>
       <span v-if="!dark" class="social-name">TikTok</span>
     </a>
+    <a v-if="SITE.email" :href="`mailto:${SITE.email}`" :aria-label="`Email ${SITE.email}`" :title="SITE.email">
+      <svg class="social-logo social-email" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9.5" y="13.5" width="29" height="21" rx="4" />
+        <path d="M11 16.500 24 26l13-9.500" />
+      </svg>
+      <span v-if="!dark" class="social-name">Email</span>
+    </a>
   </div>
 </template>
 
 <script setup>
-// 链接统一在 src/config/site.js 的 social 里修改；留空则不显示该图标
+// 链接统一在 src/config/site.js 的 social 里修改；留空则不显示该图标；邮箱用 SITE.email
 import { SITE } from '../../config/site';
 
 defineProps({ dark: { type: Boolean, default: false } });
@@ -47,6 +54,7 @@ const TIKTOK_LAYERS = [
 .social-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
 .social-facebook { background: #0866ff; }
 .social-tiktok { background: #000; }
+.social-email { background: #1f3a2b; color: #fff; }
 .social-name { font: 500 14px/1.2 var(--font-body); }
 .social-links a:hover .social-logo { transform: translateY(-3px); }
 .social-links a:focus-visible { outline: none; }
@@ -55,6 +63,7 @@ const TIKTOK_LAYERS = [
 .social-links-dark { gap: 20px; margin-top: 32px; }
 .social-links-dark a { color: #f5efe4; }
 .social-links-dark .social-logo { width: 44px; height: 44px; }
+.social-links-dark .social-email { background: #f5efe4; color: #1f3a2b; }
 
 @media (prefers-reduced-motion: reduce) {
   .social-logo { transition: none; }
