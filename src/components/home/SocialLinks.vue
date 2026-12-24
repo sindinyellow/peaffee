@@ -1,6 +1,6 @@
 <template>
   <div class="social-links" :class="{ 'social-links-dark': dark }">
-    <a :href="SITE.social.instagram || '#'" target="_blank" rel="noopener" aria-label="Instagram">
+    <a v-if="SITE.social.instagram" :href="SITE.social.instagram" target="_blank" rel="noopener" aria-label="Instagram">
       <svg class="social-logo social-instagram" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true">
         <rect x="10.5" y="10.5" width="27" height="27" rx="8" />
         <circle cx="24" cy="24" r="6.5" />
@@ -8,13 +8,13 @@
       </svg>
       <span v-if="!dark" class="social-name">Instagram</span>
     </a>
-    <a :href="SITE.social.facebook || '#'" target="_blank" rel="noopener" aria-label="Facebook">
+    <a v-if="SITE.social.facebook" :href="SITE.social.facebook" target="_blank" rel="noopener" aria-label="Facebook">
       <svg class="social-logo social-facebook" viewBox="0 0 48 48" fill="#fff" aria-hidden="true">
         <path transform="translate(1.9 6.2) scale(1.9)" d="M14 13.5h2.500l1-4H14v-2c0-1.030 0-2 2-2h1.500V2.140C17.174 2.097 15.943 2 14.643 2 11.928 2 10 3.657 10 6.700v2.800H7v4h3V22h4z" />
       </svg>
       <span v-if="!dark" class="social-name">Facebook</span>
     </a>
-    <a :href="SITE.social.tiktok || '#'" target="_blank" rel="noopener" aria-label="TikTok">
+    <a v-if="SITE.social.tiktok" :href="SITE.social.tiktok" target="_blank" rel="noopener" aria-label="TikTok">
       <svg class="social-logo social-tiktok" viewBox="0 0 48 48" aria-hidden="true">
         <g v-for="layer in TIKTOK_LAYERS" :key="layer.fill" :fill="layer.fill" :transform="`translate(${layer.at}) scale(1.35)`">
           <path :d="TIKTOK_NOTE" />
@@ -26,7 +26,7 @@
 </template>
 
 <script setup>
-// 链接统一在 src/config/site.js 的 social 里修改
+// 链接统一在 src/config/site.js 的 social 里修改；留空则不显示该图标
 import { SITE } from '../../config/site';
 
 defineProps({ dark: { type: Boolean, default: false } });
