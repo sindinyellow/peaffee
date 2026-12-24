@@ -10,7 +10,7 @@
     </a>
     <a :href="SITE.social.facebook || '#'" target="_blank" rel="noopener" aria-label="Facebook">
       <svg class="social-logo social-facebook" viewBox="0 0 48 48" fill="#fff" aria-hidden="true">
-        <path transform="translate(3.6 9.5) scale(1.75)" d="M14 13.5h2.500l1-4H14v-2c0-1.030 0-2 2-2h1.500V2.140C17.174 2.097 15.943 2 14.643 2 11.928 2 10 3.657 10 6.700v2.800H7v4h3V22h4z" />
+        <path transform="translate(1.9 6.2) scale(1.9)" d="M14 13.5h2.500l1-4H14v-2c0-1.030 0-2 2-2h1.500V2.140C17.174 2.097 15.943 2 14.643 2 11.928 2 10 3.657 10 6.700v2.800H7v4h3V22h4z" />
       </svg>
       <span v-if="!dark" class="social-name">Facebook</span>
     </a>
@@ -45,7 +45,7 @@ const TIKTOK_LAYERS = [
 .social-links a { display: flex; flex-direction: column; align-items: center; gap: 12px; color: #2b2723; text-decoration: none; }
 .social-logo { display: block; width: 56px; height: 56px; border-radius: 23%; transition: transform 0.25s ease; }
 .social-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
-.social-facebook { background: #0866ff; border-radius: 50%; }
+.social-facebook { background: #0866ff; }
 .social-tiktok { background: #000; }
 .social-name { font: 500 14px/1.2 var(--font-body); }
 .social-links a:hover .social-logo { transform: translateY(-3px); }
