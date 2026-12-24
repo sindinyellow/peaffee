@@ -28,6 +28,13 @@ const TRANSLATIONS = {
   'Contact': { cn: '联系我们', ja: 'お問い合わせ', fr: 'Contact', de: 'Kontakt', es: 'Contacto' },
   'Live Support': { cn: '在线客服', ja: 'オンラインサポート', fr: 'Support en direct', de: 'Live-Support', es: 'Soporte en vivo' },
 
+  // WhatsApp help
+  'Chat didn’t open?': { cn: '没有打开聊天？', ja: 'チャットが開きませんか？', fr: 'La discussion ne s’ouvre pas ?', de: 'Chat nicht geöffnet?', es: '¿No se abrió el chat?' },
+  'Add us on WhatsApp:': { cn: '在 WhatsApp 添加我们：', ja: 'WhatsAppで追加してください：', fr: 'Ajoutez-nous sur WhatsApp :', de: 'Fügen Sie uns auf WhatsApp hinzu:', es: 'Agréganos en WhatsApp:' },
+  'Copy number': { cn: '复制号码', ja: '番号をコピー', fr: 'Copier le numéro', de: 'Nummer kopieren', es: 'Copiar número' },
+  'Copied': { cn: '已复制', ja: 'コピーしました', fr: 'Copié', de: 'Kopiert', es: 'Copiado' },
+  'Close': { cn: '关闭', ja: '閉じる', fr: 'Fermer', de: 'Schließen', es: 'Cerrar' },
+
   // Categories
   'All products': { cn: '全部产品', ja: 'すべての商品', fr: 'Tous les produits', de: 'Alle Produkte', es: 'Todos los productos' },
   'Body care tools': { cn: '护理器具', ja: 'ボディケアツール', fr: 'Outils de soin', de: 'Pflege-Tools', es: 'Herramientas de cuidado' },

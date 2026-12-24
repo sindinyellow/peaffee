@@ -9,9 +9,12 @@ export const SITE = {
   // ---- Contact (TODO: replace with real values) ----
   email: 'concierge@peaffee.com',
   phone: '+1 (234) 567-890',
-  whatsappLink: 'https://wa.me/1234567890',
+  whatsappLink: 'https://wa.me/8615817036746',
+  whatsappDisplay: '+86 158 1703 6746', // 显示/复制用，换号码时和上一行一起改
   social: {
-    instagram: 'https://instagram.com',
+    instagram: 'https://www.instagram.com/peaffeecosmetics',
+    facebook: 'https://www.facebook.com/people/Peaffee/61597190246428/',
+    tiktok: '', // TODO: 主页链接
     pinterest: 'https://pinterest.com',
   },
 

@@ -1,5 +1,6 @@
 /* Peaffee same-site shop experience */
-.shop-page {
+.shop-page,
+.product-detail-page {
     --shop-ink: #1c1a17;
     --shop-muted: #746f67;
     --shop-green: #1f3a2b;
@@ -7,6 +8,8 @@
     --shop-cream: #faf9f6;
     --shop-sand: #f1ede5;
     --shop-line: rgba(28, 26, 23, 0.12);
+}
+.shop-page {
     background: var(--shop-cream);
     color: var(--shop-ink);
 }
@@ -823,3 +826,17 @@
   color: var(--shop-ink);
 }
 
+/* Phone / tablet header: keep the bag and menu on screen. Language and currency live in the menu drawer;
+   on product pages the ✕ button already leads back to the shop. */
+@media (max-width: 1000px) {
+    .shop-nav { display: none; }
+    .mobile-nav-toggle { display: flex; }
+    .shop-header-actions { min-width: 0; margin-left: auto; }
+    .shop-header-actions > :not(.mobile-header-shop-btn) { flex-shrink: 0; }
+    .shop-header-actions > .lang-selector-dropdown { display: none; }
+    .shop-header-actions > .mobile-header-shop-btn { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .product-detail-page .shop-header-actions > .mobile-header-shop-btn { display: none; }
+}
+@media (max-width: 374px) {
+    .shop-header-actions > .mobile-header-shop-btn { display: none; }
+}

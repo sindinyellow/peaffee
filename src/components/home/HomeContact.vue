@@ -23,9 +23,7 @@
       <p v-if="done" class="ml-newsletter-done">
         {{ i18n.t('Thank you — your 10% off code is WELCOME10.', '感谢订阅——你的 9 折优惠码是 WELCOME10。') }}
       </p>
-      <div class="ml-newsletter-socials">
-        <a v-for="s in socials" :key="s.name" :href="s.url" target="_blank" rel="noopener" :aria-label="s.name" v-html="s.icon"></a>
-      </div>
+      <SocialLinks dark />
     </div>
   </section>
 </template>
@@ -35,6 +33,7 @@ import { ref } from 'vue';
 import { useI18n } from '../../stores/i18n';
 import { useUiStore } from '../../stores/ui';
 import { R2 } from '../../config/images';
+import SocialLinks from './SocialLinks.vue';
 
 const i18n = useI18n();
 const ui = useUiStore();
@@ -48,10 +47,4 @@ function subscribe() {
   email.value = '';
 }
 
-// TODO: 官方账号确认后替换真实链接
-const socials = [
-  { name: 'Facebook', url: '#', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>' },
-  { name: 'Instagram', url: '#', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>' },
-  { name: 'TikTok', url: '#', icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>' },
-];
 </script>

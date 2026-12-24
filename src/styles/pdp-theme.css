@@ -1178,3 +1178,7 @@
     flex: 1;
   }
 }
+
+/* Let long bundle item names wrap instead of widening the page on small phones. */
+.bundle-item-info { min-width: 0; }
+.bundle-item-info * { overflow-wrap: anywhere; }
