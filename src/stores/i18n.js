@@ -28,7 +28,10 @@ const TRANSLATIONS = {
   'Contact': { cn: '联系我们', ja: 'お問い合わせ', fr: 'Contact', de: 'Kontakt', es: 'Contacto' },
   'Live Support': { cn: '在线客服', ja: 'オンラインサポート', fr: 'Support en direct', de: 'Live-Support', es: 'Soporte en vivo' },
 
-  // WhatsApp help
+  // WhatsApp and email help
+  'Email app didn’t open?': { cn: '没有打开邮箱？', ja: 'メールアプリが開きませんか？', fr: 'La messagerie ne s’est pas ouverte ?', de: 'E-Mail-App nicht geöffnet?', es: '¿No se abrió el correo?' },
+  'Write to us at:': { cn: '请发邮件至：', ja: 'こちらへメールをお送りください：', fr: 'Écrivez-nous à :', de: 'Schreiben Sie uns an:', es: 'Escríbenos a:' },
+  'Copy email': { cn: '复制邮箱', ja: 'アドレスをコピー', fr: 'Copier l’e-mail', de: 'E-Mail kopieren', es: 'Copiar correo' },
   'Chat didn’t open?': { cn: '没有打开聊天？', ja: 'チャットが開きませんか？', fr: 'La discussion ne s’ouvre pas ?', de: 'Chat nicht geöffnet?', es: '¿No se abrió el chat?' },
   'Add us on WhatsApp:': { cn: '在 WhatsApp 添加我们：', ja: 'WhatsAppで追加してください：', fr: 'Ajoutez-nous sur WhatsApp :', de: 'Fügen Sie uns auf WhatsApp hinzu:', es: 'Agréganos en WhatsApp:' },
   'Copy number': { cn: '复制号码', ja: '番号をコピー', fr: 'Copier le numéro', de: 'Nummer kopieren', es: 'Copiar número' },
