@@ -133,7 +133,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, nextTick } from 'vue';
+import { computed, onMounted, ref, nextTick, watch } from 'vue';
 import SiteHeader from '../components/site/SiteHeader.vue';
 import SiteFooter from '../components/site/SiteFooter.vue';
 import { useCartStore } from '../stores/cart';
@@ -208,6 +208,9 @@ const placing = ref(false);
 const paypalError = ref('');
 const paypalConfigured = ref(true);
 
+// Each step replaces the previous one in place, so bring its heading back into view.
+watch([order, success], () => window.scrollTo({ top: 0, behavior: 'instant' }), { flush: 'post' });
+
 async function placeOrder() {
   error.value = '';
   placing.value = true;
@@ -281,6 +284,11 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+/* PayPal gives its iframes a high z-index; contain it so they scroll under the sticky header. */
+#paypal-button-container {
+  position: relative;
+  z-index: 0;
+}
 .promo-input-row {
   display: flex;
   gap: 8px;
