@@ -15,14 +15,14 @@ export default defineConfig({
       ignored: ['**/open-design/**', '**/dist_bak/**', '**/dist/**', '**/backend/**', '**/scripts/**', '**/*.sql'],
     },
     proxy: {
-      // Forward API calls to backend (defaults to production backend https://yuki.sindir.cn during local dev).
+      // Forward API calls to backend (defaults to production backend https://peaffee.com during local dev).
       '/api': {
-        target: process.env.VITE_API_TARGET || 'https://yuki.sindir.cn',
+        target: process.env.VITE_API_TARGET || 'https://peaffee.com',
         changeOrigin: true,
         secure: false,
       },
       '/uploads': {
-        target: process.env.VITE_API_TARGET || 'https://yuki.sindir.cn',
+        target: process.env.VITE_API_TARGET || 'https://peaffee.com',
         changeOrigin: true,
         secure: false,
       },

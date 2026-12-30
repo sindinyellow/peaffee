@@ -60,7 +60,7 @@
 
 - **SSH 别名**：`ssh sindir`（`HostName 43.156.102.2`，`User ubuntu`）
   > 注意：旧文档中的 IP `81.70.182.149` 与旧别名 `ssh museskin` 已废弃，勿再用。
-- **绑定域名**：`peaffee.com`、`yuki.sindir.cn`
+- **绑定域名**：`peaffee.com`
 - **后端服务**：
   - `systemd` 单元：`museskin-backend`（端口 `8082`）
   - 运行 JAR：`/home/ubuntu/MuseSkin/backend/target/peaffee-backend-0.1.0.jar`

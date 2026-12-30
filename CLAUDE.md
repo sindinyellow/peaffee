@@ -2,7 +2,7 @@
 
 > **权威规范**：完整协作规范、多电脑发布铁律（**部署前必须先提交并推送到 GitHub**）、线上组件清单与避坑事项统一以 **[AGENTS.md](AGENTS.md)** 为准。
 
-护肤 / 晶石护理电商，前端 Vue 3 + 后端 Spring Boot 3.5。生产环境部署在 `43.156.102.2`，域名 `peaffee.com`、`yuki.sindir.cn`。
+护肤 / 晶石护理电商，前端 Vue 3 + 后端 Spring Boot 3.5。生产环境部署在 `43.156.102.2`，域名 `peaffee.com`。
 
 ## SSH
 
