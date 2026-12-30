@@ -2,13 +2,19 @@ package com.peaffee.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.peaffee.config.PaypalProperties;
+import com.peaffee.entity.Order;
 import com.peaffee.exception.ApiException;
+import com.peaffee.repository.OrderRepository;
 import com.peaffee.service.PaymentService;
 import com.peaffee.service.PaypalService;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.mock.web.MockHttpServletRequest;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -22,8 +28,20 @@ class PaymentControllerWebhookTest {
 
     private final PaypalService paypalService = mock(PaypalService.class);
     private final PaymentService paymentService = mock(PaymentService.class);
-    private final PaymentController controller = new PaymentController(paypalService, paymentService, null,
+    private final OrderRepository orders = mock(OrderRepository.class);
+    private final PaymentController controller = new PaymentController(paypalService, paymentService, orders,
             new PaypalProperties("sandbox", "id", "secret", "HOOK"), new ObjectMapper());
+
+    private static final String FULL_AMOUNT = "\"amount\":{\"currency_code\":\"USD\",\"value\":\"19.99\"}";
+
+    @BeforeEach
+    void order() {
+        Order order = new Order();
+        order.setOrderNo("PF-1");
+        order.setPaypalOrderId("PP-1");
+        order.setTotalCents(1999);
+        when(orders.findByOrderNo("PF-1")).thenReturn(Optional.of(order));
+    }
 
     @Test
     void verifiedCaptureFinalizesOrder() throws Exception {
@@ -60,10 +78,44 @@ class PaymentControllerWebhookTest {
         assertThat(send()).isEqualTo(200);
     }
 
+    /** Events PayPal really signed, for payments that are not the one we asked for. */
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "\"amount\":{\"currency_code\":\"USD\",\"value\":\"0.01\"}",
+            "\"amount\":{\"currency_code\":\"JPY\",\"value\":\"19.99\"}",
+            "\"amount\":{\"currency_code\":\"USD\",\"value\":\"abc\"}",
+            "\"amount\":{}",
+            "\"status\":\"COMPLETED\"",
+            FULL_AMOUNT + ",\"supplementary_data\":{\"related_ids\":{\"order_id\":\"PP-OTHER\"}}"})
+    void otherPaymentsDoNotConfirmTheOrder(String fields) throws Exception {
+        when(paypalService.verifyWebhook(any(), anyString())).thenReturn(true);
+        assertThat(send(fields)).isEqualTo(200);
+        verifyNoInteractions(paymentService);
+    }
+
+    @Test
+    void unknownOrderIsNotRetried() throws Exception {
+        when(paypalService.verifyWebhook(any(), anyString())).thenReturn(true);
+        when(orders.findByOrderNo("PF-1")).thenReturn(Optional.empty());
+        assertThat(send()).isEqualTo(200);
+        verifyNoInteractions(paymentService);
+    }
+
+    @Test
+    void paymentWithoutRelatedOrderIdIsAccepted() throws Exception {
+        when(paypalService.verifyWebhook(any(), anyString())).thenReturn(true);
+        assertThat(send(FULL_AMOUNT)).isEqualTo(200);
+        verify(paymentService).finalizeOrderPayment("PF-1", null, "CAP-1");
+    }
+
     private int send() throws Exception {
+        return send(FULL_AMOUNT + ",\"supplementary_data\":{\"related_ids\":{\"order_id\":\"PP-1\"}}");
+    }
+
+    private int send(String fields) throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.setContent(("{\"event_type\":\"PAYMENT.CAPTURE.COMPLETED\","
-                + "\"resource\":{\"id\":\"CAP-1\",\"custom_id\":\"PF-1\"}}").getBytes(StandardCharsets.UTF_8));
+                + "\"resource\":{\"id\":\"CAP-1\",\"custom_id\":\"PF-1\"," + fields + "}}").getBytes(StandardCharsets.UTF_8));
         return controller.webhook(request).getStatusCode().value();
     }
 }

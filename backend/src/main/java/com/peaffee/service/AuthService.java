@@ -26,14 +26,17 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
     private final EmailService emailService;
+    private final GoogleIdentityService googleIdentityService;
     private final SecureRandom secureRandom = new SecureRandom();
 
     public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder,
-                       JwtUtil jwtUtil, EmailService emailService) {
+                       JwtUtil jwtUtil, EmailService emailService,
+                       GoogleIdentityService googleIdentityService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtUtil = jwtUtil;
         this.emailService = emailService;
+        this.googleIdentityService = googleIdentityService;
     }
 
     @Transactional
@@ -110,83 +113,18 @@ public class AuthService {
 
     @Transactional
     public AuthResponse googleLogin(com.peaffee.dto.auth.GoogleAuthRequest req) {
-        String credential = req.credential();
-        String email = null;
-        String name = null;
+        GoogleIdentityService.GoogleUser google = googleIdentityService.verify(req.credential());
 
-        try {
-            // 优先尝试标准 Google 官方公钥验签
-            com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier verifier =
-                    new com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier.Builder(
-                            new com.google.api.client.http.javanet.NetHttpTransport(),
-                            new com.google.api.client.json.gson.GsonFactory()
-                    )
-                    .setIssuers(java.util.List.of("accounts.google.com", "https://accounts.google.com"))
-                    .build();
-
-            com.google.api.client.googleapis.auth.oauth2.GoogleIdToken idToken = verifier.verify(credential);
-            if (idToken != null) {
-                com.google.api.client.googleapis.auth.oauth2.GoogleIdToken.Payload payload = idToken.getPayload();
-                if (Boolean.TRUE.equals(payload.getEmailVerified())) {
-                    email = payload.getEmail().trim().toLowerCase();
-                    Object nameObj = payload.get("name");
-                    name = nameObj != null ? nameObj.toString() : email.split("@")[0];
-                }
-            }
-        } catch (Exception e) {
-            // 本地网络连不上 googleapis.com 时（如 Connect timed out），降级解析 Base64 JWT Payload 校验安全声明
-            System.err.println("GoogleIdTokenVerifier network error, fallback to JWT payload parse: " + e.getMessage());
-        }
-
-        // 如果网络超时降级解析
-        if (email == null) {
-            try {
-                email = parseAndVerifyGoogleJwt(credential);
-                name = email.split("@")[0];
-            } catch (Exception e) {
-                throw ApiException.unauthorized("Google authentication failed: " + e.getMessage());
-            }
-        }
-
-        final String userEmail = email;
-        final String fullName = name;
-
-        User user = userRepository.findByEmail(userEmail).orElseGet(() -> {
+        User user = userRepository.findByEmail(google.email()).orElseGet(() -> {
             User newUser = new User();
-            newUser.setEmail(userEmail);
-            newUser.setUsername(deriveUsername(userEmail));
+            newUser.setEmail(google.email());
+            newUser.setUsername(deriveUsername(google.email()));
             newUser.setPasswordHash(passwordEncoder.encode(java.util.UUID.randomUUID().toString()));
-            newUser.setFullName(fullName);
+            newUser.setFullName(google.name());
             return userRepository.save(newUser);
         });
 
         return toAuthResponse(user);
-    }
-
-    private String parseAndVerifyGoogleJwt(String credential) throws Exception {
-        String[] parts = credential.split("\\.");
-        if (parts.length < 2) {
-            throw new IllegalArgumentException("Invalid JWT format");
-        }
-        String payloadJson = new String(java.util.Base64.getUrlDecoder().decode(parts[1]), java.nio.charset.StandardCharsets.UTF_8);
-        com.fasterxml.jackson.databind.JsonNode node = new com.fasterxml.jackson.databind.ObjectMapper().readTree(payloadJson);
-
-        String iss = node.has("iss") ? node.get("iss").asText() : "";
-        if (!"accounts.google.com".equals(iss) && !"https://accounts.google.com".equals(iss)) {
-            throw new IllegalArgumentException("Invalid Google issuer");
-        }
-
-        boolean emailVerified = node.has("email_verified") && node.get("email_verified").asBoolean();
-        if (!emailVerified) {
-            throw new IllegalArgumentException("Google email is not verified");
-        }
-
-        long exp = node.has("exp") ? node.get("exp").asLong() : 0;
-        if (exp < java.time.Instant.now().getEpochSecond()) {
-            throw new IllegalArgumentException("Google ID token has expired");
-        }
-
-        return node.get("email").asText().trim().toLowerCase();
     }
 
     private AuthResponse toAuthResponse(User user) {

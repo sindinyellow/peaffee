@@ -67,6 +67,13 @@ class PaymentControllerCaptureTest {
     }
 
     @Test
+    void wrongCurrencyIsRejected() throws Exception {
+        paypalReturns("COMPLETED", "{\"captures\":[{\"id\":\"CAP-1\",\"status\":\"COMPLETED\","
+                + "\"amount\":{\"currency_code\":\"JPY\",\"value\":\"19.99\"}}]}");
+        assertRejected("amount does not match");
+    }
+
+    @Test
     void missingCaptureIsRejected() throws Exception {
         paypalReturns("COMPLETED", "{\"captures\":[]}");
         assertRejected("not completed");

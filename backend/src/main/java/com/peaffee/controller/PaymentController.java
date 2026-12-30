@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.HttpClientErrorException;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.Enumeration;
 import java.util.HashMap;
@@ -94,10 +95,7 @@ public class PaymentController {
             }
             throw ApiException.badRequest("Payment was not completed (" + status + ")");
         }
-        @SuppressWarnings("unchecked")
-        Map<String, Object> amount = (Map<String, Object>) captureObj.get("amount");
-        double paid = amount == null ? 0 : Double.parseDouble(String.valueOf(amount.get("value")));
-        if (Math.round(paid * 100) != order.getTotalCents()) {
+        if (!isFullPayment(order, captureObj.get("amount"))) {
             throw ApiException.badRequest("Payment amount does not match order total");
         }
 
@@ -176,7 +174,7 @@ public class PaymentController {
                         if (denied) {
                             paymentService.releaseStock(orderNo);
                         } else {
-                            paymentService.finalizeOrderPayment(orderNo, null, resource.get("id") == null ? null : String.valueOf(resource.get("id")));
+                            confirmFromWebhook(orderNo, resource);
                         }
                     } catch (ApiException e) {
                         // Redelivery cannot fix this (unknown order, no stock left…): needs a manual look.
@@ -192,5 +190,42 @@ public class PaymentController {
         } catch (Exception ignored) {
         }
         return ResponseEntity.ok(Map.of("received", true));
+    }
+
+    /**
+     * The signature only proves PayPal sent the event. The client id is public, so a buyer can create a
+     * PayPal order in the browser with any amount or payee and our order number: check it is the payment we asked for.
+     */
+    private void confirmFromWebhook(String orderNo, Map<String, Object> capture) {
+        Order order = orderRepository.findByOrderNo(orderNo)
+                .orElseThrow(() -> ApiException.notFound("Order not found"));
+        if (!isFullPayment(order, capture.get("amount"))) {
+            throw ApiException.conflict("Payment amount does not match order total: " + capture.get("amount"));
+        }
+        Object paypalOrderId = relatedOrderId(capture);
+        if (paypalOrderId != null && !paypalOrderId.equals(order.getPaypalOrderId())) {
+            throw ApiException.conflict("Payment belongs to another PayPal order: " + paypalOrderId);
+        }
+        paymentService.finalizeOrderPayment(orderNo, null,
+                capture.get("id") == null ? null : String.valueOf(capture.get("id")));
+    }
+
+    /** PayPal shape: supplementary_data.related_ids.order_id; null when PayPal leaves it out. */
+    private static Object relatedOrderId(Map<String, Object> capture) {
+        return capture.get("supplementary_data") instanceof Map<?, ?> data
+                && data.get("related_ids") instanceof Map<?, ?> ids ? ids.get("order_id") : null;
+    }
+
+    /** True only for exactly the order total in the order's currency; amount is PayPal's {currency_code, value}. */
+    private static boolean isFullPayment(Order order, Object amount) {
+        if (!(amount instanceof Map<?, ?> money) || !order.getCurrency().equals(money.get("currency_code"))) {
+            return false;
+        }
+        try {
+            BigDecimal paid = new BigDecimal(String.valueOf(money.get("value")));
+            return paid.compareTo(BigDecimal.valueOf(order.getTotalCents(), 2)) == 0;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 }
