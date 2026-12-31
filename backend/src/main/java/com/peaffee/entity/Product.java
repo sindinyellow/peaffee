@@ -130,6 +130,9 @@ public class Product {
     @Column(name = "stock", nullable = false)
     private int stock;
 
+    @Column(name = "requires_shipping", nullable = false)
+    private boolean requiresShipping = true;
+
     @Column(name = "image_url", nullable = false)
     private String imageUrl;
 

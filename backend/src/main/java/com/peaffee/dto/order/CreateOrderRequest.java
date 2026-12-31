@@ -11,13 +11,13 @@ import java.util.List;
 public record CreateOrderRequest(
         @NotNull Order.PaymentMethod paymentMethod,
         @Valid @NotNull CustomerRequest customer,
-        @Valid @Size(min = 1, max = 50) List<OrderItemRequest> items,
-        String promoCode
+        @Valid @NotNull @Size(min = 1, max = 50) List<@NotNull OrderItemRequest> items,
+        @Size(max = 60) String promoCode
 ) {
     public record CustomerRequest(
-            @NotBlank @Size(max = 120) String name,
-            @NotBlank @jakarta.validation.constraints.Email String email,
-            @NotBlank @Size(max = 120) String country,
-            @NotBlank @Size(max = 500) String address
+            @Size(max = 120) String name,
+            @NotBlank @Size(max = 254) @jakarta.validation.constraints.Email String email,
+            @Size(max = 120) String country,
+            @Size(max = 500) String address
     ) {}
 }

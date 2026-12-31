@@ -35,6 +35,7 @@ public record ProductResponse(
         String ritualTagCn,
         int priceCents,
         int stock,
+        boolean requiresShipping,
         String imageUrl,
         boolean featured,
         int sortOrder
@@ -48,6 +49,6 @@ public record ProductResponse(
                 p.getUsageEn(), p.getUsageCn(), p.getMoqEn(), p.getMoqCn(),
                 p.getRitualCategories(), p.getRitualDescEn(), p.getRitualDescCn(),
                 p.getRitualTagEn(), p.getRitualTagCn(),
-                p.getPriceCents(), p.getStock(), p.getImageUrl(), p.isFeatured(), p.getSortOrder());
+                p.getPriceCents(), p.getStock(), p.isRequiresShipping(), p.getImageUrl(), p.isFeatured(), p.getSortOrder());
     }
 }

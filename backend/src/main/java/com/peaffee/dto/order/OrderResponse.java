@@ -16,6 +16,7 @@ public record OrderResponse(
         String customerEmail,
         String country,
         String shippingAddress,
+        boolean requiresShipping,
         String paymentMethod,
         String paymentStatus,
         String orderStatus,
@@ -37,7 +38,7 @@ public record OrderResponse(
     public static OrderResponse from(Order o) {
         return new OrderResponse(
                 o.getId(), o.getOrderNo(), o.getUserId(), o.getCustomerName(), o.getCustomerEmail(),
-                o.getCountry(), o.getShippingAddress(), o.getPaymentMethod().name(), o.getPaymentStatus().name(),
+                o.getCountry(), o.getShippingAddress(), o.isRequiresShipping(), o.getPaymentMethod().name(), o.getPaymentStatus().name(),
                 o.getOrderStatus().name(), o.getPaypalOrderId(), o.getPaypalCaptureId(),
                 o.getItemsSubtotalCents(), o.getDiscountCents(), o.getPromoCode(),
                 o.getShippingCents(), o.getTotalCents(),

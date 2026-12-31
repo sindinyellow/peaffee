@@ -50,6 +50,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/orders").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/orders/lookup").permitAll()
                         .requestMatchers(HttpMethod.POST,
+                                "/api/payments/paypal/checkout",
+                                "/api/payments/paypal/review",
+                                "/api/payments/paypal/prepare",
                                 "/api/payments/paypal/create-order",
                                 "/api/payments/paypal/capture",
                                 "/api/payments/paypal/status",

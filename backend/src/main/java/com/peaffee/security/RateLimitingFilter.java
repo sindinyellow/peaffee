@@ -37,10 +37,12 @@ public class RateLimitingFilter extends OncePerRequestFilter {
         if ("/api/auth/forgot-password".equals(uri)) {
             return new LimitRule(3, 60_000L);
         }
-        if ("/api/orders".equals(uri)) {
+        if ("/api/orders".equals(uri) || "/api/payments/paypal/checkout".equals(uri)
+                || "/api/payments/paypal/create-order".equals(uri)) {
             return new LimitRule(10, 60_000L);
         }
-        if ("/api/payments/paypal/status".equals(uri) || "/api/payments/paypal/capture".equals(uri)) {
+        if ("/api/payments/paypal/status".equals(uri) || "/api/payments/paypal/capture".equals(uri)
+                || "/api/payments/paypal/review".equals(uri) || "/api/payments/paypal/prepare".equals(uri)) {
             return new LimitRule(30, 60_000L);
         }
         if ("/api/inquiries".equals(uri)) {

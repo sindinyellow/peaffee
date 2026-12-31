@@ -2,6 +2,8 @@ package com.peaffee.service;
 
 import com.fasterxml.jackson.databind.util.RawValue;
 import com.peaffee.config.PaypalProperties;
+import com.peaffee.dto.payment.ShippingAddress;
+import com.peaffee.entity.Order;
 import com.peaffee.exception.ApiException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -52,17 +54,27 @@ public class PaypalService {
         return accessToken;
     }
 
-    /** Create a PayPal order; custom_id carries our order_no for webhook mapping. */
-    public Map<String, Object> createOrder(String orderNo, int amountCents, String currency) {
-        String value = BigDecimal.valueOf(amountCents).movePointLeft(2).toPlainString();
-        Map<String, Object> purchaseUnit = Map.of(
-                "reference_id", orderNo,
-                "custom_id", orderNo,
-                "amount", Map.of("currency_code", currency, "value", value));
-        Map<String, Object> body = Map.of("intent", "CAPTURE", "purchase_units", List.of(purchaseUnit));
+    /** The SDK commit setting must agree with user_action. Never send a billing address as shipping. */
+    public Map<String, Object> createOrder(Order order, ShippingAddress shipping, boolean reviewBeforePaying) {
+        String value = BigDecimal.valueOf(order.getTotalCents(), 2).toPlainString();
+        Map<String, Object> unit = new HashMap<>();
+        unit.put("reference_id", order.getOrderNo());
+        unit.put("custom_id", order.getOrderNo());
+        unit.put("amount", Map.of("currency_code", order.getCurrency(), "value", value));
+        String preference = order.isRequiresShipping() ? "GET_FROM_FILE" : "NO_SHIPPING";
+        if (order.isRequiresShipping() && shipping != null) {
+            if (!shipping.complete()) throw ApiException.badRequest("Incomplete shipping address");
+            unit.put("shipping", shipping.toPaypal());
+            preference = "SET_PROVIDED_ADDRESS";
+        }
+        var context = Map.of("shipping_preference", preference,
+                "user_action", reviewBeforePaying ? "CONTINUE" : "PAY_NOW");
+        Map<String, Object> body = Map.of("intent", "CAPTURE", "purchase_units", List.of(unit),
+                "payment_source", Map.of("paypal", Map.of("experience_context", context)));
         return restClient.post()
                 .uri("/v2/checkout/orders")
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + getAccessToken())
+                .header("PayPal-Request-Id", "create-" + order.getOrderNo())
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(body)
                 .retrieve()

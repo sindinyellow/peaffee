@@ -62,10 +62,12 @@ public class PaymentController {
     public Map<String, Object> createPayPalOrder(@Valid @RequestBody CreateOrderReq req) {
         Order order = orderRepository.findById(req.orderId())
                 .orElseThrow(() -> ApiException.notFound("Order not found"));
-        if (order.getPaymentStatus() != Order.PaymentStatus.pending || order.isStockReserved()) {
+        // An existing PayPal approval (including an express checkout) must never be replaced by id.
+        if (order.getPaymentStatus() != Order.PaymentStatus.pending || order.isStockReserved()
+                || order.getPaypalOrderId() != null) {
             throw ApiException.badRequest("Order is not payable");
         }
-        Map<String, Object> created = paypalService.createOrder(order.getOrderNo(), order.getTotalCents(), order.getCurrency());
+        Map<String, Object> created = paypalService.createOrder(order, null, false);
         if (created == null || !(created.get("id") instanceof String id) || id.isBlank()) {
             throw ApiException.serviceUnavailable("Could not start PayPal checkout");
         }
@@ -108,7 +110,7 @@ public class PaymentController {
     private static Map<String, Object> result(Order order) {
         return Map.of("ok", order.getPaymentStatus() == Order.PaymentStatus.paid,
                 "order_no", order.getOrderNo(), "payment_status", order.getPaymentStatus().name(),
-                "order_status", order.getOrderStatus().name(),
+                "order_status", order.getOrderStatus().name(), "requires_shipping", order.isRequiresShipping(),
                 "can_retry", order.getPaymentStatus() == Order.PaymentStatus.pending && !order.isStockReserved());
     }
 

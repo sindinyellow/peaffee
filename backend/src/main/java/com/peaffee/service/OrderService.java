@@ -14,7 +14,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 @Service
 public class OrderService {
@@ -40,13 +43,42 @@ public class OrderService {
     /** Create an order + items in one transaction. Stock is validated here but only deducted when payment starts. */
     @Transactional
     public Order createOrder(CreateOrderRequest req, Long userId) {
+        Order order = quote(req.items(), req.promoCode(), userId);
+        var customer = req.customer();
+        order.setCustomerEmail(customer.email().trim().toLowerCase(Locale.ROOT));
+        if (order.isRequiresShipping()) {
+            if (missing(customer.name()) || missing(customer.country()) || missing(customer.address())) {
+                throw ApiException.badRequest("A recipient and shipping address are required");
+            }
+            order.setCustomerName(customer.name().strip());
+            order.setCountry(customer.country().strip());
+            order.setShippingAddress(customer.address().strip());
+        }
+        orderRepository.save(order);
+        emailService.sendOrderConfirmationEmail(order, order.getItems());
+        return order;
+    }
+
+    private static boolean missing(String value) {
+        return value == null || value.isBlank();
+    }
+
+    /** Server-priced cart. Opening PayPal must not persist an order, email the buyer or reserve stock. */
+    Order quote(List<OrderItemRequest> lines, String promoCode, Long userId) {
         int subtotal = 0;
+        boolean requiresShipping = false;
+        Set<String> seen = new HashSet<>();
         List<OrderItem> items = new ArrayList<>();
-        for (OrderItemRequest itemReq : req.items()) {
+        for (OrderItemRequest itemReq : lines) {
+            if (!seen.add(itemReq.slug())) throw ApiException.badRequest("Duplicate cart item");
             Product product = productRepository.findBySlugAndStatus(itemReq.slug(), Product.ProductStatus.active)
                     .orElseThrow(() -> ApiException.badRequest("Unknown or unavailable product: " + itemReq.slug()));
             if (product.getStock() < itemReq.quantity()) {
                 throw ApiException.conflict("Not enough stock for " + product.getTitleEn());
+            }
+            requiresShipping |= product.isRequiresShipping();
+            if ((long) product.getPriceCents() * itemReq.quantity() > Integer.MAX_VALUE - subtotal) {
+                throw ApiException.badRequest("Order total is too high");
             }
             int lineTotal = product.getPriceCents() * itemReq.quantity();
             subtotal += lineTotal;
@@ -65,23 +97,21 @@ public class OrderService {
 
         int discountCents = 0;
         String appliedPromo = null;
-        if (req.promoCode() != null && !req.promoCode().isBlank()) {
-            discountCents = promoService.calculateDiscount(req.promoCode(), subtotal);
+        if (promoCode != null && !promoCode.isBlank()) {
+            discountCents = promoService.calculateDiscount(promoCode, subtotal);
             if (discountCents > 0) {
-                appliedPromo = req.promoCode().trim().toUpperCase();
+                appliedPromo = promoCode.trim().toUpperCase(Locale.ROOT);
             }
         }
         int discountedSubtotal = Math.max(0, subtotal - discountCents);
-        int shippingCents = computeShipping(discountedSubtotal);
+        int shippingCents = requiresShipping ? computeShipping(discountedSubtotal) : 0;
+        if (shippingCents > Integer.MAX_VALUE - discountedSubtotal) throw ApiException.badRequest("Order total is too high");
 
         Order order = new Order();
         order.setOrderNo(generateOrderNo());
         order.setUserId(userId);
-        order.setCustomerName(req.customer().name());
-        order.setCustomerEmail(req.customer().email().trim().toLowerCase());
-        order.setCountry(req.customer().country());
-        order.setShippingAddress(req.customer().address());
-        order.setPaymentMethod(req.paymentMethod());
+        order.setRequiresShipping(requiresShipping);
+        order.setPaymentMethod(Order.PaymentMethod.paypal);
         order.setPaymentStatus(Order.PaymentStatus.pending);
         order.setItemsSubtotalCents(subtotal);
         order.setDiscountCents(discountCents);
@@ -92,10 +122,6 @@ public class OrderService {
             item.setOrder(order);
             order.getItems().add(item);
         }
-        orderRepository.save(order);
-
-        // Fire-and-forget async email (order fields are set in memory; no DB read needed).
-        emailService.sendOrderConfirmationEmail(order, items);
         return order;
     }
 

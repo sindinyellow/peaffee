@@ -27,7 +27,7 @@
           </div>
 
           <!-- Free Shipping Progress Bar -->
-          <div class="drawer-shipping-bar">
+          <div v-if="requiresShipping" class="drawer-shipping-bar">
             <div class="shipping-bar-text">
               <span v-if="remainingForFreeShipping > 0">
                 {{ i18n.t('Add ', '再买 ') }}<strong>{{ money(remainingForFreeShipping) }}</strong>{{ i18n.t(' for Free Express Delivery', ' 即可享全球免运费直邮') }}
@@ -111,9 +111,10 @@
               <span>{{ i18n.t('Subtotal', '小计') }}</span>
               <strong>{{ money(subtotal) }}</strong>
             </div>
-            <p class="drawer-tax-note">
+            <p v-if="requiresShipping" class="drawer-tax-note">
               {{ i18n.t('Taxes and express shipping calculated at checkout.', '税费与运费将在结算步骤最终确认。') }}
             </p>
+            <p v-else class="drawer-tax-note">{{ i18n.t('No shipping required') }}</p>
 
             <button
               type="button"
@@ -166,6 +167,7 @@ function productBySlug(slug) {
 const titleOf = (p) => (p ? i18n.t(p.title_en, p.title_cn) : '');
 const money = (cents) => currencyStore.format(cents);
 
+const requiresShipping = computed(() => cart.entries.some(e => productBySlug(e.slug)?.requires_shipping !== false));
 const subtotal = computed(() =>
   cart.entries.reduce((sum, e) => sum + (productBySlug(e.slug)?.price_cents || 0) * e.quantity, 0)
 );

@@ -46,16 +46,19 @@ public class Order {
     @Column(name = "user_id")
     private Long userId;
 
-    @Column(name = "customer_name", nullable = false)
+    @Column(name = "customer_name")
     private String customerName;
 
     @Column(name = "customer_email", nullable = false)
     private String customerEmail;
 
-    @Column(name = "country", nullable = false)
+    @Column(name = "requires_shipping", nullable = false)
+    private boolean requiresShipping = true;
+
+    @Column(name = "country")
     private String country;
 
-    @Column(name = "shipping_address", nullable = false)
+    @Column(name = "shipping_address")
     private String shippingAddress;
 
     @Enumerated(EnumType.STRING)

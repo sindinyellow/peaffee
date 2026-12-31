@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import checkoutMessages from './checkoutMessages';
 
 export const LANGUAGES = [
   { code: 'en', label: 'EN', name: 'English' },
@@ -10,6 +11,7 @@ export const LANGUAGES = [
 ];
 
 const TRANSLATIONS = {
+  ...checkoutMessages,
   // Navigation & Core
   'Home': { cn: '首页', ja: 'ホーム', fr: 'Accueil', de: 'Startseite', es: 'Inicio' },
   'Shop': { cn: '产品系列', ja: 'ショップ', fr: 'Boutique', de: 'Shop', es: 'Tienda' },

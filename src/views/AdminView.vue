@@ -94,7 +94,7 @@
             <div v-if="stats.recent_orders.length" class="admin-recent">
               <div v-for="o in stats.recent_orders" :key="o.order_no" class="admin-recent-row" @click="openOrderFromDash(o.order_no)">
                 <strong>{{ o.order_no }}</strong>
-                <span class="admin-recent-cust">{{ o.customer_name }}<div class="admin-muted">{{ o.customer_email }}</div></span>
+                <span class="admin-recent-cust">{{ o.customer_name || '无需配送' }}<div class="admin-muted">{{ o.customer_email }}</div></span>
                 <span class="admin-recent-amt">{{ money(o.total_cents) }}</span>
                 <span class="admin-badge">{{ statusLabel(o.order_status) }}</span>
               </div>
@@ -152,7 +152,7 @@
           <tbody>
             <tr v-for="o in orders" :key="o.order_no" class="admin-row" @click="openOrder(o.order_no)">
               <td>{{ o.order_no }}</td>
-              <td>{{ o.customer_name }}</td>
+              <td>{{ o.customer_name || o.customer_email }}</td>
               <td>{{ money(o.total_cents) }}</td>
               <td>{{ methodLabel(o.payment_method) }} · {{ statusLabel(o.payment_status) }}</td>
               <td><span class="admin-badge">{{ statusLabel(o.order_status) }}</span></td>
@@ -163,14 +163,15 @@
           <button class="admin-btn admin-btn-ghost" @click="selectedOrder = null">← 返回</button>
           <h2 class="admin-title">{{ selectedOrder.order_no }}</h2>
           <div class="admin-meta">
-            <div><strong>客户</strong><br>{{ selectedOrder.customer_name }}<br>{{ selectedOrder.customer_email }}<br>{{ selectedOrder.country }}</div>
-            <div><strong>地址</strong><br>{{ selectedOrder.shipping_address }}</div>
+            <div><strong>联系邮箱</strong><br>{{ selectedOrder.customer_email }}</div>
+            <div v-if="selectedOrder.requires_shipping !== false"><strong>收件人和地址</strong><br>{{ selectedOrder.customer_name }}<br>{{ selectedOrder.shipping_address }}<br>{{ selectedOrder.country }}</div>
+            <div v-else><strong>配送</strong><br>无需配送</div>
             <div><strong>支付</strong><br>{{ methodLabel(selectedOrder.payment_method) }} · <span class="admin-badge">{{ statusLabel(selectedOrder.payment_status) }}</span></div>
             <div><strong>订单</strong><br><span class="admin-badge">{{ statusLabel(selectedOrder.order_status) }}</span><br>{{ fmtDate(selectedOrder.placed_at) }}</div>
           </div>
           <div class="admin-actions">
-            <button v-if="selectedOrder.order_status==='confirmed'" class="admin-btn" @click="setStatus(selectedOrder.order_no,'shipped')">标记发货</button>
-            <button v-if="selectedOrder.order_status==='shipped'" class="admin-btn" @click="setStatus(selectedOrder.order_no,'completed')">标记完成</button>
+            <button v-if="selectedOrder.order_status==='confirmed' && selectedOrder.requires_shipping !== false" class="admin-btn" @click="setStatus(selectedOrder.order_no,'shipped')">标记发货</button>
+            <button v-if="selectedOrder.order_status==='shipped' || (selectedOrder.requires_shipping === false && selectedOrder.order_status==='confirmed' && selectedOrder.payment_status==='paid')" class="admin-btn" @click="setStatus(selectedOrder.order_no,'completed')">标记完成</button>
             <button v-if="selectedOrder.payment_status==='paid'" class="admin-btn admin-btn-danger" :disabled="refunding" @click="refund(selectedOrder)">{{ refunding ? '退款中…' : '退款' }}</button>
             <button v-if="!['completed','cancelled'].includes(selectedOrder.order_status)" class="admin-btn admin-btn-danger" @click="setStatus(selectedOrder.order_no,'cancelled')">取消</button>
           </div>

@@ -53,6 +53,7 @@ public class OrderController {
         resp.put("discount_cents", order.getDiscountCents());
         resp.put("promo_code", order.getPromoCode());
         resp.put("shipping_cents", order.getShippingCents());
+        resp.put("requires_shipping", order.isRequiresShipping());
         resp.put("total_cents", order.getTotalCents());
         boolean configured = paypal.clientId() != null && !paypal.clientId().isBlank();
         resp.put("paypal_client_id", configured ? paypal.clientId() : null);

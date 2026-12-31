@@ -18,7 +18,7 @@
         <!-- Cart Items & Summary -->
         <div v-else>
           <!-- Free Shipping Progress Bar -->
-          <div class="free-shipping-card">
+          <div v-if="requiresShipping" class="free-shipping-card">
             <div class="free-shipping-header">
               <span>
                 <template v-if="remainingForFreeShipping > 0">
@@ -56,7 +56,8 @@
               <span>{{ i18n.t('Subtotal', '小计') }}</span>
               <strong>{{ money(subtotal) }}</strong>
             </div>
-            <p class="bag-note">{{ i18n.t('Shipping and taxes are confirmed before your order is placed.', '配送与税费会在下单前确认。') }}</p>
+            <p v-if="requiresShipping" class="bag-note">{{ i18n.t('Shipping and taxes are confirmed before your order is placed.', '配送与税费会在下单前确认。') }}</p>
+            <p v-else class="bag-note">{{ i18n.t('No shipping required') }}</p>
             <router-link to="/checkout" class="shop-button shop-button-dark shop-button-full">{{ i18n.t('Checkout', '去结算') }}</router-link>
           </div>
         </div>
@@ -93,6 +94,7 @@ function productBySlug(slug) {
 const titleOf = (p) => (p ? i18n.t(p.title_en, p.title_cn) : '');
 const money = (cents) => currencyStore.format(cents);
 
+const requiresShipping = computed(() => cart.entries.some(e => productBySlug(e.slug)?.requires_shipping !== false));
 const subtotal = computed(() =>
   cart.entries.reduce((sum, e) => sum + (productBySlug(e.slug)?.price_cents || 0) * e.quantity, 0)
 );

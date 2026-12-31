@@ -80,14 +80,16 @@ public class AdminOrderController {
 
         switch (target) {
             case shipped -> {
+                if (!order.isRequiresShipping()) throw ApiException.badRequest("This order does not require shipping");
                 if (order.getOrderStatus() != Order.OrderStatus.confirmed) {
                     throw ApiException.badRequest("Can only ship a confirmed order");
                 }
                 order.setShippedAt(Instant.now());
             }
             case completed -> {
-                if (order.getOrderStatus() != Order.OrderStatus.shipped) {
-                    throw ApiException.badRequest("Can only complete a shipped order");
+                if (order.isRequiresShipping() ? order.getOrderStatus() != Order.OrderStatus.shipped
+                        : order.getOrderStatus() != Order.OrderStatus.confirmed || order.getPaymentStatus() != Order.PaymentStatus.paid) {
+                    throw ApiException.badRequest("Order is not ready for completion");
                 }
             }
             case cancelled -> {
