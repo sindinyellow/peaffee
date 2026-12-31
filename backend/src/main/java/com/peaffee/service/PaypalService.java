@@ -73,7 +73,18 @@ public class PaypalService {
         return restClient.post()
                 .uri("/v2/checkout/orders/{id}/capture", paypalOrderId)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + getAccessToken())
+                .header("Prefer", "return=representation")
+                .header("PayPal-Request-Id", "capture-" + paypalOrderId)
                 .contentType(MediaType.APPLICATION_JSON)
+                .retrieve()
+                .body(Map.class);
+    }
+
+    /** Read the original order, including its captures. Never POST again to resolve an uncertain result. */
+    public Map<String, Object> getOrder(String paypalOrderId) {
+        return restClient.get()
+                .uri("/v2/checkout/orders/{id}", paypalOrderId)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + getAccessToken())
                 .retrieve()
                 .body(Map.class);
     }

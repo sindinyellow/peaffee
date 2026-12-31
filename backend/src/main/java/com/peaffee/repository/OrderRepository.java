@@ -16,6 +16,8 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     Optional<Order> findByOrderNo(String orderNo);
 
+    Optional<Order> findByPaypalOrderId(String paypalOrderId);
+
     Optional<Order> findByCustomerEmailAndOrderNo(String customerEmail, String orderNo);
 
     Optional<Order> findByOrderNoAndUserId(String orderNo, Long userId);

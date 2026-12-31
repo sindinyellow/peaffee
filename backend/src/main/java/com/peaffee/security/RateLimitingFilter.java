@@ -40,6 +40,9 @@ public class RateLimitingFilter extends OncePerRequestFilter {
         if ("/api/orders".equals(uri)) {
             return new LimitRule(10, 60_000L);
         }
+        if ("/api/payments/paypal/status".equals(uri) || "/api/payments/paypal/capture".equals(uri)) {
+            return new LimitRule(30, 60_000L);
+        }
         if ("/api/inquiries".equals(uri)) {
             return new LimitRule(5, 60_000L);
         }

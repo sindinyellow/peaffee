@@ -31,22 +31,45 @@ public class PaymentService {
         this.emailService = emailService;
     }
 
-    /**
-     * Deduct stock for an order right before charging the customer, so nobody pays for an item
-     * that is gone. Idempotent; throws (and changes nothing) when any item is short.
-     */
+    /** Don't let a late create-order response overwrite a payment that is being confirmed. */
     @Transactional
-    public void reserveStock(String orderNo) {
-        Order order = orderRepository.findByOrderNoForUpdate(orderNo)
-                .orElseThrow(() -> ApiException.notFound("Order not found"));
+    public void bindPaypalOrder(String orderNo, String previousId, String paypalOrderId) {
+        Order order = lockedOrder(orderNo);
+        if (order.getPaymentStatus() != Order.PaymentStatus.pending || order.isStockReserved()
+                || !Objects.equals(previousId, order.getPaypalOrderId())) {
+            throw ApiException.conflict("Payment has already started");
+        }
+        order.setPaypalOrderId(paypalOrderId);
+    }
+
+    /** Only the caller that creates the reservation may send the capture request. */
+    @Transactional
+    public boolean reserveStock(String orderNo, String paypalOrderId) {
+        Order order = lockedOrder(orderNo);
+        requirePaypalOrder(order, paypalOrderId);
+        if (order.getPaymentStatus() == Order.PaymentStatus.paid) {
+            return false;
+        }
         if (order.getPaymentStatus() != Order.PaymentStatus.pending) {
             throw ApiException.badRequest("Order is not payable");
         }
         if (order.isStockReserved()) {
-            return;
+            return false;
         }
         deductStock(orderItemRepository.findByOrderId(order.getId()));
         orderRepository.setStockReserved(order.getId(), true);
+        return true;
+    }
+
+    private Order lockedOrder(String orderNo) {
+        return orderRepository.findByOrderNoForUpdate(orderNo)
+                .orElseThrow(() -> ApiException.notFound("Order not found"));
+    }
+
+    private static void requirePaypalOrder(Order order, String paypalOrderId) {
+        if (paypalOrderId == null || !paypalOrderId.equals(order.getPaypalOrderId())) {
+            throw ApiException.conflict("PayPal order id does not match");
+        }
     }
 
     /** Record a refund that has already been issued. Idempotent; stock is not returned automatically. */
@@ -61,8 +84,13 @@ public class PaymentService {
     /** Give reserved stock back once it is certain the order was not paid. No-op otherwise. */
     @Transactional
     public void releaseStock(String orderNo) {
-        Order order = orderRepository.findByOrderNoForUpdate(orderNo)
-                .orElseThrow(() -> ApiException.notFound("Order not found"));
+        releaseStock(orderNo, null);
+    }
+
+    @Transactional
+    public void releaseStock(String orderNo, String paypalOrderId) {
+        Order order = lockedOrder(orderNo);
+        if (paypalOrderId != null) requirePaypalOrder(order, paypalOrderId);
         if (!order.isStockReserved()) {
             return;
         }
@@ -100,12 +128,15 @@ public class PaymentService {
      */
     @Transactional
     public Order finalizeOrderPayment(String orderNo, String paypalOrderId, String paypalCaptureId) {
-        Order order = orderRepository.findByOrderNoForUpdate(orderNo)
-                .orElseThrow(() -> ApiException.notFound("Order not found"));
+        Order order = lockedOrder(orderNo);
+        if (paypalOrderId != null) requirePaypalOrder(order, paypalOrderId);
         // A late or redelivered webhook must not turn a refunded order back into a paid one.
         if (order.getPaymentStatus() == Order.PaymentStatus.paid
                 || order.getPaymentStatus() == Order.PaymentStatus.refunded) {
             return order;
+        }
+        if (order.getPaymentStatus() != Order.PaymentStatus.pending) {
+            throw ApiException.conflict("Order is no longer payable");
         }
 
         List<OrderItem> items = orderItemRepository.findByOrderId(order.getId());
@@ -118,7 +149,6 @@ public class PaymentService {
         order.setPaymentStatus(Order.PaymentStatus.paid);
         order.setOrderStatus(Order.OrderStatus.confirmed);
         order.setPaidAt(Instant.now());
-        if (paypalOrderId != null) order.setPaypalOrderId(paypalOrderId);
         if (paypalCaptureId != null) order.setPaypalCaptureId(paypalCaptureId);
         orderRepository.save(order);
 

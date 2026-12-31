@@ -15,9 +15,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.ResourceAccessException;
 
@@ -27,6 +30,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -35,9 +39,13 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /** Needs a throwaway PostgreSQL database: TEST_DATABASE_URL=postgres://user:pass@host:port/db */
 @EnabledIfEnvironmentVariable(named = "TEST_DATABASE_URL", matches = ".+")
+@AutoConfigureMockMvc
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK, properties = {
         "DATABASE_URL=${TEST_DATABASE_URL}",
         "JWT_SECRET=test-only-secret-test-only-secret-0123456789",
@@ -45,6 +53,7 @@ import static org.mockito.Mockito.when;
 class StockReservationIT {
 
     @MockitoBean PaypalService paypal;
+    @Autowired MockMvc mvc;
     @Autowired PaymentController controller;
     @Autowired AdminOrderController admin;
     @Autowired PaymentService payments;
@@ -58,6 +67,29 @@ class StockReservationIT {
         product = products.findAll().get(0);
         product.setStock(1);
         products.save(product);
+    }
+
+    @Test
+    void guestCheckoutCanOnlyConfirmItsOwnPaymentOverHttp() throws Exception {
+        Order o = order();
+        String id = o.getPaypalOrderId();
+        String body = """
+                {"order_no":"%s","paypal_order_id":"%s"}
+                """.formatted(o.getOrderNo(), id);
+        when(paypal.capture(id)).thenReturn(Map.of("id", id, "status", "COMPLETED"));
+        when(paypal.getOrder(id)).thenReturn(result(id, "PENDING")).thenReturn(result(id, "COMPLETED"));
+        mvc.perform(post("/api/payments/paypal/capture").contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isServiceUnavailable());
+        mvc.perform(post("/api/payments/paypal/status").contentType(MediaType.APPLICATION_JSON)
+                        .content(body.replace(id, "OTHER")))
+                .andExpect(status().isBadRequest());
+        mvc.perform(post("/api/payments/paypal/status").contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.ok").value(true))
+                .andExpect(jsonPath("$.payment_status").value("paid"))
+                .andExpect(jsonPath("$.order_no").value(o.getOrderNo()));
+        verify(paypal).capture(id);
+        assertThat(reload(o).getPaypalCaptureId()).isEqualTo("CAP-" + id);
+        assertThat(stock()).isZero();
     }
 
     @Test
@@ -92,6 +124,53 @@ class StockReservationIT {
     }
 
     @Test
+    void repeatedApprovalAndConcurrentWebhookCannotChargeOrDeductTwice() throws Exception {
+        Order o = order();
+        String id = o.getPaypalOrderId();
+        CountDownLatch started = new CountDownLatch(1);
+        CountDownLatch finish = new CountDownLatch(1);
+        when(paypal.capture(id)).thenAnswer(i -> {
+            started.countDown();
+            assertThat(finish.await(10, TimeUnit.SECONDS)).isTrue();
+            return result(id, "COMPLETED");
+        });
+        when(paypal.getOrder(id)).thenReturn(Map.of("id", id, "status", "APPROVED"));
+        try (var pool = new AutoPool(1)) {
+            var first = pool.executor.submit(() -> capture(o));
+            assertThat(started.await(10, TimeUnit.SECONDS)).isTrue();
+            assertThatThrownBy(() -> capture(o)).hasMessageContaining("being confirmed");
+            assertThatThrownBy(() -> payments.bindPaypalOrder(o.getOrderNo(), id, "OTHER"))
+                    .hasMessageContaining("already started");
+            payments.finalizeOrderPayment(o.getOrderNo(), id, "CAP-" + id);
+            finish.countDown();
+            first.get(10, TimeUnit.SECONDS);
+        }
+        capture(o);
+        verify(paypal).capture(id);
+        verify(paypal).getOrder(id);
+        assertThat(stock()).isZero();
+        assertThat(reload(o).getPaymentStatus()).isEqualTo(Order.PaymentStatus.paid);
+        assertThat(reload(o).isStockReserved()).isFalse();
+    }
+
+    @Test
+    void interruptedPaymentRecoversByStatusWithoutRecharging() {
+        Order o = order();
+        String id = o.getPaypalOrderId();
+        when(paypal.capture(id)).thenReturn(Map.of("id", id, "status", "COMPLETED"));
+        when(paypal.getOrder(id)).thenThrow(new ResourceAccessException("timeout")).thenReturn(result(id, "COMPLETED"));
+        assertThatThrownBy(() -> capture(o)).hasMessageContaining("being confirmed");
+        assertThat(reload(o).isStockReserved()).isTrue();
+        var req = new CaptureRequest(o.getOrderNo(), id);
+        assertThat(controller.status(req)).containsEntry("payment_status", "paid");
+        assertThat(controller.status(req)).containsEntry("ok", true);
+        verify(paypal).capture(id);
+        assertThat(reload(o).getPaypalCaptureId()).isEqualTo("CAP-" + id);
+        assertThat(reload(o).isStockReserved()).isFalse();
+        assertThat(stock()).isZero();
+    }
+
+    @Test
     void declinedPaymentReturnsStockAndCanBeRetried() {
         Order o = order();
         when(paypal.capture(o.getPaypalOrderId())).thenThrow(clientError("INSTRUMENT_DECLINED"))
@@ -121,7 +200,7 @@ class StockReservationIT {
     void unknownOutcomeKeepsStockUntilAdminCancels() {
         Order o = order();
         when(paypal.capture(o.getPaypalOrderId())).thenThrow(new ResourceAccessException("timeout"));
-        assertThatThrownBy(() -> capture(o)).isInstanceOf(ResourceAccessException.class);
+        assertThatThrownBy(() -> capture(o)).isInstanceOf(ApiException.class).hasMessageContaining("being confirmed");
         assertThat(stock()).isZero();
         admin.patchStatus(o.getOrderNo(), new AdminOrderController.StatusRequest(Order.OrderStatus.cancelled));
         assertThat(stock()).isEqualTo(1);
@@ -161,7 +240,7 @@ class StockReservationIT {
     @Test
     void staleOrderSaveDoesNotLoseReservation() {
         Order stale = order();
-        payments.reserveStock(stale.getOrderNo());
+        payments.reserveStock(stale.getOrderNo(), stale.getPaypalOrderId());
         orders.save(stale);
         assertThat(reload(stale).isStockReserved()).isTrue();
     }
@@ -204,7 +283,7 @@ class StockReservationIT {
     }
 
     private static Map<String, Object> result(String paypalId, String captureStatus) {
-        return Map.of("status", "COMPLETED", "purchase_units", List.of(Map.of("payments", Map.of("captures",
+        return Map.of("id", paypalId, "status", "COMPLETED", "purchase_units", List.of(Map.of("payments", Map.of("captures",
                 List.of(Map.of("id", "CAP-" + paypalId, "status", captureStatus,
                         "amount", Map.of("currency_code", "USD", "value", "10.00")))))));
     }

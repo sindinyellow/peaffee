@@ -52,6 +52,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST,
                                 "/api/payments/paypal/create-order",
                                 "/api/payments/paypal/capture",
+                                "/api/payments/paypal/status",
                                 "/api/payments/paypal/webhook").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("admin")
                         .anyRequest().authenticated())

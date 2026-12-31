@@ -2,6 +2,7 @@ package com.peaffee.service;
 
 import com.peaffee.config.PaypalProperties;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
@@ -11,6 +12,8 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.content;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.header;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.jsonPath;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
@@ -30,6 +33,30 @@ class PaypalServiceTest {
     @Test
     void rejectsFailedVerification() {
         assertThat(verify("FAILURE")).isFalse();
+    }
+
+    @Test
+    void requestsFullCaptureWithStableIdAndQueriesUsingGet() {
+        RestClient.Builder builder = RestClient.builder().baseUrl(BASE);
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        server.expect(requestTo(BASE + "/v1/oauth2/token"))
+                .andRespond(withSuccess("{\"access_token\":\"t\",\"expires_in\":3600}", MediaType.APPLICATION_JSON));
+        server.expect(requestTo(BASE + "/v2/checkout/orders/PP1/capture"))
+                .andExpect(method(HttpMethod.POST))
+                .andExpect(header("Authorization", "Bearer t"))
+                .andExpect(header("Prefer", "return=representation"))
+                .andExpect(header("PayPal-Request-Id", "capture-PP1"))
+                .andRespond(withSuccess("{\"id\":\"PP1\",\"status\":\"COMPLETED\"}", MediaType.APPLICATION_JSON));
+        server.expect(requestTo(BASE + "/v2/checkout/orders/PP1"))
+                .andExpect(method(HttpMethod.GET))
+                .andExpect(header("Authorization", "Bearer t"))
+                .andRespond(withSuccess("{\"id\":\"PP1\",\"purchase_units\":[]}", MediaType.APPLICATION_JSON));
+
+        PaypalService service = new PaypalService(builder.build(),
+                new PaypalProperties("sandbox", "id", "secret", "HOOK"));
+        assertThat(service.capture("PP1")).containsEntry("status", "COMPLETED");
+        assertThat(service.getOrder("PP1")).containsKey("purchase_units");
+        server.verify();
     }
 
     @Test

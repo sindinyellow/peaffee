@@ -154,6 +154,20 @@ const TRANSLATIONS = {
   'Place order': { cn: '提交订单', ja: '注文を確定する', fr: 'Passer la commande', de: 'Bestellung aufgeben', es: 'Realizar pedido' },
   'Placing order…': { cn: '正在提交订单…', ja: '注文を処理中…', fr: 'Commande en cours…', de: 'Bestellung wird verarbeitet…', es: 'Procesando pedido…' },
   'Payment': { cn: '支付', ja: 'お支払い', fr: 'Paiement', de: 'Zahlung', es: 'Pago' },
+  'Confirming your payment': { cn: '正在确认付款', ja: 'お支払いを確認中です', fr: 'Confirmation du paiement en cours', de: 'Zahlung wird geprüft', es: 'Confirmando tu pago' },
+  'Please do not pay again. We’ll email you when payment is confirmed.': {
+    cn: '请勿重复付款。确认收款后，我们会发送邮件通知你。',
+    ja: '再度お支払いにならないでください。確認が取れ次第、メールでお知らせします。',
+    fr: 'Ne payez pas une deuxième fois. Vous recevrez un e-mail dès que le paiement sera confirmé.',
+    de: 'Bitte zahle nicht erneut. Wir bestätigen dir die Zahlung per E-Mail.',
+    es: 'No vuelvas a pagar. Te enviaremos un correo cuando se confirme el pago.'
+  },
+  'Checking…': { cn: '正在查询…', ja: '確認中…', fr: 'Vérification…', de: 'Wird geprüft…', es: 'Comprobando…' },
+  'Check payment status': { cn: '查询付款状态', ja: 'お支払い状況を確認', fr: 'Vérifier le paiement', de: 'Zahlungsstatus prüfen', es: 'Consultar el pago' },
+  'Look up your order': { cn: '查询订单', ja: '注文を確認', fr: 'Consulter la commande', de: 'Bestellung ansehen', es: 'Consultar tu pedido' },
+  'Payment was not completed. Please try again.': { cn: '未完成付款，请重试。', ja: 'お支払いが完了しませんでした。もう一度お試しください。', fr: 'Le paiement a échoué. Veuillez réessayer.', de: 'Zahlung nicht abgeschlossen. Bitte erneut versuchen.', es: 'El pago no se completó. Vuelve a intentarlo.' },
+  'This order is closed.': { cn: '此订单已关闭。', ja: 'この注文は終了しました。', fr: 'Cette commande est clôturée.', de: 'Diese Bestellung ist abgeschlossen.', es: 'Este pedido está cerrado.' },
+  'Payment successful. We are preparing your order.': { cn: '支付成功，我们正在为你准备包裹。', ja: 'お支払いが完了しました。発送準備中です。', fr: 'Paiement confirmé. Nous préparons votre commande.', de: 'Zahlung erfolgreich. Wir bereiten deine Bestellung vor.', es: 'Pago confirmado. Estamos preparando tu pedido.' },
   'Order number': { cn: '订单号', ja: '注文番号', fr: 'Numéro de commande', de: 'Bestellnummer', es: 'Número de pedido' },
   'Thank you.': { cn: '谢谢你。', ja: 'ご注文ありがとうございます。', fr: 'Merci.', de: 'Vielen Dank.', es: 'Gracias.' },
 

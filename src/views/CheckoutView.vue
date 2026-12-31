@@ -5,13 +5,23 @@
     <main>
       <div class="shop-container" style="max-width:620px;margin:40px auto;padding:0 20px">
         <!-- Unconfigured-payment notice -->
-        <div v-if="!paypalConfigured && !order" class="checkout-error" style="margin-bottom:16px">
+        <div v-if="!paypalConfigured && !order && !pendingPayment" class="checkout-error" style="margin-bottom:16px">
           {{ i18n.t('Online payment is being set up. You can still place an order and we will confirm it by email.',
                     '在线支付正在配置中。你仍可下单，我们会通过邮件与你确认。') }}
         </div>
 
+        <div v-if="pendingPayment" class="checkout-success payment-pending" aria-live="polite">
+          <h3>{{ i18n.t('Confirming your payment', '正在确认付款') }}</h3>
+          <p class="success-order-no">{{ i18n.t('Order number', '订单号') }}: {{ pendingPayment.order_no }}</p>
+          <p>{{ i18n.t('Please do not pay again. We’ll email you when payment is confirmed.', '请勿重复付款。确认收款后，我们会发送邮件通知你。') }}</p>
+          <button type="button" class="shop-button shop-button-dark shop-button-full" :disabled="checking" @click="checkPayment()">
+            {{ checking ? i18n.t('Checking…', '正在查询…') : i18n.t('Check payment status', '查询付款状态') }}
+          </button>
+          <p class="spam-note"><RouterLink to="/account">{{ i18n.t('Look up your order', '查询订单') }}</RouterLink></p>
+        </div>
+
         <!-- Order form -->
-        <div v-if="!order && !success">
+        <div v-if="!order && !success && !pendingPayment">
           <span class="shop-eyebrow">{{ i18n.t('Order details', '订单信息') }}</span>
           <h1 style="font-family:var(--font-serif);font-size:40px;font-weight:400;margin:8px 0 20px">
             {{ i18n.t('Complete your ritual.', '完成你的护理仪式。') }}
@@ -95,7 +105,7 @@
         </div>
 
         <!-- Payment step -->
-        <div v-else-if="order && !success">
+        <div v-else-if="order && !success" v-show="!pendingPayment">
           <span class="shop-eyebrow">{{ i18n.t('Payment', '支付') }}</span>
           <h1 style="font-family:var(--font-serif);font-size:34px;font-weight:400;margin:8px 0 16px">
             {{ i18n.t('Complete your payment.', '完成付款。') }}
@@ -119,7 +129,7 @@
         </div>
 
         <!-- Success -->
-        <div v-else class="checkout-success">
+        <div v-else-if="success" class="checkout-success">
           <h3>{{ i18n.t('Thank you.', '谢谢你。') }}</h3>
           <p class="success-order-no">{{ i18n.t('Order number', '订单号') }}: {{ order?.order_no }}</p>
           <p>{{ successMessage }}</p>
@@ -133,7 +143,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, nextTick, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, nextTick, watch } from 'vue';
 import SiteHeader from '../components/site/SiteHeader.vue';
 import SiteFooter from '../components/site/SiteFooter.vue';
 import { useCartStore } from '../stores/cart';
@@ -207,18 +217,31 @@ const error = ref('');
 const placing = ref(false);
 const paypalError = ref('');
 const paypalConfigured = ref(true);
+const pendingPayment = ref(null);
+const checking = ref(false);
+const pendingKey = 'peaffee-paypal-pending';
+const checkDelays = [2000, 4000, 8000];
+let checkoutItems;
+let checkTimer;
+let disposed = false;
+
+onUnmounted(() => {
+  disposed = true;
+  clearTimeout(checkTimer);
+});
 
 // Each step replaces the previous one in place, so bring its heading back into view.
-watch([order, success], () => window.scrollTo({ top: 0, behavior: 'instant' }), { flush: 'post' });
+watch([order, success, pendingPayment], () => window.scrollTo({ top: 0, behavior: 'instant' }), { flush: 'post' });
 
 async function placeOrder() {
   error.value = '';
   placing.value = true;
+  checkoutItems = cart.entries;
   try {
     const data = await api.post('/orders', {
       payment_method: 'paypal',
       customer: { ...form.value },
-      items: cart.entries,
+      items: checkoutItems,
       promo_code: appliedPromo.value || undefined,
     });
     order.value = data;
@@ -253,12 +276,9 @@ function renderButtons(orderData) {
         const res = await api.post('/payments/paypal/create-order', { order_id: orderData.id });
         return res.paypal_order_id;
       },
-      onApprove: async (data) => {
-        await api.post('/payments/paypal/capture', { order_no: orderData.order_no, paypal_order_id: data.orderID });
-        finishSuccess(orderData, i18n.t('Payment successful. We are preparing your order.', '支付成功，我们正在为你准备包裹。'));
-      },
+      onApprove: (data) => confirmPayment(orderData.order_no, data.orderID),
       onError: (err) => {
-        paypalError.value = err?.message || 'PayPal payment failed';
+        if (!pendingPayment.value) paypalError.value = err?.message || 'PayPal payment failed';
       },
     }).render('#paypal-button-container');
   } catch (e) {
@@ -266,13 +286,82 @@ function renderButtons(orderData) {
   }
 }
 
+// Only onApprove may capture. Refreshes, manual checks and automatic retries only query the same payment.
+async function confirmPayment(orderNo, paypalOrderId) {
+  if (pendingPayment.value || success.value || disposed) return;
+  paypalError.value = '';
+  const request = { order_no: orderNo, paypal_order_id: paypalOrderId };
+  pendingPayment.value = request;
+  try {
+    sessionStorage.setItem(pendingKey, JSON.stringify({ request, items: checkoutItems }));
+  } catch { /* Storage may be disabled. Keep checking in this tab. */ }
+  checking.value = true;
+  try {
+    const result = await api.post('/payments/paypal/capture', request, { timeout: 45000 });
+    if (applyConfirmation(result)) return;
+  } catch {
+    // A lost response is not proof of a failed charge. Check our server before showing a retry.
+  }
+  scheduleCheck(0);
+}
+
+function scheduleCheck(attempt) {
+  if (disposed) return;
+  if (attempt >= checkDelays.length) {
+    checking.value = false;
+    return;
+  }
+  checkTimer = setTimeout(() => checkPayment(attempt + 1), checkDelays[attempt]);
+}
+
+async function checkPayment(attempt = checkDelays.length) {
+  if (!pendingPayment.value || disposed) return;
+  checking.value = true;
+  try {
+    const result = await api.post('/payments/paypal/status', pendingPayment.value, { timeout: 20000 });
+    if (applyConfirmation(result)) return;
+  } catch { /* Keep the payment pending until the server confirms the outcome. */ }
+  scheduleCheck(attempt);
+}
+
+function applyConfirmation(result) {
+  if (disposed || result?.order_no !== pendingPayment.value?.order_no) return false;
+  const paid = result.payment_status === 'paid' && result.ok === true;
+  const closed = ['refunded', 'cancelled'].includes(result.payment_status);
+  if (!paid && !closed && !(result.payment_status === 'pending' && result.can_retry === true)) return false;
+
+  pendingPayment.value = null;
+  checking.value = false;
+  try { sessionStorage.removeItem(pendingKey); } catch { /* No session storage. */ }
+  if (paid) {
+    finishSuccess(order.value || result, i18n.t('Payment successful. We are preparing your order.', '支付成功，我们正在为你准备包裹。'));
+  } else {
+    if (closed) order.value = null;
+    const message = closed ? i18n.t('This order is closed.', '此订单已关闭。')
+      : i18n.t('Payment was not completed. Please try again.', '未完成付款，请重试。');
+    if (order.value) paypalError.value = message;
+    else error.value = message;
+  }
+  return true;
+}
+
 function finishSuccess(orderData, message) {
-  cart.clear();
+  order.value = orderData;
+  // A delayed confirmation must not empty a new or changed shopping bag.
+  if (JSON.stringify(cart.entries) === JSON.stringify(checkoutItems)) cart.clear();
   success.value = true;
   successMessage.value = message;
 }
 
 onMounted(async () => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(pendingKey));
+    if (saved?.request?.order_no && saved.request.paypal_order_id) {
+      pendingPayment.value = saved.request;
+      checkoutItems = saved.items;
+      checkPayment(0);
+    }
+  } catch { /* No saved payment. */ }
   productStore.fetchProducts();
   try {
     const config = await api.get('/config');
@@ -288,6 +377,16 @@ onMounted(async () => {
 #paypal-button-container {
   position: relative;
   z-index: 0;
+}
+.payment-pending .shop-button {
+  margin-top: 20px;
+}
+.payment-pending .shop-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+.payment-pending a {
+  text-decoration: underline;
 }
 .promo-input-row {
   display: flex;

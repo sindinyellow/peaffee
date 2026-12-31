@@ -20,19 +20,25 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClientException;
 
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.Enumeration;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/payments")
 public class PaymentController {
 
     private static final Logger log = LoggerFactory.getLogger(PaymentController.class);
+    private static final String CONFIRMING = "Your payment is being confirmed. Please do not pay again.";
+    private static final Set<String> DECLINED = Set.of("DECLINED", "DENIED", "FAILED");
 
     private final PaypalService paypalService;
     private final PaymentService paymentService;
@@ -56,80 +62,122 @@ public class PaymentController {
     public Map<String, Object> createPayPalOrder(@Valid @RequestBody CreateOrderReq req) {
         Order order = orderRepository.findById(req.orderId())
                 .orElseThrow(() -> ApiException.notFound("Order not found"));
-        if (order.getPaymentStatus() != Order.PaymentStatus.pending) {
+        if (order.getPaymentStatus() != Order.PaymentStatus.pending || order.isStockReserved()) {
             throw ApiException.badRequest("Order is not payable");
         }
         Map<String, Object> created = paypalService.createOrder(order.getOrderNo(), order.getTotalCents(), order.getCurrency());
-        order.setPaypalOrderId((String) created.get("id"));
-        orderRepository.save(order);
-        return Map.of("paypal_order_id", created.get("id"));
+        if (created == null || !(created.get("id") instanceof String id) || id.isBlank()) {
+            throw ApiException.serviceUnavailable("Could not start PayPal checkout");
+        }
+        paymentService.bindPaypalOrder(order.getOrderNo(), order.getPaypalOrderId(), id);
+        return Map.of("paypal_order_id", id);
     }
 
     @PostMapping("/paypal/capture")
     public Map<String, Object> capture(@Valid @RequestBody CaptureRequest req) {
-        Order order = orderRepository.findByOrderNo(req.orderNo().toUpperCase())
-                .orElseThrow(() -> ApiException.notFound("Order not found"));
-        if (order.getPaypalOrderId() == null || !order.getPaypalOrderId().equals(req.paypalOrderId())) {
-            throw ApiException.badRequest("PayPal order id does not match");
+        Order order = matchingOrder(req);
+        if (order.getPaymentStatus() == Order.PaymentStatus.paid) return result(order);
+        // No database lock is held across PayPal calls. A repeated approval only checks the first attempt.
+        Order checked = null;
+        if (paymentService.reserveStock(order.getOrderNo(), order.getPaypalOrderId())) {
+            checked = applyCapture(order, tryCapture(order));
         }
-
-        // Hold the stock first: a sold-out order fails here, before any money moves.
-        paymentService.reserveStock(order.getOrderNo());
-        Map<String, Object> data = captureOrRelease(order.getOrderNo(), req.paypalOrderId());
-        @SuppressWarnings("unchecked")
-        var purchaseUnits = (java.util.List<Map<String, Object>>) data.get("purchase_units");
-        Map<String, Object> purchaseUnit = purchaseUnits == null || purchaseUnits.isEmpty() ? Map.of() : purchaseUnits.get(0);
-        // PayPal shape: purchase_units[0].payments.captures[0]
-        @SuppressWarnings("unchecked")
-        Map<String, Object> payments = (Map<String, Object>) purchaseUnit.get("payments");
-        @SuppressWarnings("unchecked")
-        var captures = payments == null ? null : (java.util.List<Map<String, Object>>) payments.get("captures");
-        Map<String, Object> captureObj = captures == null || captures.isEmpty() ? Map.of() : captures.get(0);
-
-        // The order can be COMPLETED while the capture itself is still PENDING (e.g. under review);
-        // in that case the webhook finalizes the order once the money arrives.
-        if (!"COMPLETED".equals(data.get("status")) || !"COMPLETED".equals(captureObj.get("status"))) {
-            Object status = captureObj.getOrDefault("status", data.get("status"));
-            if ("DECLINED".equals(status) || "FAILED".equals(status)) {
-                paymentService.releaseStock(order.getOrderNo());
-            }
-            throw ApiException.badRequest("Payment was not completed (" + status + ")");
+        if (checked == null) checked = checkStatus(req);
+        // Older checkout clients interpret any 2xx capture response as paid.
+        if (checked.getPaymentStatus() != Order.PaymentStatus.paid) {
+            throw ApiException.serviceUnavailable(CONFIRMING);
         }
-        if (!isFullPayment(order, captureObj.get("amount"))) {
-            throw ApiException.badRequest("Payment amount does not match order total");
-        }
-
-        Order finalized = paymentService.finalizeOrderPayment(
-                order.getOrderNo(), order.getPaypalOrderId(), (String) captureObj.get("id"));
-        Map<String, Object> resp = new HashMap<>();
-        resp.put("ok", true);
-        resp.put("order_no", order.getOrderNo());
-        resp.put("payment_status", finalized.getPaymentStatus().name());
-        resp.put("order_status", finalized.getOrderStatus().name());
-        return resp;
+        return result(checked);
     }
 
-    /**
-     * Capture, returning the stock only when PayPal definitely refused. On timeouts / 5xx the money may
-     * have been taken, so the stock stays reserved until a retry, the webhook or an admin cancel settles it.
-     */
-    private Map<String, Object> captureOrRelease(String orderNo, String paypalOrderId) {
-        try {
-            return paypalService.capture(paypalOrderId);
-        } catch (HttpClientErrorException e) {
-            if (e.getResponseBodyAsString().contains("ORDER_ALREADY_CAPTURED")) {
-                throw ApiException.conflict("Payment already received and is being confirmed");
-            }
-            log.warn("PayPal refused capture for {}: {}", orderNo, e.getMessage());
-            paymentService.releaseStock(orderNo);
-            throw ApiException.badRequest("Payment was declined. Please try another payment method.");
-        } catch (ApiException e) { // PayPal not configured: nothing was sent
-            paymentService.releaseStock(orderNo);
-            throw e;
-        } catch (RuntimeException e) {
-            log.error("PayPal capture outcome unknown for {}; stock stays reserved", orderNo, e);
-            throw e;
+    /** The buyer can check an interrupted approval without authorizing a second charge. */
+    @PostMapping("/paypal/status")
+    public Map<String, Object> status(@Valid @RequestBody CaptureRequest req) {
+        return result(checkStatus(req));
+    }
+
+    private Order matchingOrder(CaptureRequest req) {
+        Order order = orderRepository.findByOrderNo(req.orderNo().toUpperCase(Locale.ROOT))
+                .orElseThrow(() -> ApiException.notFound("Order not found"));
+        if (!req.paypalOrderId().equals(order.getPaypalOrderId())) {
+            throw ApiException.badRequest("PayPal order id does not match");
         }
+        return order;
+    }
+
+    private static Map<String, Object> result(Order order) {
+        return Map.of("ok", order.getPaymentStatus() == Order.PaymentStatus.paid,
+                "order_no", order.getOrderNo(), "payment_status", order.getPaymentStatus().name(),
+                "order_status", order.getOrderStatus().name(),
+                "can_retry", order.getPaymentStatus() == Order.PaymentStatus.pending && !order.isStockReserved());
+    }
+
+    private Order checkStatus(CaptureRequest req) {
+        Order order = matchingOrder(req);
+        if (order.getPaymentStatus() != Order.PaymentStatus.pending || !order.isStockReserved()) return order;
+        Map<String, Object> details;
+        try {
+            details = paypalService.getOrder(order.getPaypalOrderId());
+        } catch (RestClientException | ApiException e) {
+            log.warn("PayPal lookup unavailable for {} ({})", order.getOrderNo(), e.getClass().getSimpleName());
+            return matchingOrder(req); // the webhook may have arrived meanwhile
+        }
+        Order paid = applyCapture(order, details);
+        return paid != null ? paid : matchingOrder(req);
+    }
+
+    private Map<String, Object> tryCapture(Order order) {
+        try {
+            return paypalService.capture(order.getPaypalOrderId());
+        } catch (HttpClientErrorException e) {
+            int code = e.getStatusCode().value();
+            String body = e.getResponseBodyAsString();
+            if (code == 408 || code == 409 || code == 429 || body.contains("ORDER_ALREADY_CAPTURED")
+                    || body.contains("PREVIOUS_REQUEST_IN_PROGRESS")) {
+                return null;
+            }
+            log.warn("PayPal refused capture for {} (HTTP {})", order.getOrderNo(), code);
+            throw decline(order);
+        } catch (ApiException e) { // PayPal not configured: nothing was sent
+            paymentService.releaseStock(order.getOrderNo(), order.getPaypalOrderId());
+            throw e;
+        } catch (RestClientException e) {
+            log.warn("PayPal capture outcome unknown for {} ({})", order.getOrderNo(), e.getClass().getSimpleName());
+            return null;
+        }
+    }
+
+    /** Both capture and GET must prove the same single, full payment. Null means still unconfirmed. */
+    private Order applyCapture(Order order, Map<String, Object> data) {
+        if (data == null || data.get("id") == null) return null;
+        if (!order.getPaypalOrderId().equals(data.get("id"))) {
+            throw ApiException.conflict("PayPal returned a different order");
+        }
+        if ("VOIDED".equals(data.get("status"))) throw decline(order);
+        if (!(data.get("purchase_units") instanceof List<?> units) || units.size() != 1
+                || !(units.get(0) instanceof Map<?, ?> unit)) return null;
+        for (String key : List.of("reference_id", "custom_id")) {
+            if (unit.get(key) != null && !order.getOrderNo().equals(unit.get(key))) {
+                throw ApiException.conflict("PayPal payment belongs to another order");
+            }
+        }
+        if (!(unit.get("payments") instanceof Map<?, ?> payments)
+                || !(payments.get("captures") instanceof List<?> captures) || captures.size() != 1
+                || !(captures.get(0) instanceof Map<?, ?> capture)) return null;
+        if (capture.get("status") instanceof String status && DECLINED.contains(status)) throw decline(order);
+        if (!"COMPLETED".equals(data.get("status")) || !"COMPLETED".equals(capture.get("status"))
+                || !(capture.get("id") instanceof String id) || id.isBlank()
+                || !(capture.get("amount") instanceof Map<?, ?> amount)
+                || amount.get("currency_code") == null || amount.get("value") == null) return null;
+        if (!isFullPayment(order, amount)) {
+            throw ApiException.conflict("Payment amount does not match order total");
+        }
+        return paymentService.finalizeOrderPayment(order.getOrderNo(), order.getPaypalOrderId(), id);
+    }
+
+    private ApiException decline(Order order) {
+        paymentService.releaseStock(order.getOrderNo(), order.getPaypalOrderId());
+        return ApiException.badRequest("Payment was declined. Please try another payment method.");
     }
 
     /** PayPal webhook — reads the verbatim request body (signature is over exact bytes). */
@@ -168,20 +216,15 @@ public class PaymentController {
             if (completed || denied) {
                 @SuppressWarnings("unchecked")
                 Map<String, Object> resource = (Map<String, Object>) event.get("resource");
-                Object customId = resource == null ? null : resource.get("custom_id");
-                if (customId instanceof String orderNo && orderNo.startsWith("PF-")) {
+                if (resource != null) {
                     try {
-                        if (denied) {
-                            paymentService.releaseStock(orderNo);
-                        } else {
-                            confirmFromWebhook(orderNo, resource);
-                        }
+                        applyWebhook(resource, denied);
                     } catch (ApiException e) {
                         // Redelivery cannot fix this (unknown order, no stock left…): needs a manual look.
-                        log.error("PayPal webhook {} could not be applied to {}", event.get("event_type"), orderNo, e);
+                        log.error("PayPal webhook {} could not be applied to capture {}", event.get("event_type"), resource.get("id"), e);
                     } catch (RuntimeException e) {
                         // Possibly temporary (e.g. database down): have PayPal redeliver; both calls are idempotent.
-                        log.error("PayPal webhook {} failed for {}; asking for redelivery", event.get("event_type"), orderNo, e);
+                        log.error("PayPal webhook {} failed for capture {}; asking for redelivery", event.get("event_type"), resource.get("id"), e);
                         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
                                 .body(Map.of("error", "Webhook could not be processed"));
                     }
@@ -196,18 +239,34 @@ public class PaymentController {
      * The signature only proves PayPal sent the event. The client id is public, so a buyer can create a
      * PayPal order in the browser with any amount or payee and our order number: check it is the payment we asked for.
      */
-    private void confirmFromWebhook(String orderNo, Map<String, Object> capture) {
-        Order order = orderRepository.findByOrderNo(orderNo)
-                .orElseThrow(() -> ApiException.notFound("Order not found"));
-        if (!isFullPayment(order, capture.get("amount"))) {
-            throw ApiException.conflict("Payment amount does not match order total: " + capture.get("amount"));
+    private void applyWebhook(Map<String, Object> capture, boolean denied) {
+        Object related = relatedOrderId(capture);
+        Order order;
+        if (capture.get("custom_id") instanceof String no && no.startsWith("PF-")) {
+            order = orderRepository.findByOrderNo(no).orElseThrow(() -> ApiException.notFound("Order not found"));
+        } else if (related instanceof String id && capture.get("custom_id") == null) {
+            order = orderRepository.findByPaypalOrderId(id).orElseThrow(() -> ApiException.notFound("Order not found"));
+        } else {
+            return;
         }
-        Object paypalOrderId = relatedOrderId(capture);
-        if (paypalOrderId != null && !paypalOrderId.equals(order.getPaypalOrderId())) {
-            throw ApiException.conflict("Payment belongs to another PayPal order: " + paypalOrderId);
+        String paypalId = order.getPaypalOrderId();
+        if (paypalId == null || (related != null && !related.equals(paypalId))) {
+            throw ApiException.conflict("Payment belongs to another PayPal order");
         }
-        paymentService.finalizeOrderPayment(orderNo, null,
-                capture.get("id") == null ? null : String.valueOf(capture.get("id")));
+        if (!denied && (!isFullPayment(order, capture.get("amount")) || !(capture.get("id") instanceof String id)
+                || id.isBlank() || (capture.get("status") != null && !"COMPLETED".equals(capture.get("status"))))) {
+            throw ApiException.conflict("Invalid PayPal capture details");
+        }
+        if (related == null) {
+            // A custom_id alone does not prove which PayPal order was captured or denied.
+            if (applyCapture(order, paypalService.getOrder(paypalId)) == null) {
+                throw new IllegalStateException("PayPal order details are not yet available");
+            }
+        } else if (denied) {
+            paymentService.releaseStock(order.getOrderNo(), paypalId);
+        } else {
+            paymentService.finalizeOrderPayment(order.getOrderNo(), paypalId, (String) capture.get("id"));
+        }
     }
 
     /** PayPal shape: supplementary_data.related_ids.order_id; null when PayPal leaves it out. */

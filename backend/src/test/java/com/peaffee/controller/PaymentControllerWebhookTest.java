@@ -14,6 +14,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.mock.web.MockHttpServletRequest;
 
 import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -47,7 +49,7 @@ class PaymentControllerWebhookTest {
     void verifiedCaptureFinalizesOrder() throws Exception {
         when(paypalService.verifyWebhook(any(), anyString())).thenReturn(true);
         assertThat(send()).isEqualTo(200);
-        verify(paymentService).finalizeOrderPayment("PF-1", null, "CAP-1");
+        verify(paymentService).finalizeOrderPayment("PF-1", "PP-1", "CAP-1");
     }
 
     @Test
@@ -102,10 +104,51 @@ class PaymentControllerWebhookTest {
     }
 
     @Test
-    void paymentWithoutRelatedOrderIdIsAccepted() throws Exception {
+    void paymentWithoutRelatedOrderIdRequiresLookup() throws Exception {
         when(paypalService.verifyWebhook(any(), anyString())).thenReturn(true);
+        when(paypalService.getOrder("PP-1")).thenReturn(Map.of("status", "COMPLETED", "id", "PP-1"));
+        assertThat(send(FULL_AMOUNT)).isEqualTo(503);
+        verifyNoInteractions(paymentService);
+    }
+
+    @Test
+    void paymentWithoutRelatedOrderIdIsConfirmedFromItsBoundOrder() throws Exception {
+        when(paypalService.verifyWebhook(any(), anyString())).thenReturn(true);
+        var capture = Map.of("id", "CAP-1", "status", "COMPLETED",
+                "amount", Map.of("currency_code", "USD", "value", "19.99"));
+        when(paypalService.getOrder("PP-1")).thenReturn(Map.of("id", "PP-1", "status", "COMPLETED",
+                "purchase_units", List.of(Map.of("payments", Map.of("captures", List.of(capture))))));
+        var paid = new Order();
+        paid.setPaymentStatus(Order.PaymentStatus.paid);
+        when(paymentService.finalizeOrderPayment("PF-1", "PP-1", "CAP-1")).thenReturn(paid);
         assertThat(send(FULL_AMOUNT)).isEqualTo(200);
-        verify(paymentService).finalizeOrderPayment("PF-1", null, "CAP-1");
+        verify(paymentService).finalizeOrderPayment("PF-1", "PP-1", "CAP-1");
+    }
+
+    @Test
+    void signedEventCanBeMatchedByPaypalOrderWhenCustomIdIsMissing() throws Exception {
+        when(paypalService.verifyWebhook(any(), anyString())).thenReturn(true);
+        var existing = orders.findByOrderNo("PF-1");
+        when(orders.findByPaypalOrderId("PP-1")).thenReturn(existing);
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.setContent(("""
+                {"event_type":"PAYMENT.CAPTURE.COMPLETED","resource":{"id":"CAP-1","status":"COMPLETED",
+                "amount":{"currency_code":"USD","value":"19.99"},"supplementary_data":{"related_ids":{"order_id":"PP-1"}}}}
+                """).getBytes(StandardCharsets.UTF_8));
+        assertThat(controller.webhook(request).getStatusCode().value()).isEqualTo(200);
+        verify(paymentService).finalizeOrderPayment("PF-1", "PP-1", "CAP-1");
+    }
+
+    @Test
+    void denialOnAnOlderAttemptCannotReleaseCurrentStock() throws Exception {
+        when(paypalService.verifyWebhook(any(), anyString())).thenReturn(true);
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.setContent("""
+                {"event_type":"PAYMENT.CAPTURE.DENIED","resource":{"id":"CAP-0","custom_id":"PF-1",
+                "supplementary_data":{"related_ids":{"order_id":"PP-OLD"}}}}
+                """.getBytes(StandardCharsets.UTF_8));
+        assertThat(controller.webhook(request).getStatusCode().value()).isEqualTo(200);
+        verifyNoInteractions(paymentService);
     }
 
     private int send() throws Exception {
