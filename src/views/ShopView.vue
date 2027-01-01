@@ -260,6 +260,7 @@ const money = (cents) => currencyStore.format(cents);
 function secondaryImageOf(p) {
   if (!p) return null;
   if (p.secondary_image_url) return p.secondary_image_url;
+  if (p.slug.includes('paypal-test') || p.requires_shipping === false) return null;
   if (p.slug.includes('rose-quartz')) return `${R2}/rose-quartz-ritual-set.webp`;
   if (p.slug.includes('amethyst')) return `${R2}/amethyst-rejuvenating-detail.webp`;
   if (p.slug.includes('jade')) return `${R2}/jade-facial-guasha.webp`;
